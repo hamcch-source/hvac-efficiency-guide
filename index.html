@@ -668,6 +668,35 @@
   }
   .cta:active { transform: scale(.98); }
 
+  /* CTA row: copy + share */
+  .cta-row {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+  .cta-row .cta {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0 14px;
+    min-width: 0;
+  }
+  .cta-row .cta-row-copy { flex: 1 1 auto; }
+  .cta-row .cta-share {
+    flex: 0 0 auto;
+    gap: 6px;
+    white-space: nowrap;
+    background: var(--green-bg);
+    color: var(--green);
+    border: 1.5px solid rgb(82 121 106 / .28);
+  }
+  .cta-share svg { width: 18px; height: 18px; flex: 0 0 auto; }
+  .cta-share span { line-height: 1; }
+  @media (max-width: 400px) {
+    .cta-row { gap: 6px; }
+    .cta-row .cta { font-size: 14px; padding: 0 10px; }
+  }
+
   .pill-tag {
     display: inline-block;
     font-size: 12px;
@@ -824,7 +853,13 @@
       </p>
     </section>
 
-    <button type="button" class="cta" id="btn-copy-summary" style="border:0;cursor:pointer;font-family:inherit;" data-i18n="copyBtn">내 진단 결과 요약 복사하기</button>
+    <div class="cta-row">
+      <button type="button" class="cta cta-row-copy" id="btn-copy-summary" data-i18n="copyBtn">내 진단 결과 요약 복사하기</button>
+      <button type="button" class="cta cta-share" id="btn-share" aria-label="진단 결과 공유하기" data-i18n-aria="shareAria">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+        <span data-i18n="shareBtn">공유하기</span>
+      </button>
+    </div>
     <p style="margin:2px 4px 0;font-size:12px;color:var(--quiet);line-height:1.5;text-align:center;" data-i18n-html="privacyNote">
       본 무료 웹 도구는 입력하신 조건을 브라우저(기기) 안에만 저장하며 외부 서버로 개인정보를 전송하지 않습니다.
     </p>
@@ -907,6 +942,8 @@
       suppliesSub: '무료 앱 수익 모델 체험',
       suppliesNote: '실제 사업에서는 가이드를 <strong>무료</strong>로 주고, 여기서 필요한 저비용 자재 제휴 링크 수수료나 소형 상가 맞춤 진단으로 수익을 냅니다.',
       copyBtn: '내 진단 결과 요약 복사하기',
+      shareBtn: '공유하기',
+      shareAria: '진단 결과 공유하기',
       privacyNote: '본 무료 웹 도구는 입력하신 조건을 브라우저(기기) 안에만 저장하며 외부 서버로 개인정보를 전송하지 않습니다.'
     },
     en: {
@@ -956,6 +993,8 @@
       suppliesSub: 'Demo: free-app revenue model',
       suppliesNote: 'In a real business, the guide is given away <strong>free</strong>, and revenue comes from affiliate commissions on the low-cost supplies listed here and from tailored audits for small shops.',
       copyBtn: 'Copy My Diagnosis Summary',
+      shareBtn: 'Share',
+      shareAria: 'Share diagnosis results',
       privacyNote: 'This free web tool stores the conditions you enter only inside your browser (on this device) and never sends personal information to an external server.'
     }
   };
@@ -1751,7 +1790,9 @@
   });
 
 
-  document.getElementById('btn-copy-summary').addEventListener('click', () => {
+  const SHARE_URL = 'https://hamcch-source.github.io/hvac-efficiency-guide/';
+
+  function buildSummaryText() {
     const en = isEn();
     const tOut = curOutTemp();
     const sText = en
@@ -1778,12 +1819,55 @@
     const text = en
       ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Monthly bill ≈ $${Math.round(state.bill * 7).toLocaleString('en-US')}/mo\n• Estimated savings: ${saveTxt}`
       : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 외기 ${tOut}℃\n• 공간: ${spText} ${state.pyeong}평 · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비 ${state.bill}만 원\n• 예상 절감: ${saveTxt}`;
+    return text;
+  }
+
+  document.getElementById('btn-copy-summary').addEventListener('click', () => {
+    const text = buildSummaryText();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text)
         .then(() => showToast(pick('진단 요약을 복사했어요!', 'Diagnosis summary copied!')))
         .catch(() => showToast(pick('복사에 실패했어요.', 'Copy failed.')));
     } else {
       showToast(pick('이 브라우저에선 자동 복사가 제한돼요.', "Automatic copy isn't available in this browser."));
+    }
+  });
+
+  function buildShareText() {
+    const en = isEn();
+    const saveTxt = document.getElementById('hero-save').textContent.replace(/\s+/g, ' ').trim();
+    const summary = document.getElementById('hero-summary').textContent.replace(/\s+/g, ' ').trim();
+    return en
+      ? `Estimated savings: ${saveTxt}. ${summary}`
+      : `예상 절감: ${saveTxt}. ${summary}`;
+  }
+
+  function shareFallbackCopy() {
+    const full = buildSummaryText() + '\n' + SHARE_URL;
+    const okMsg = pick('링크와 요약이 복사됐어요!', 'Link & summary copied!');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(full)
+        .then(() => showToast(okMsg))
+        .catch(() => showToast(pick('공유에 실패했어요.', 'Sharing failed.')));
+    } else {
+      showToast(pick('공유에 실패했어요.', 'Sharing failed.'));
+    }
+  }
+
+  document.getElementById('btn-share').addEventListener('click', () => {
+    const en = isEn();
+    const payload = {
+      title: en ? 'HVAC Efficiency Checker' : '냉난방 효율 진단기',
+      text: buildShareText(),
+      url: SHARE_URL
+    };
+    if (typeof navigator.share === 'function') {
+      navigator.share(payload).catch(err => {
+        if (err && err.name === 'AbortError') return;
+        shareFallbackCopy();
+      });
+    } else {
+      shareFallbackCopy();
     }
   });
 
