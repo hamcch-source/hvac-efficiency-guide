@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>냉난방 효율 진단기</title>
+<title>냉난방 효율 진단기 (HVAC Efficiency Checker)</title>
+<meta name="description" content="건물 구조·단열·외기 온도에 맞춰 난방비·냉방비 절약 방법을 무료로 진단하는 한/영 웹 도구입니다. Free bilingual energy-saving checker." />
 <style>
   :root {
     --ground: #F6F7F9;
@@ -136,7 +137,11 @@
     font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.02em;
+    line-height: 1.25;
     text-wrap: balance;
+  }
+  @media (max-width: 420px) {
+    .title-block h1 { font-size: 19px; }
   }
   .title-block p {
     margin: 3px 0 0;
@@ -730,7 +735,7 @@
 <div class="wrap">
   <div class="header-row">
     <div class="title-block">
-      <h1 id="app-title" data-i18n="appTitle">냉난방 효율 진단기</h1>
+      <h1 id="app-title" data-i18n="appTitle">냉난방 효율 진단기 (HVAC Efficiency Checker)</h1>
       <p id="app-sub" data-i18n="appSub">무료 웹 버전 · 구조에 맞춰 돈 새는 곳을 찾아요</p>
     </div>
     <div class="season-seg" id="season-seg" role="group" aria-label="계절 선택" data-i18n-aria="seasonAria">
@@ -899,8 +904,8 @@
 
   const I18N = {
     ko: {
-      pageTitle: '냉난방 효율 진단기',
-      appTitle: '냉난방 효율 진단기',
+      pageTitle: '냉난방 효율 진단기 (HVAC Efficiency Checker)',
+      appTitle: '냉난방 효율 진단기 (HVAC Efficiency Checker)',
       appSub: '무료 웹 버전 · 구조에 맞춰 돈 새는 곳을 찾아요',
       seasonAria: '계절 선택',
       langAria: '언어 선택',
