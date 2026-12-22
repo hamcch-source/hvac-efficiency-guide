@@ -869,8 +869,9 @@
       </button>
     </div>
     <p style="margin:2px 4px 0;font-size:12px;color:var(--quiet);line-height:1.5;text-align:center;" data-i18n-html="privacyNote">
-      본 무료 웹 도구는 입력하신 조건을 브라우저(기기) 안에만 저장하며 외부 서버로 개인정보를 전송하지 않습니다.
+      본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에만 공개 환율 숫자(KRW→USD)를 조회합니다.
     </p>
+    <p id="fx-note" hidden style="margin:2px 4px 0;font-size:12px;color:var(--quiet);line-height:1.5;text-align:center;"></p>
   </div>
 </div>
 
@@ -952,7 +953,7 @@
       copyBtn: '내 진단 결과 요약 복사하기',
       shareBtn: '공유하기',
       shareAria: '진단 결과 공유하기',
-      privacyNote: '본 무료 웹 도구는 입력하신 조건을 브라우저(기기) 안에만 저장하며 외부 서버로 개인정보를 전송하지 않습니다.'
+      privacyNote: '본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에만 공개 환율 숫자(KRW→USD)를 조회합니다.'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -994,7 +995,7 @@
       boilerRoom: 'Room mode',
       billLabel: 'Avg. monthly heating/cooling bill',
       heroLabel: 'Money you can save under these conditions',
-      heroNote: 'Rough estimate · converted at an approximate rate (₩10,000 ≈ $7). Actual savings vary with local temperatures, ceiling height, and usage time.',
+      heroNote: 'Rough estimate · converted at {fx}. Actual savings vary with local temperatures, ceiling height, and usage time.',
       airflowTitle: 'Airflow · Circulator Placement',
       guideTitle: 'Priority Action Guide',
       suppliesTitle: 'Extra Supplies (Examples)',
@@ -1003,7 +1004,7 @@
       copyBtn: 'Copy My Diagnosis Summary',
       shareBtn: 'Share',
       shareAria: 'Share diagnosis results',
-      privacyNote: 'This free web tool stores the conditions you enter only inside your browser (on this device) and never sends personal information to an external server.'
+      privacyNote: 'This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Only public exchange-rate numbers (KRW→USD) are fetched for English currency estimates.'
     }
   };
 
@@ -1018,6 +1019,74 @@
   function isEn() { return lang === 'en'; }
   function pick(ko, en) { return lang === 'en' ? en : ko; }
 
+  // Live FX (KRW → USD) with 24h localStorage cache; safely falls back to ₩10,000 ≈ $7
+  const FX_CACHE_KEY = 'hvac_fx_cache';
+  const FX_CACHE_TTL = 24 * 60 * 60 * 1000;
+  const FX_FALLBACK_USD_PER_10K = 7.0;
+  let fx = { usdPer10k: FX_FALLBACK_USD_PER_10K, rateDate: null, live: false };
+  function fxUsd(manwon) { return Math.round(manwon * fx.usdPer10k); }
+  function fxNoteText() {
+    if (fx.live) {
+      return 'Live rate ≈ $' + fx.usdPer10k.toFixed(2) + ' per ₩10,000 (updated ' + fx.rateDate + ' · source: Frankfurter/ECB)';
+    }
+    return 'Approx. rate: ₩10,000 ≈ $' + FX_FALLBACK_USD_PER_10K;
+  }
+  function applyFx() {
+    const t = (I18N[lang] && I18N[lang].heroNote) || '';
+    const noteEl = document.getElementById('hero-note');
+    if (noteEl && t.indexOf('{fx}') !== -1) {
+      noteEl.textContent = t.replace('{fx}', fxNoteText());
+    }
+    const fxEl = document.getElementById('fx-note');
+    if (fxEl) {
+      const en = isEn();
+      fxEl.hidden = !en;
+      fxEl.textContent = en ? fxNoteText() : '';
+    }
+  }
+  function readFxCache() {
+    try {
+      const c = JSON.parse(localStorage.getItem(FX_CACHE_KEY) || 'null');
+      if (!c || typeof c.usdPer10k !== 'number' || !isFinite(c.usdPer10k) || c.usdPer10k <= 0) return null;
+      return c;
+    } catch (e) { return null; }
+  }
+  function writeFxCache(entry) {
+    try { localStorage.setItem(FX_CACHE_KEY, JSON.stringify(entry)); } catch (e) {}
+  }
+  function initFx() {
+    const cached = readFxCache();
+    if (cached && cached.fetchedAt && Date.now() - Number(cached.fetchedAt) < FX_CACHE_TTL) {
+      fx = { usdPer10k: cached.usdPer10k, rateDate: cached.rateDate || '', live: true };
+      applyFx();
+      render();
+      return;
+    }
+    if (typeof fetch !== 'function') return;
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 4000) : null;
+    fetch('https://api.frankfurter.dev/v1/latest?base=KRW&symbols=USD', ctrl ? { signal: ctrl.signal } : undefined)
+      .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(data => {
+        const perKrw = data && data.rates ? Number(data.rates.USD) : NaN;
+        if (!isFinite(perKrw) || perKrw <= 0) throw new Error('bad rate');
+        const usdPer10k = Math.round(perKrw * 10000 * 10000) / 10000;
+        const rateDate = (data && typeof data.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.date))
+          ? data.date
+          : new Date().toISOString().slice(0, 10);
+        writeFxCache({ usdPer10k: usdPer10k, rateDate: rateDate, fetchedAt: Date.now() });
+        fx = { usdPer10k: usdPer10k, rateDate: rateDate, live: true };
+      })
+      .catch(() => {
+        fx = { usdPer10k: FX_FALLBACK_USD_PER_10K, rateDate: null, live: false };
+      })
+      .then(() => {
+        if (timer) clearTimeout(timer);
+        applyFx();
+        render();
+      });
+  }
+
   // Display unit helpers — internal state is always stored in ℃ / 평 / 만 원
   function tempStr(c) {
     return lang === 'en' ? `${Math.round(c * 9 / 5 + 32)}°F` : `${c}℃`;
@@ -1026,7 +1095,7 @@
     return lang === 'en' ? `${Math.round(p * 35.58).toLocaleString('en-US')} sq ft` : `${p}평`;
   }
   function billStr(won) {
-    return lang === 'en' ? `$${Math.round(won * 7).toLocaleString('en-US')}` : `${won}만 원`;
+    return lang === 'en' ? `$${fxUsd(won).toLocaleString('en-US')}` : `${won}만 원`;
   }
 
   let state = {
@@ -1545,6 +1614,7 @@
     enBtn.classList.toggle('active', lang === 'en');
     koBtn.setAttribute('aria-pressed', String(lang === 'ko'));
     enBtn.setAttribute('aria-pressed', String(lang === 'en'));
+    applyFx();
   }
 
   function render() {
@@ -1606,7 +1676,7 @@
     document.getElementById('pyeong-ends').innerHTML = [6, 50, 100].map(v => `<span>${areaStr(v)}</span>`).join('');
     document.getElementById('inp-bill').value = state.bill;
     document.getElementById('val-bill').textContent = en
-      ? `≈ $${Math.round(state.bill * 7).toLocaleString('en-US')}/mo`
+      ? `≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo`
       : `${state.bill}만 원`;
     document.getElementById('bill-ends').innerHTML = [5, 50, 150].map(v =>
       `<span>${billStr(v)}</span>`
@@ -1623,12 +1693,12 @@
     const hero = document.getElementById('hero-card');
     hero.classList.toggle('winter', state.season === 'winter');
     document.getElementById('hero-save').innerHTML = en
-      ? `≈ $${Math.round(estSave * 7).toLocaleString('en-US')}<span>/mo</span>`
+      ? `≈ $${fxUsd(estSave).toLocaleString('en-US')}<span>/mo</span>`
       : `약 ${estSave.toFixed(1)}<span>만 원/월</span>`;
     document.getElementById('hero-pct').textContent = en ? `≈ ${pct}% saved` : `약 ${pct}% 절감`;
     document.getElementById('hero-bar').style.width = `${Math.min(100, pct * 2)}%`;
     document.getElementById('hero-annual').textContent = en
-      ? `≈ $${Math.round(estSave * 6 * 7).toLocaleString('en-US')} saved over 6 months`
+      ? `≈ $${fxUsd(estSave * 6).toLocaleString('en-US')} saved over 6 months`
       : `6개월 기준 약 ${(estSave * 6).toFixed(0)}만 원 절약`;
 
     const tOut = curOutTemp();
@@ -1655,7 +1725,7 @@
       const done = lsGet(`chk_${it.id}`, '0') === '1';
       if (done) { doneCount++; doneSave += it.save; }
       const doneTag = pick('적용 중', 'Applied');
-      const saveTag = en ? `+$${Math.round(it.save * 7)}` : `+${it.save.toFixed(1)}만`;
+      const saveTag = en ? `+$${fxUsd(it.save)}` : `+${it.save.toFixed(1)}만`;
       return `
         <div class="check-item ${done ? 'done' : ''}" role="checkbox" aria-checked="${done}" tabindex="0" data-id="${it.id}">
           <span class="check-box">${done ? '✓' : ''}</span>
@@ -1689,7 +1759,7 @@
       : `체크 완료 ${doneCount}/${items.length}건`;
     document.getElementById('chk-sum').textContent = doneCount > 0
       ? (en
-          ? `Saving ≈ $${Math.round(cappedDoneSave * 7).toLocaleString('en-US')}/mo`
+          ? `Saving ≈ $${fxUsd(cappedDoneSave).toLocaleString('en-US')}/mo`
           : `실천 중 약 ${cappedDoneSave.toFixed(1)}만 원/월`)
       : pick('눌러서 체크하세요', 'Tap to check off');
 
@@ -1825,7 +1895,7 @@
       : '';
     const saveTxt = document.getElementById('hero-save').textContent.replace(/\s+/g, ' ').trim();
     const text = en
-      ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Monthly bill ≈ $${Math.round(state.bill * 7).toLocaleString('en-US')}/mo\n• Estimated savings: ${saveTxt}`
+      ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Monthly bill ≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo\n• Estimated savings: ${saveTxt}`
       : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 외기 ${tOut}℃\n• 공간: ${spText} ${state.pyeong}평 · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비 ${state.bill}만 원\n• 예상 절감: ${saveTxt}`;
     return text;
   }
@@ -1881,6 +1951,7 @@
 
   applyStaticLang();
   render();
+  initFx();
 })();
 </script>
 </body>
