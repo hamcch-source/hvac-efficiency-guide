@@ -78,7 +78,19 @@
       align-items: start;
       gap: 18px;
     }
-    .header-row { grid-column: 1 / -1; }
+    .header-row {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 12px;
+    }
+    .season-seg {
+      display: inline-flex;
+      width: auto;
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+    }
+    .lang-seg { grid-column: 3; grid-row: 1; }
     .col-left { display: flex; flex-direction: column; gap: 14px; }
     .col-right { display: flex; flex-direction: column; gap: 14px; }
   }
@@ -90,12 +102,47 @@
   }
 
   .header-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 10px 10px;
     padding: 2px 2px 0;
   }
+  .title-block {
+    min-width: 0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .lang-seg {
+    display: inline-flex;
+    background: var(--fill);
+    border-radius: 999px;
+    padding: 3px;
+    flex-shrink: 0;
+    justify-self: end;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .lang-seg button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 10px;
+    min-height: 36px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .lang-seg button.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .lang-seg button:active { transform: scale(.97); }
   .title-block h1 {
     margin: 0;
     font-size: 22px;
@@ -110,11 +157,14 @@
   }
 
   .season-seg {
-    display: inline-flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     background: var(--fill);
     border-radius: 999px;
     padding: 3px;
-    flex-shrink: 0;
+    width: 100%;
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
   .season-seg button {
     appearance: none;
@@ -153,6 +203,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 8px;
   }
   .card-sub {
@@ -643,85 +694,89 @@
 <div class="wrap">
   <div class="header-row">
     <div class="title-block">
-      <h1>냉난방 효율 진단기</h1>
-      <p>무료 웹 버전 · 구조에 맞춰 돈 새는 곳을 찾아요</p>
+      <h1 id="app-title" data-i18n="appTitle">냉난방 효율 진단기</h1>
+      <p id="app-sub" data-i18n="appSub">무료 웹 버전 · 구조에 맞춰 돈 새는 곳을 찾아요</p>
     </div>
-    <div class="season-seg" role="group" aria-label="계절 선택">
-      <button type="button" id="btn-winter" data-season="winter">겨울 난방</button>
-      <button type="button" id="btn-summer" data-season="summer">여름 냉방</button>
+    <div class="season-seg" id="season-seg" role="group" aria-label="계절 선택" data-i18n-aria="seasonAria">
+      <button type="button" id="btn-winter" data-season="winter" data-i18n="seasonWinter">겨울 난방</button>
+      <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">여름 냉방</button>
+    </div>
+    <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
+      <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
     </div>
   </div>
 
   <div class="col-left">
-    <section class="card" aria-label="건물 조건 입력">
-      <h2 class="card-title">우리 건물 조건 <button type="button" class="reset-btn" id="btn-reset">초기화</button></h2>
+    <section class="card" aria-label="건물 조건 입력" data-i18n-aria="conditionsAria">
+      <h2 class="card-title"><span data-i18n="conditionsTitle">우리 건물 조건</span> <button type="button" class="reset-btn" id="btn-reset" data-i18n="resetBtn">초기화</button></h2>
 
       <div class="field">
-        <div class="field-label">시간대</div>
+        <div class="field-label" data-i18n="timeLabel">시간대</div>
         <div class="chips" id="grp-time">
-          <button type="button" class="chip" data-val="day">낮 (해 있을 때)</button>
-          <button type="button" class="chip" data-val="night">밤 (해 진 뒤)</button>
+          <button type="button" class="chip" data-val="day" data-i18n="timeDay">낮 (해 있을 때)</button>
+          <button type="button" class="chip" data-val="night" data-i18n="timeNight">밤 (해 진 뒤)</button>
         </div>
       </div>
 
       <div class="field">
-        <div class="field-label">현재 외부 기온 <span class="field-val" id="val-outtemp">2℃</span></div>
+        <div class="field-label"><span data-i18n="outTempLabel">현재 외부 기온</span> <span class="field-val" id="val-outtemp">2℃</span></div>
         <div class="range-ends" id="outtemp-ends"><span>-20℃</span><span>0℃</span><span>15℃</span><span>30℃</span><span>50℃</span></div>
-        <input type="range" id="inp-outtemp" min="-20" max="50" step="1" value="2">
+        <input type="range" id="inp-outtemp" min="-20" max="50" step="1" value="2" aria-label="현재 외부 기온" data-i18n-aria="outTempLabel">
       </div>
 
       <div class="field">
-        <div class="field-label">공간 종류</div>
+        <div class="field-label" data-i18n="spaceLabel">공간 종류</div>
         <div class="chips" id="grp-space">
-          <button type="button" class="chip" data-val="home">가정집</button>
-          <button type="button" class="chip" data-val="studio">원룸·오피스텔</button>
-          <button type="button" class="chip" data-val="shop">상가·가게</button>
-          <button type="button" class="chip" data-val="office">소형 사무실</button>
+          <button type="button" class="chip" data-val="home" data-i18n="spaceHome">가정집</button>
+          <button type="button" class="chip" data-val="studio" data-i18n="spaceStudio">원룸·오피스텔</button>
+          <button type="button" class="chip" data-val="shop" data-i18n="spaceShop">상가·가게</button>
+          <button type="button" class="chip" data-val="office" data-i18n="spaceOffice">소형 사무실</button>
         </div>
       </div>
 
       <div class="field">
-        <div class="field-label">면적 <span class="field-val" id="val-pyeong">25평</span></div>
-        <div class="range-ends"><span>6평</span><span>50평</span><span>100평</span></div>
-        <input type="range" id="inp-pyeong" min="6" max="100" step="1" value="25">
+        <div class="field-label"><span data-i18n="areaLabel">면적</span> <span class="field-val" id="val-pyeong">25평</span></div>
+        <div class="range-ends" id="pyeong-ends"><span>6평</span><span>50평</span><span>100평</span></div>
+        <input type="range" id="inp-pyeong" min="6" max="100" step="1" value="25" aria-label="면적" data-i18n-aria="areaLabel">
       </div>
 
       <div class="field">
-        <div class="field-label">큰 창문 방향</div>
+        <div class="field-label" data-i18n="dirLabel">큰 창문 방향</div>
         <div class="chips c4" id="grp-dir">
-          <button type="button" class="chip" data-val="south">남향</button>
-          <button type="button" class="chip" data-val="east">동향</button>
-          <button type="button" class="chip" data-val="west">서향</button>
-          <button type="button" class="chip" data-val="north">북향</button>
+          <button type="button" class="chip" data-val="south" data-i18n="dirSouth">남향</button>
+          <button type="button" class="chip" data-val="east" data-i18n="dirEast">동향</button>
+          <button type="button" class="chip" data-val="west" data-i18n="dirWest">서향</button>
+          <button type="button" class="chip" data-val="north" data-i18n="dirNorth">북향</button>
         </div>
       </div>
 
       <div class="field">
-        <div class="field-label">창호·단열 상태</div>
+        <div class="field-label" data-i18n="insulLabel">창호·단열 상태</div>
         <div class="chips c3" id="grp-insul">
-          <button type="button" class="chip" data-val="good">좋음<br><span style="font-size:12px;font-weight:500">이중창</span></button>
-          <button type="button" class="chip" data-val="mid">보통<br><span style="font-size:12px;font-weight:500">오래된 창</span></button>
-          <button type="button" class="chip" data-val="poor">약함<br><span style="font-size:12px;font-weight:500">단창·외풍</span></button>
+          <button type="button" class="chip" data-val="good"><span data-i18n="insulGood">좋음</span><br><span style="font-size:12px;font-weight:500" data-i18n="insulGoodSub">이중창</span></button>
+          <button type="button" class="chip" data-val="mid"><span data-i18n="insulMid">보통</span><br><span style="font-size:12px;font-weight:500" data-i18n="insulMidSub">오래된 창</span></button>
+          <button type="button" class="chip" data-val="poor"><span data-i18n="insulPoor">약함</span><br><span style="font-size:12px;font-weight:500" data-i18n="insulPoorSub">단창·외풍</span></button>
         </div>
       </div>
 
       <div class="field">
-        <div class="field-label">주 사용 기기</div>
+        <div class="field-label" data-i18n="deviceLabel">주 사용 기기</div>
         <div class="chips c3" id="grp-device"></div>
       </div>
 
       <div class="field" id="field-boiler-mode">
-        <div class="field-label">보일러 운전 방식 <span style="font-size:12px;font-weight:400;color:var(--quiet)">현재 쓰는 모드 선택</span></div>
+        <div class="field-label"><span data-i18n="boilerModeLabel">보일러 운전 방식</span> <span style="font-size:12px;font-weight:400;color:var(--quiet)" data-i18n="boilerModeHint">현재 쓰는 모드 선택</span></div>
         <div class="chips" id="grp-boiler-mode">
-          <button type="button" class="chip" data-val="ondol">온돌 모드</button>
-          <button type="button" class="chip" data-val="room">실내 모드</button>
+          <button type="button" class="chip" data-val="ondol" data-i18n="boilerOndol">온돌 모드</button>
+          <button type="button" class="chip" data-val="room" data-i18n="boilerRoom">실내 모드</button>
         </div>
       </div>
 
       <div class="field">
-        <div class="field-label">월 평균 냉난방비 <span class="field-val" id="val-bill">18만 원</span></div>
-        <div class="range-ends"><span>5만 원</span><span>50만 원</span><span>150만 원</span></div>
-        <input type="range" id="inp-bill" min="5" max="150" step="1" value="18">
+        <div class="field-label"><span data-i18n="billLabel">월 평균 냉난방비</span> <span class="field-val" id="val-bill">18만 원</span></div>
+        <div class="range-ends" id="bill-ends"><span>5만 원</span><span>50만 원</span><span>150만 원</span></div>
+        <input type="range" id="inp-bill" min="5" max="150" step="1" value="18" aria-label="월 평균 냉난방비" data-i18n-aria="billLabel">
       </div>
     </section>
   </div>
@@ -730,7 +785,7 @@
     <section class="hero" id="hero-card" aria-live="polite">
       <div class="hero-top">
         <div>
-          <p class="hero-label">이 조건에서 줄일 수 있는 돈</p>
+          <p class="hero-label" data-i18n="heroLabel">이 조건에서 줄일 수 있는 돈</p>
           <p class="hero-num" id="hero-save">약 3.9<span>만 원/월</span></p>
         </div>
         <span class="hero-badge" id="hero-pct">약 22% 절감</span>
@@ -743,30 +798,30 @@
         </div>
       </div>
       <p class="hero-summary" id="hero-summary"></p>
-      <p class="hero-note">간이 추정치예요. 실제 절감액은 지역 기온·층고·사용 시간에 따라 달라질 수 있습니다.</p>
+      <p class="hero-note" id="hero-note" data-i18n="heroNote">간이 추정치예요. 실제 절감액은 지역 기온·층고·사용 시간에 따라 달라질 수 있습니다.</p>
     </section>
 
     <section class="card">
-      <h2 class="card-title">바람길 · 서큘레이터 배치 <span class="pill-tag" id="flow-tag">난방 순환</span></h2>
+      <h2 class="card-title"><span data-i18n="airflowTitle">바람길 · 서큘레이터 배치</span> <span class="pill-tag" id="flow-tag">난방 순환</span></h2>
       <div class="diagram-box" id="diagram-box"></div>
       <p class="diagram-tip" id="diagram-tip"></p>
     </section>
 
     <section class="card">
-      <h2 class="card-title">우선 실천 가이드 <span class="card-sub" id="chk-sum">눌러서 체크하세요</span></h2>
+      <h2 class="card-title"><span data-i18n="guideTitle">우선 실천 가이드</span> <span class="card-sub" id="chk-sum">눌러서 체크하세요</span></h2>
       <div class="check-list" id="check-list"></div>
     </section>
 
     <section class="card">
-      <h2 class="card-title">보강 자재 예시 <span class="card-sub">무료 앱 수익 모델 체험</span></h2>
+      <h2 class="card-title"><span data-i18n="suppliesTitle">보강 자재 예시</span> <span class="card-sub" data-i18n="suppliesSub">무료 앱 수익 모델 체험</span></h2>
       <div class="supply-list" id="supply-list"></div>
-      <p style="margin:12px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.45;">
+      <p style="margin:12px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.45;" data-i18n-html="suppliesNote">
         실제 사업에서는 가이드를 <strong>무료</strong>로 주고, 여기서 필요한 저비용 자재 제휴 링크 수수료나 소형 상가 맞춤 진단으로 수익을 냅니다.
       </p>
     </section>
 
-    <button type="button" class="cta" id="btn-copy-summary" style="border:0;cursor:pointer;font-family:inherit;">내 진단 결과 요약 복사하기</button>
-    <p style="margin:2px 4px 0;font-size:12px;color:var(--quiet);line-height:1.5;text-align:center;">
+    <button type="button" class="cta" id="btn-copy-summary" style="border:0;cursor:pointer;font-family:inherit;" data-i18n="copyBtn">내 진단 결과 요약 복사하기</button>
+    <p style="margin:2px 4px 0;font-size:12px;color:var(--quiet);line-height:1.5;text-align:center;" data-i18n-html="privacyNote">
       본 무료 웹 도구는 입력하신 조건을 브라우저(기기) 안에만 저장하며 외부 서버로 개인정보를 전송하지 않습니다.
     </p>
   </div>
@@ -800,6 +855,129 @@
     try { localStorage.setItem(k, String(v)); } catch (e) {}
   }
 
+  const I18N = {
+    ko: {
+      pageTitle: '냉난방 효율 진단기',
+      appTitle: '냉난방 효율 진단기',
+      appSub: '무료 웹 버전 · 구조에 맞춰 돈 새는 곳을 찾아요',
+      seasonAria: '계절 선택',
+      langAria: '언어 선택',
+      seasonWinter: '겨울 난방',
+      seasonSummer: '여름 냉방',
+      conditionsAria: '건물 조건 입력',
+      conditionsTitle: '우리 건물 조건',
+      resetBtn: '초기화',
+      timeLabel: '시간대',
+      timeDay: '낮 (해 있을 때)',
+      timeNight: '밤 (해 진 뒤)',
+      outTempLabel: '현재 외부 기온',
+      spaceLabel: '공간 종류',
+      spaceHome: '가정집',
+      spaceStudio: '원룸·오피스텔',
+      spaceShop: '상가·가게',
+      spaceOffice: '소형 사무실',
+      areaLabel: '면적',
+      dirLabel: '큰 창문 방향',
+      dirSouth: '남향',
+      dirEast: '동향',
+      dirWest: '서향',
+      dirNorth: '북향',
+      insulLabel: '창호·단열 상태',
+      insulGood: '좋음',
+      insulGoodSub: '이중창',
+      insulMid: '보통',
+      insulMidSub: '오래된 창',
+      insulPoor: '약함',
+      insulPoorSub: '단창·외풍',
+      deviceLabel: '주 사용 기기',
+      boilerModeLabel: '보일러 운전 방식',
+      boilerModeHint: '현재 쓰는 모드 선택',
+      boilerOndol: '온돌 모드',
+      boilerRoom: '실내 모드',
+      billLabel: '월 평균 냉난방비',
+      heroLabel: '이 조건에서 줄일 수 있는 돈',
+      heroNote: '간이 추정치예요. 실제 절감액은 지역 기온·층고·사용 시간에 따라 달라질 수 있습니다.',
+      airflowTitle: '바람길 · 서큘레이터 배치',
+      guideTitle: '우선 실천 가이드',
+      suppliesTitle: '보강 자재 예시',
+      suppliesSub: '무료 앱 수익 모델 체험',
+      suppliesNote: '실제 사업에서는 가이드를 <strong>무료</strong>로 주고, 여기서 필요한 저비용 자재 제휴 링크 수수료나 소형 상가 맞춤 진단으로 수익을 냅니다.',
+      copyBtn: '내 진단 결과 요약 복사하기',
+      privacyNote: '본 무료 웹 도구는 입력하신 조건을 브라우저(기기) 안에만 저장하며 외부 서버로 개인정보를 전송하지 않습니다.'
+    },
+    en: {
+      pageTitle: 'HVAC Efficiency Checker',
+      appTitle: 'HVAC Efficiency Checker',
+      appSub: 'Free web version · Find where your money leaks, based on how your place is built',
+      seasonAria: 'Select season',
+      langAria: 'Language',
+      seasonWinter: 'Winter heating',
+      seasonSummer: 'Summer cooling',
+      conditionsAria: 'Enter building conditions',
+      conditionsTitle: 'Your Building Conditions',
+      resetBtn: 'Reset',
+      timeLabel: 'Time of day',
+      timeDay: 'Day (sun up)',
+      timeNight: 'Night (after dark)',
+      outTempLabel: 'Current outdoor temp',
+      spaceLabel: 'Space type',
+      spaceHome: 'Home',
+      spaceStudio: 'Studio / officetel',
+      spaceShop: 'Shop / storefront',
+      spaceOffice: 'Small office',
+      areaLabel: 'Area',
+      dirLabel: 'Main window faces',
+      dirSouth: 'South',
+      dirEast: 'East',
+      dirWest: 'West',
+      dirNorth: 'North',
+      insulLabel: 'Windows & insulation',
+      insulGood: 'Good',
+      insulGoodSub: 'Double-glazed',
+      insulMid: 'Fair',
+      insulMidSub: 'Older windows',
+      insulPoor: 'Poor',
+      insulPoorSub: 'Single pane, drafty',
+      deviceLabel: 'Main equipment',
+      boilerModeLabel: 'Boiler mode',
+      boilerModeHint: 'Pick what you use now',
+      boilerOndol: 'Ondol mode',
+      boilerRoom: 'Room mode',
+      billLabel: 'Avg. monthly heating/cooling bill',
+      heroLabel: 'Money you can save under these conditions',
+      heroNote: 'Rough estimate · converted at an approximate rate (₩10,000 ≈ $7). Actual savings vary with local temperatures, ceiling height, and usage time.',
+      airflowTitle: 'Airflow · Circulator Placement',
+      guideTitle: 'Priority Action Guide',
+      suppliesTitle: 'Extra Supplies (Examples)',
+      suppliesSub: 'Demo: free-app revenue model',
+      suppliesNote: 'In a real business, the guide is given away <strong>free</strong>, and revenue comes from affiliate commissions on the low-cost supplies listed here and from tailored audits for small shops.',
+      copyBtn: 'Copy My Diagnosis Summary',
+      privacyNote: 'This free web tool stores the conditions you enter only inside your browser (on this device) and never sends personal information to an external server.'
+    }
+  };
+
+  // Language: saved choice first, then browser language (ko* -> ko, others -> en)
+  function detectLang() {
+    const saved = lsGet('hvac_lang', null);
+    if (saved === 'ko' || saved === 'en') return saved;
+    const nav = String(navigator.language || 'ko').toLowerCase();
+    return nav.indexOf('ko') === 0 ? 'ko' : 'en';
+  }
+  let lang = detectLang();
+  function isEn() { return lang === 'en'; }
+  function pick(ko, en) { return lang === 'en' ? en : ko; }
+
+  // Display unit helpers — internal state is always stored in ℃ / 평 / 만 원
+  function tempStr(c) {
+    return lang === 'en' ? `${Math.round(c * 9 / 5 + 32)}°F` : `${c}℃`;
+  }
+  function areaStr(p) {
+    return lang === 'en' ? `${Math.round(p * 35.58).toLocaleString('en-US')} sq ft` : `${p}평`;
+  }
+  function billStr(won) {
+    return lang === 'en' ? `$${Math.round(won * 7).toLocaleString('en-US')}` : `${won}만 원`;
+  }
+
   let state = {
     season: lsGet('hvac_season', DEFAULTS.season),
     time: lsGet('hvac_time', DEFAULTS.time),
@@ -821,16 +999,17 @@
 
   const DEVICE_OPTIONS = {
     winter: [
-      { id: 'boiler', label: '도시가스 보일러' },
-      { id: 'heatpump', label: '냉난방기(에어컨)' },
-      { id: 'electric', label: '전기히터·온풍기' }
+      { id: 'boiler', ko: '도시가스 보일러', en: 'Gas boiler' },
+      { id: 'heatpump', ko: '냉난방기(에어컨)', en: 'Heat pump (AC)' },
+      { id: 'electric', ko: '전기히터·온풍기', en: 'Electric heater' }
     ],
     summer: [
-      { id: 'inverter', label: '인버터 에어컨' },
-      { id: 'fixed', label: '정속형 에어컨' },
-      { id: 'system', label: '천장형 시스템' }
+      { id: 'inverter', ko: '인버터 에어컨', en: 'Inverter AC' },
+      { id: 'fixed', ko: '정속형 에어컨', en: 'Fixed-speed AC' },
+      { id: 'system', ko: '천장형 시스템', en: 'Ceiling system AC' }
     ]
   };
+  function devLabel(d) { return lang === 'en' ? d.en : d.ko; }
 
   function ensureValidDevice() {
     const valid = DEVICE_OPTIONS[state.season].map(d => d.id);
@@ -851,38 +1030,60 @@
   function buildItems() {
     const b = state.bill;
     const isW = state.season === 'winter';
+    const en = isEn();
     const items = [];
 
     // 0. Time-of-day & Outdoor Temperature priority tip
     const tOut = curOutTemp();
+    const tStr = tempStr(tOut);
     const isDay = state.time === 'day';
     if (isW) {
       if (isDay && tOut >= 0) {
         items.push({
           id: 'wt_day_mild',
-          title: `낮 영상(${tOut}℃): 커튼 열어 햇볕 들이고 환기는 10분 이내`,
-          desc: (state.dir === 'south' || state.dir === 'west' ? '햇볕 잘 드는 방향이라 난방기 출력을 한 단계 낮춰도 실내 온도가 잘 유지됩니다.' : '오전 11시~오후 3시에 짧게 환기한 뒤 바로 닫아 열손실을 줄이세요.'),
+          title: en
+            ? `Mild daytime (${tStr}): open curtains for sun, air out in under 10 min`
+            : `낮 영상(${tStr}): 커튼 열어 햇볕 들이고 환기는 10분 이내`,
+          desc: (state.dir === 'south' || state.dir === 'west'
+            ? pick(
+                '햇볕 잘 드는 방향이라 난방기 출력을 한 단계 낮춰도 실내 온도가 잘 유지됩니다.',
+                'With good sun in this direction, you can drop the heater one level and still stay warm.')
+            : pick(
+                '오전 11시~오후 3시에 짧게 환기한 뒤 바로 닫아 열손실을 줄이세요.',
+                'Vent briefly between 11 a.m. and 3 p.m., then close right away to limit heat loss.')),
           save: Math.max(0.3, b * 0.05)
         });
       } else if (isDay && tOut < 0) {
         items.push({
           id: 'wt_day_cold',
-          title: `낮 영하(${tOut}℃): 환기는 최소(5분) · 출입문 틈새 관리`,
-          desc: '바깥이 영하라 환기할 때 열이 빠르게 빠져나갑니다. 정오 무렵에만 짧게 열어 주세요.',
+          title: en
+            ? `Sub-zero daytime (${tStr}): vent max 5 min · seal door gaps`
+            : `낮 영하(${tStr}): 환기는 최소(5분) · 출입문 틈새 관리`,
+          desc: pick(
+            '바깥이 영하라 환기할 때 열이 빠르게 빠져나갑니다. 정오 무렵에만 짧게 열어 주세요.',
+            'Heat escapes fast when it is below freezing outside. Open the windows briefly around noon only.'),
           save: Math.max(0.3, b * 0.055)
         });
       } else if (!isDay && tOut <= -5) {
         items.push({
           id: 'wt_night_freeze',
-          title: `밤 강추위(${tOut}℃): 완전 전원 OFF 금지 · 동파 주의`,
-          desc: '영하 5℃ 이하에선 보일러를 끄지 말고 외출·저온 유지로 두세요. 배관이 얼면 수리비가 훨씬 큽니다.',
+          title: en
+            ? `Freezing night (${tStr}): never fully power OFF · watch for frozen pipes`
+            : `밤 강추위(${tStr}): 완전 전원 OFF 금지 · 동파 주의`,
+          desc: pick(
+            '영하 5℃ 이하에선 보일러를 끄지 말고 외출·저온 유지로 두세요. 배관이 얼면 수리비가 훨씬 큽니다.',
+            'At 23°F or below, do not turn the boiler off—use Away or Low-Temp mode. Frozen pipes cost far more to repair.'),
           save: Math.max(0.4, b * 0.065)
         });
       } else {
         items.push({
           id: 'wt_night_mild',
-          title: `밤(${tOut}℃): 해 지자마자 커튼 닫고 취침 온도 1~2℃ 낮추기`,
-          desc: '유리창으로 빠져나가는 복사냉기를 막아 밤새 보일러 켜지는 횟수를 줄입니다.',
+          title: en
+            ? `Night (${tStr}): close curtains at sunset, lower sleep temp by 2–4°F`
+            : `밤(${tStr}): 해 지자마자 커튼 닫고 취침 온도 1~2℃ 낮추기`,
+          desc: pick(
+            '유리창으로 빠져나가는 복사냉기를 막아 밤새 보일러 켜지는 횟수를 줄입니다.',
+            'Blocking radiant cold leaking out through the glass reduces how often the boiler fires overnight.'),
           save: Math.max(0.3, b * 0.055)
         });
       }
@@ -890,29 +1091,45 @@
       if (isDay && tOut >= 31) {
         items.push({
           id: 'st_day_hot',
-          title: `낮 폭염(${tOut}℃): 창문 완전 차단 + 에어컨·서큘레이터 병행`,
-          desc: '외부 열기가 강할 땐 창문을 열지 말고, 커튼을 쳐 직사광선부터 막는 게 가장 먼저입니다.',
+          title: en
+            ? `Heat-wave day (${tStr}): block windows completely + run AC with a circulator`
+            : `낮 폭염(${tStr}): 창문 완전 차단 + 에어컨·서큘레이터 병행`,
+          desc: pick(
+            '외부 열기가 강할 땐 창문을 열지 말고, 커튼을 쳐 직사광선부터 막는 게 가장 먼저입니다.',
+            'When outside heat is intense, do not open the windows—first close the curtains to block direct sun.'),
           save: Math.max(0.4, b * 0.06)
         });
       } else if (!isDay && tOut <= 25) {
         items.push({
           id: 'st_night_cool',
-          title: `선선한 밤(${tOut}℃): 에어컨 끄고 맞통풍·선풍기 전환`,
-          desc: '바깥이 25℃ 이하라면 찬 바깥 공기를 들이는 게 전기료 0원으로 가장 시원합니다.',
+          title: en
+            ? `Cool night (${tStr}): turn off the AC, switch to cross-ventilation and a fan`
+            : `선선한 밤(${tStr}): 에어컨 끄고 맞통풍·선풍기 전환`,
+          desc: pick(
+            '바깥이 25℃ 이하라면 찬 바깥 공기를 들이는 게 전기료 0원으로 가장 시원합니다.',
+            'When it is below 77°F outside, bringing in cool night air is the cheapest way to stay cool—zero electricity.'),
           save: Math.max(0.5, b * 0.09)
         });
       } else if (!isDay && tOut > 25) {
         items.push({
           id: 'st_night_warm',
-          title: `열대야(${tOut}℃): 27℃ + 취침 예약 2~3시간 + 선풍기`,
-          desc: '새벽엔 체온이 내려가므로 계속 강하게 틀기보다 예약 정지로 넘겨도 쾌적합니다.',
+          title: en
+            ? `Tropical night (${tStr}): 81°F + 2–3 h sleep timer + fan`
+            : `열대야(${tStr}): 27℃ + 취침 예약 2~3시간 + 선풍기`,
+          desc: pick(
+            '새벽엔 체온이 내려가므로 계속 강하게 틀기보다 예약 정지로 넘겨도 쾌적합니다.',
+            'Body temperature drops before dawn, so a timer shutoff keeps you comfortable without running full blast all night.'),
           save: Math.max(0.3, b * 0.06)
         });
       } else {
         items.push({
           id: 'st_day_mod',
-          title: `낮(${tOut}℃): 에어컨 26~27℃ · 제습 대신 약냉방+선풍기`,
-          desc: '습도가 아주 높지 않다면 일반 냉방+선풍기 조합이 제습 모드보다 전력 효율이 안정적입니다.',
+          title: en
+            ? `Daytime (${tStr}): AC at 79–81°F · gentle cooling + fan instead of dehumidify`
+            : `낮(${tStr}): 에어컨 26~27℃ · 제습 대신 약냉방+선풍기`,
+          desc: pick(
+            '습도가 아주 높지 않다면 일반 냉방+선풍기 조합이 제습 모드보다 전력 효율이 안정적입니다.',
+            'Unless humidity is very high, normal cooling plus a fan is more energy-efficient than dehumidify mode.'),
           save: Math.max(0.3, b * 0.05)
         });
       }
@@ -923,22 +1140,46 @@
       const rate = isW ? 0.11 : 0.08;
       items.push({
         id: isW ? 'w_draft' : 's_film',
-        title: isW ? '창틀 문풍지 + 단열 뽁뽁이 시공' : '서·남향 창문 열차단 필름·암막 커튼',
-        desc: isW ? '단창·외풍이 있으면 난방열의 30% 안팎이 창으로 샙니다. 틈새만 막아도 체감 온도가 확 올라가요.' : '직사광선 열기가 들어오면 에어컨이 쉴 새 없이 돕니다. 낮 시간 창가 차단이 핵심이에요.',
+        title: isW
+          ? pick('창틀 문풍지 + 단열 뽁뽁이 시공', 'Weatherstripping + insulating film on window frames')
+          : pick('서·남향 창문 열차단 필름·암막 커튼', 'Heat-blocking film or blackout curtains on west/south windows'),
+        desc: isW
+          ? pick(
+              '단창·외풍이 있으면 난방열의 30% 안팎이 창으로 샙니다. 틈새만 막아도 체감 온도가 확 올라가요.',
+              'With single glazing and drafts, roughly 30% of heating escapes through the windows. Sealing the gaps alone makes it feel noticeably warmer.')
+          : pick(
+              '직사광선 열기가 들어오면 에어컨이 쉴 새 없이 돕니다. 낮 시간 창가 차단이 핵심이에요.',
+              'When direct sun heats the room, the AC runs nonstop. Blocking the windows during the day is the key.'),
         save: Math.max(0.4, b * rate)
       });
     } else if (state.insul === 'mid') {
       items.push({
         id: isW ? 'w_seal' : 's_blind',
-        title: isW ? '오래된 창문 틈새 실리콘·하단 패드 보강' : '햇빛 드는 시간 블라인드 45° 차단',
-        desc: isW ? '바닥과 창틀 하단으로 들어오는 찬 공기만 막아도 보일러 재가동 횟수가 줄어듭니다.' : '빛은 살리고 열기만 꺾으면 실내 온도가 보통 2℃ 안팎 낮아집니다.',
+        title: isW
+          ? pick('오래된 창문 틈새 실리콘·하단 패드 보강', 'Re-seal old window gaps with silicone and bottom pads')
+          : pick('햇빛 드는 시간 블라인드 45° 차단', 'Tilt blinds to 45° during sunny hours'),
+        desc: isW
+          ? pick(
+              '바닥과 창틀 하단으로 들어오는 찬 공기만 막아도 보일러 재가동 횟수가 줄어듭니다.',
+              'Blocking cold air that seeps in along the floor and lower frame reduces how often the boiler restarts.')
+          : pick(
+              '빛은 살리고 열기만 꺾으면 실내 온도가 보통 2℃ 안팎 낮아집니다.',
+              'Letting light in while deflecting the heat lowers indoor temperature by about 4°F.'),
         save: Math.max(0.3, b * 0.065)
       });
     } else {
       items.push({
         id: isW ? 'w_vent' : 's_night',
-        title: isW ? '환기는 오전 11시~오후 3시, 10분 이내로' : '새벽·저녁 짧은 맞통풍으로 열기 배출',
-        desc: isW ? '단열이 좋아서 잦은 환기보다 한낮에 짧게 열고 바로 닫는 게 열손실이 가장 적습니다.' : '에어컨 켜기 전 5분만 뜨거운 공기를 빼면 초기 전력 피크가 크게 줄어요.',
+        title: isW
+          ? pick('환기는 오전 11시~오후 3시, 10분 이내로', 'Air out between 11 a.m. and 3 p.m. for under 10 min')
+          : pick('새벽·저녁 짧은 맞통풍으로 열기 배출', 'Short cross-ventilation at dawn and dusk to flush out heat'),
+        desc: isW
+          ? pick(
+              '단열이 좋아서 잦은 환기보다 한낮에 짧게 열고 바로 닫는 게 열손실이 가장 적습니다.',
+              'With good insulation, a short mid-day airing and closing right away loses the least heat—better than frequent venting.')
+          : pick(
+              '에어컨 켜기 전 5분만 뜨거운 공기를 빼면 초기 전력 피크가 크게 줄어요.',
+              'Letting the hot air out for just 5 minutes before turning on the AC greatly cuts the initial power spike.'),
         save: Math.max(0.2, b * 0.04)
       });
     }
@@ -947,22 +1188,46 @@
     if (state.space === 'shop') {
       items.push({
         id: isW ? 'w_curtain' : 's_door',
-        title: isW ? '출입문 에어커튼·비닐커튼·도어클로저 점검' : '출입문 자동 닫힘(도어클로저) + 에어커튼',
-        desc: isW ? '손님이 드나들 때마다 찬 바람이 바닥으로 깔립니다. 문 닫히는 속도만 당겨도 확 줄어요.' : '바깥 열기가 그대로 들어오는 출입문만 관리해도 상가 냉방비 누수를 크게 막습니다.',
+        title: isW
+          ? pick('출입문 에어커튼·비닐커튼·도어클로저 점검', 'Check door air curtain, strip curtain, and door closer')
+          : pick('출입문 자동 닫힘(도어클로저) + 에어커튼', 'Self-closing door (closer) + air curtain'),
+        desc: isW
+          ? pick(
+              '손님이 드나들 때마다 찬 바람이 바닥으로 깔립니다. 문 닫히는 속도만 당겨도 확 줄어요.',
+              'Every time customers come and go, cold air spreads across the floor. Speeding up the door closer alone makes a big difference.')
+          : pick(
+              '바깥 열기가 그대로 들어오는 출입문만 관리해도 상가 냉방비 누수를 크게 막습니다.',
+              'Just managing the entrance, where outside heat pours in, prevents a large share of shop cooling losses.'),
         save: Math.max(0.5, b * 0.085)
       });
     } else if (state.space === 'office') {
       items.push({
         id: isW ? 'w_zone' : 's_zone',
-        title: isW ? '자리 비우는 회의실·창고 밸브·스위치 분리' : '퇴근 30분 전 냉방 끄고 송풍 전환',
-        desc: isW ? '안 쓰는 구역까지 같이 데우지 않고, 일하는 구역 중심으로 온도 조절하세요.' : '남은 냉기가 30분은 유지되고, 내부 곰팡이·냄새까지 같이 예방됩니다.',
+        title: isW
+          ? pick('자리 비우는 회의실·창고 밸브·스위치 분리', 'Shut valves/switches in empty meeting rooms and storage')
+          : pick('퇴근 30분 전 냉방 끄고 송풍 전환', '30 min before leaving, turn off cooling and switch to fan only'),
+        desc: isW
+          ? pick(
+              '안 쓰는 구역까지 같이 데우지 않고, 일하는 구역 중심으로 온도 조절하세요.',
+              'Stop heating unused areas and focus temperature control where people actually work.')
+          : pick(
+              '남은 냉기가 30분은 유지되고, 내부 곰팡이·냄새까지 같이 예방됩니다.',
+              'Leftover cool air lasts about 30 minutes, and fan-only mode also helps prevent mold and odors.'),
         save: Math.max(0.3, b * 0.055)
       });
     } else {
       items.push({
         id: isW ? 'w_hum' : 's_fan',
-        title: isW ? '가습기·젖은 수건 병행 (습도 40~50%)' : '선풍기·서큘레이터 동시 가동',
-        desc: isW ? '습도가 10%만 올라가도 공기가 열을 더 잘 머금어 1~2℃ 낮게 틀어도 따뜻합니다.' : '바람이 피부에 닿으면 체감 온도가 2℃가량 내려가 설정 온도를 올릴 수 있어요.',
+        title: isW
+          ? pick('가습기·젖은 수건 병행 (습도 40~50%)', 'Use a humidifier or wet towels (40–50% humidity)')
+          : pick('선풍기·서큘레이터 동시 가동', 'Run a fan or circulator alongside the AC'),
+        desc: isW
+          ? pick(
+              '습도가 10%만 올라가도 공기가 열을 더 잘 머금어 1~2℃ 낮게 틀어도 따뜻합니다.',
+              'Raising humidity by just 10% helps air hold heat, so you can set the heater 2–4°F lower and still feel warm.')
+          : pick(
+              '바람이 피부에 닿으면 체감 온도가 2℃가량 내려가 설정 온도를 올릴 수 있어요.',
+              'Air moving across your skin lowers the felt temperature by about 4°F, letting you raise the thermostat setting.'),
         save: Math.max(0.2, b * 0.05)
       });
     }
@@ -970,8 +1235,16 @@
     // 3. Circulator / Airflow
     items.push({
       id: isW ? 'w_circ' : 's_circ',
-      title: isW ? '서큘레이터를 천장(45~90°)으로 띄우기' : '서큘레이터로 찬 공기 대각선 순환',
-      desc: isW ? '천장에 갇힌 따뜻한 공기를 바닥으로 끌어내려 아래·위 온도 차를 줄입니다.' : '에어컨 바람 방향과 마주 보게 천장 쪽으로 쏘면 구석까지 빨리 식습니다.',
+      title: isW
+        ? pick('서큘레이터를 천장(45~90°)으로 띄우기', 'Aim the circulator toward the ceiling (45–90°)')
+        : pick('서큘레이터로 찬 공기 대각선 순환', 'Circulate cool air diagonally with a circulator'),
+      desc: isW
+        ? pick(
+            '천장에 갇힌 따뜻한 공기를 바닥으로 끌어내려 아래·위 온도 차를 줄입니다.',
+            'It pulls the warm air trapped at the ceiling back down to the floor, reducing the temperature gap between top and bottom.')
+        : pick(
+            '에어컨 바람 방향과 마주 보게 천장 쪽으로 쏘면 구석까지 빨리 식습니다.',
+            "Aiming it up toward the ceiling, facing the AC's airflow, cools the corners faster."),
       save: Math.max(0.3, b * 0.055)
     });
 
@@ -981,32 +1254,42 @@
         if (state.boilerMode === 'ondol') {
           items.push({
             id: 'w_boiler_ondol',
-            title: '온돌 모드: 난방수 55~60℃ 고정 유지',
-            desc: '잘 고르셨어요! 외풍이 있어도 실내온도계 오작동 없이 바닥 열기를 일정하게 지켜 줍니다.',
+            title: pick('온돌 모드: 난방수 55~60℃ 고정 유지', 'Ondol mode: keep the water at a steady 131–140°F'),
+            desc: pick(
+              '잘 고르셨어요! 외풍이 있어도 실내온도계 오작동 없이 바닥 열기를 일정하게 지켜 줍니다.',
+              'Good choice! Even with drafts, it keeps the floor evenly warm without the room thermostat misreading.'),
             save: Math.max(0.4, b * 0.07)
           });
         } else {
           items.push({
             id: 'w_boiler_room',
-            title: '실내 모드: 조절기 위치 확인 + 20~22℃ 설정',
+            title: pick('실내 모드: 조절기 위치 확인 + 20~22℃ 설정', 'Room mode: check thermostat placement + set 68–72°F'),
             desc: state.insul === 'poor'
-              ? '외풍 있는 곳은 실내 센서가 차게 읽어 보일러가 계속 돕니다. 온돌 모드로 바꿔 비교해 보세요.'
-              : '단열이 양호하니 조절기를 외풍·햇빛 없는 안쪽 벽에 두고 20~22℃로 고정하면 효율적입니다.',
+              ? pick(
+                  '외풍 있는 곳은 실내 센서가 차게 읽어 보일러가 계속 돕니다. 온돌 모드로 바꿔 비교해 보세요.',
+                  'With drafts, the room sensor reads cold and the boiler keeps running. Try switching to Ondol mode and compare.')
+              : pick(
+                  '단열이 양호하니 조절기를 외풍·햇빛 없는 안쪽 벽에 두고 20~22℃로 고정하면 효율적입니다.',
+                  'With good insulation, mount the thermostat on an interior wall away from drafts and sunlight, and hold 68–72°F.'),
             save: Math.max(0.4, b * (state.insul === 'poor' ? 0.085 : 0.055))
           });
         }
       } else if (state.device === 'heatpump') {
         items.push({
           id: 'w_hp',
-          title: '필터 먼지 청소 + 날개는 바닥 방향으로',
-          desc: '더운 바람은 위로 올라가니 날개를 아래로 꺾어 줘야 발밑부터 따뜻해집니다.',
+          title: pick('필터 먼지 청소 + 날개는 바닥 방향으로', 'Clean the filter dust + angle the louvers toward the floor'),
+          desc: pick(
+            '더운 바람은 위로 올라가니 날개를 아래로 꺾어 줘야 발밑부터 따뜻해집니다.',
+            'Warm air rises, so pointing the louvers down warms your feet first.'),
           save: Math.max(0.4, b * 0.065)
         });
       } else {
         items.push({
           id: 'w_elec',
-          title: '전기히터는 문풍지 구역에만 집중 + 타이머 플러그',
-          desc: '전열기구는 전력 단가가 높습니다. 공간 전체를 데우지 말고 30~60분 타이머로 쓰세요.',
+          title: pick('전기히터는 문풍지 구역에만 집중 + 타이머 플러그', 'Focus electric heaters on drafty spots + use a timer plug'),
+          desc: pick(
+            '전열기구는 전력 단가가 높습니다. 공간 전체를 데우지 말고 30~60분 타이머로 쓰세요.',
+            "Electric heating costs more per unit. Don't heat the whole room—use a 30–60 minute timer."),
           save: Math.max(0.6, b * 0.095)
         });
       }
@@ -1014,22 +1297,28 @@
       if (state.device === 'inverter') {
         items.push({
           id: 's_inv',
-          title: '인버터는 26℃로 켜 둔 채 껐다 켰다 하지 않기',
-          desc: '30~60분 잠깐 외출할 땐 끄지 않고 1~2℃만 올리는 편이 재가동 전력보다 아낍니다.',
+          title: pick('인버터는 26℃로 켜 둔 채 껐다 켰다 하지 않기', 'Keep the inverter AC at 79°F rather than switching it on and off'),
+          desc: pick(
+            '30~60분 잠깐 외출할 땐 끄지 않고 1~2℃만 올리는 편이 재가동 전력보다 아낍니다.',
+            'For a 30–60 minute errand, leaving it on and raising the setting by 2–4°F uses less than a full restart.'),
           save: Math.max(0.4, b * 0.075)
         });
       } else if (state.device === 'fixed') {
         items.push({
           id: 's_fix',
-          title: '정속형은 강풍으로 빨리 식힌 뒤 끄고 선풍기 전환',
-          desc: '설정 온도에 닿기 전엔 전력 소모가 같으니 약풍으로 길게 트는 것보다 짧고 강하게가 유리합니다.',
+          title: pick('정속형은 강풍으로 빨리 식힌 뒤 끄고 선풍기 전환', 'Fixed-speed AC: cool fast on high, then turn off and switch to a fan'),
+          desc: pick(
+            '설정 온도에 닿기 전엔 전력 소모가 같으니 약풍으로 길게 트는 것보다 짧고 강하게가 유리합니다.',
+            'It uses the same power until reaching the set temperature, so short high-power bursts beat long low-fan runs.'),
           save: Math.max(0.4, b * 0.075)
         });
       } else {
         items.push({
           id: 's_sys',
-          title: '천장형 날개 수평 + 안 쓰는 구역 차단·필터 세척',
-          desc: '찬 공기가 위에서 넓게 퍼지게 수평으로 두고, 2주마다 필터 먼지만 털어도 효율이 확 달라집니다.',
+          title: pick('천장형 날개 수평 + 안 쓰는 구역 차단·필터 세척', 'Ceiling unit: level the louvers + shut unused zones + clean filters'),
+          desc: pick(
+            '찬 공기가 위에서 넓게 퍼지게 수평으로 두고, 2주마다 필터 먼지만 털어도 효율이 확 달라집니다.',
+            'Keep the louvers level so cool air spreads wide from above, and brushing the filter every 2 weeks makes a big efficiency difference.'),
           save: Math.max(0.5, b * 0.07)
         });
       }
@@ -1039,15 +1328,23 @@
     if (isW && (state.dir === 'north' || state.dir === 'west')) {
       items.push({
         id: 'w_dir',
-        title: (state.dir === 'north' ? '북향' : '서향') + ' 창가 저녁 찬기 차단(커튼 길게)',
-        desc: '해가 없는 시간대 복사 냉기가 심하니 바닥에 닿는 긴 커튼으로 공기층을 만들어 주세요.',
+        title: en
+          ? (state.dir === 'north' ? 'North-facing' : 'West-facing') + ' window: block evening chill (long curtains)'
+          : (state.dir === 'north' ? '북향' : '서향') + ' 창가 저녁 찬기 차단(커튼 길게)',
+        desc: pick(
+          '해가 없는 시간대 복사 냉기가 심하니 바닥에 닿는 긴 커튼으로 공기층을 만들어 주세요.',
+          'With no direct sun, radiant chill is strong—hang floor-length curtains to create an insulating air layer.'),
         save: Math.max(0.2, b * 0.04)
       });
     } else if (!isW && (state.dir === 'west' || state.dir === 'south')) {
       items.push({
         id: 's_dir',
-        title: (state.dir === 'west' ? '서향 오후 햇볕' : '남향 한낮 직사광') + ' 집중 차단',
-        desc: '오후 1~5시 열기 유입을 줄이면 에어컨 압축기 가동 시간이 눈에 띄게 줄어듭니다.',
+        title: en
+          ? (state.dir === 'west' ? 'West afternoon sun' : 'South midday sun') + ': block it out'
+          : (state.dir === 'west' ? '서향 오후 햇볕' : '남향 한낮 직사광') + ' 집중 차단',
+        desc: pick(
+          '오후 1~5시 열기 유입을 줄이면 에어컨 압축기 가동 시간이 눈에 띄게 줄어듭니다.',
+          'Cutting heat gain between 1 and 5 p.m. noticeably reduces AC compressor run time.'),
         save: Math.max(0.3, b * 0.05)
       });
     }
@@ -1057,18 +1354,36 @@
 
   function renderDiagram() {
     const isW = state.season === 'winter';
-    const dirName = { south: '남향', east: '동향', west: '서향', north: '북향' }[state.dir];
+    const en = isEn();
+    const dirName = en
+      ? { south: 'South', east: 'East', west: 'West', north: 'North' }[state.dir]
+      : { south: '남향', east: '동향', west: '서향', north: '북향' }[state.dir];
     const tag = document.getElementById('flow-tag');
-    tag.textContent = isW ? '난방 순환' : '냉방 순환';
+    tag.textContent = en
+      ? (isW ? 'Heating circulation' : 'Cooling circulation')
+      : (isW ? '난방 순환' : '냉방 순환');
     tag.className = isW ? 'pill-tag winter' : 'pill-tag';
 
     const winColor = isW ? '#60A5FA' : '#F59E0B';
     const airColor = isW ? '#EF4444' : '#2563EB';
-    const airLabel = isW ? '따뜻한 공기 (위로 뜸)' : '찬 공기 (아래로 가라앉음)';
-    const fanTip = isW ? '천장 45~90° 향하게' : '에어컨 맞은편·천장 대각선';
+    const airLabel = en
+      ? (isW ? 'Warm air (rises)' : 'Cool air (sinks low)')
+      : (isW ? '따뜻한 공기 (위로 뜸)' : '찬 공기 (아래로 가라앉음)');
+    const unitLabel = en ? (isW ? 'Heater' : 'AC') : (isW ? '난방기' : '에어컨');
+    const winLabel = en
+      ? `${dirName} window (${isW ? 'cold & drafts in' : 'heat & sun in'})`
+      : `${dirName} 큰 창문 (${isW ? '찬기·외풍 유입' : '열기·햇볕 유입'})`;
+    const fanName = en ? 'Fan' : '서큘';
+    const fanTipLines = en
+      ? (isW ? ['Aim 45–90° up'] : ['Opposite the AC,', 'aim diagonally up'])
+      : [isW ? '천장 45~90° 향하게' : '에어컨 맞은편·천장 대각선'];
+    const tipYs = fanTipLines.length > 1 ? [118, 130] : [122];
+    const fanTipSvg = fanTipLines.map((line, i) =>
+      `<text x="294" y="${tipYs[i]}" text-anchor="middle" font-size="${en ? 10 : 10.5}" font-weight="600" fill="#0F8A5F">${line}</text>`
+    ).join('');
 
     const svg = `
-    <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="바람길 배치도">
+    <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${en ? 'Airflow layout diagram' : '바람길 배치도'}">
       <defs>
         <marker id="arrAir" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
           <path d="M0,1 L7,4 L0,7 Z" fill="${airColor}" />
@@ -1081,11 +1396,11 @@
       <rect x="20" y="18" width="320" height="136" rx="14" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="2"/>
       <!-- window on top wall -->
       <rect x="112" y="14" width="136" height="9" rx="4" fill="${winColor}"/>
-      <text x="180" y="38" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor" opacity="0.8">${dirName} 큰 창문 (${isW ? '찬기·외풍 유입' : '열기·햇볕 유입'})</text>
+      <text x="180" y="38" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor" opacity="0.8">${winLabel}</text>
 
       <!-- HVAC unit left -->
       <rect x="36" y="66" width="54" height="32" rx="8" fill="${airColor}" opacity="0.16" stroke="${airColor}" stroke-width="1.8"/>
-      <text x="63" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="${airColor}">${isW ? '난방기' : '에어컨'}</text>
+      <text x="63" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="${airColor}">${unitLabel}</text>
 
       <!-- Main airflow curve -->
       ${isW ? `
@@ -1098,30 +1413,43 @@
 
       <!-- Circulator right -->
       <circle cx="294" cy="84" r="22" fill="#0F8A5F" opacity="0.16" stroke="#0F8A5F" stroke-width="1.8"/>
-      <text x="294" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F8A5F">서큘</text>
-      <text x="294" y="122" text-anchor="middle" font-size="10.5" fill="#0F8A5F" font-weight="600">${fanTip}</text>
+      <text x="294" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F8A5F">${fanName}</text>
+      ${fanTipSvg}
 
       <text x="180" y="144" text-anchor="middle" font-size="10.8" fill="currentColor" opacity="0.65">${airLabel}</text>
     </svg>`;
 
     document.getElementById('diagram-box').innerHTML = svg;
-    document.getElementById('diagram-tip').innerHTML = isW
-      ? `<strong>겨울 핵심:</strong> <strong>${dirName}</strong> 창가 쪽으로 찬 공기가 내려오므로, 서큘레이터는 천장 방향으로 비스듬히 쏴서 뜬 온기를 바닥으로 돌려 주세요.`
-      : `<strong>여름 핵심:</strong> 찬 공기가 바닥에만 고이지 않게 서큘레이터를 에어컨 맞은편에 두고 천장 대각선으로 올려 쏘면 <strong>${state.pyeong}평</strong> 전체가 고르게 식습니다.`;
+    document.getElementById('diagram-tip').innerHTML = en
+      ? (isW
+          ? `<strong>Winter key:</strong> Cold air sinks along the <strong>${dirName}</strong> window, so aim the circulator diagonally up toward the ceiling to push the warm air back down to the floor.`
+          : `<strong>Summer key:</strong> So cool air does not pool on the floor, place the circulator opposite the AC and aim it diagonally up at the ceiling so the whole <strong>${areaStr(state.pyeong)}</strong> cools evenly.`)
+      : (isW
+          ? `<strong>겨울 핵심:</strong> <strong>${dirName}</strong> 창가 쪽으로 찬 공기가 내려오므로, 서큘레이터는 천장 방향으로 비스듬히 쏴서 뜬 온기를 바닥으로 돌려 주세요.`
+          : `<strong>여름 핵심:</strong> 찬 공기가 바닥에만 고이지 않게 서큘레이터를 에어컨 맞은편에 두고 천장 대각선으로 올려 쏘면 <strong>${state.pyeong}평</strong> 전체가 고르게 식습니다.`);
   }
 
   function renderSupplies() {
     const isW = state.season === 'winter';
+    const en = isEn();
     const items = isW ? [
-      { icon: '🪟', name: '단열 뽁뽁이·문풍지', sub: '약 1~2만 원 · 창틀 열손실 차단' },
-      { icon: '🌀', name: '저소음 서큘레이터', sub: '약 3~6만 원 · 상하 공기 순환' },
-      { icon: '🌡️', name: '디지털 온습도계', sub: '약 1만 원대 · 적정 습도 확인' },
-      { icon: '⏱️', name: '에너지 타이머 플러그', sub: '약 1~2만 원 · 대기전력 차단' }
+      en ? { icon: '🪟', name: 'Insulating film & weatherstripping', sub: '≈ $7–14 · Blocks window heat loss' }
+         : { icon: '🪟', name: '단열 뽁뽁이·문풍지', sub: '약 1~2만 원 · 창틀 열손실 차단' },
+      en ? { icon: '🌀', name: 'Quiet circulator fan', sub: '≈ $21–42 · Circulates air up and down' }
+         : { icon: '🌀', name: '저소음 서큘레이터', sub: '약 3~6만 원 · 상하 공기 순환' },
+      en ? { icon: '🌡️', name: 'Digital thermo-hygrometer', sub: '≈ $7–13 · Check indoor humidity' }
+         : { icon: '🌡️', name: '디지털 온습도계', sub: '약 1만 원대 · 적정 습도 확인' },
+      en ? { icon: '⏱️', name: 'Energy timer plug', sub: '≈ $7–14 · Cuts standby power' }
+         : { icon: '⏱️', name: '에너지 타이머 플러그', sub: '약 1~2만 원 · 대기전력 차단' }
     ] : [
-      { icon: '🪟', name: '열차단 창문 필름', sub: '약 1~3만 원 · 직사광선 차단' },
-      { icon: '🌀', name: '저소음 서큘레이터', sub: '약 3~6만 원 · 냉기 대각선 확산' },
-      { icon: '❄️', name: '에어컨 필터·클리너', sub: '약 1만 원대 · 풍량·효율 회복' },
-      { icon: '⚡', name: '스마트 전력 측정기', sub: '약 2만 원대 · 과소비 기기 확인' }
+      en ? { icon: '🪟', name: 'Heat-blocking window film', sub: '≈ $7–21 · Blocks direct sunlight' }
+         : { icon: '🪟', name: '열차단 창문 필름', sub: '약 1~3만 원 · 직사광선 차단' },
+      en ? { icon: '🌀', name: 'Quiet circulator fan', sub: '≈ $21–42 · Spreads cool air diagonally' }
+         : { icon: '🌀', name: '저소음 서큘레이터', sub: '약 3~6만 원 · 냉기 대각선 확산' },
+      en ? { icon: '❄️', name: 'AC filter & cleaner', sub: '≈ $7–13 · Restores airflow & efficiency' }
+         : { icon: '❄️', name: '에어컨 필터·클리너', sub: '약 1만 원대 · 풍량·효율 회복' },
+      en ? { icon: '⚡', name: 'Smart plug power meter', sub: '≈ $14–21 · Spot power-hungry devices' }
+         : { icon: '⚡', name: '스마트 전력 측정기', sub: '약 2만 원대 · 과소비 기기 확인' }
     ];
 
     const wrap = document.getElementById('supply-list');
@@ -1137,13 +1465,40 @@
 
     wrap.querySelectorAll('.supply-item').forEach(btn => {
       btn.addEventListener('click', () => {
-        showToast(`준비 중: '${btn.dataset.supply}' 제휴 링크를 이 자리에 연결할 수 있어요.`);
+        showToast(en
+          ? `Coming soon: an affiliate link for '${btn.dataset.supply}' can go here.`
+          : `준비 중: '${btn.dataset.supply}' 제휴 링크를 이 자리에 연결할 수 있어요.`);
       });
     });
   }
 
+  function applyStaticLang() {
+    const t = I18N[lang];
+    document.documentElement.lang = lang;
+    document.title = t.pageTitle;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const v = t[el.dataset.i18n];
+      if (v !== undefined) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const v = t[el.dataset.i18nHtml];
+      if (v !== undefined) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      const v = t[el.dataset.i18nAria];
+      if (v !== undefined) el.setAttribute('aria-label', v);
+    });
+    const koBtn = document.getElementById('btn-lang-ko');
+    const enBtn = document.getElementById('btn-lang-en');
+    koBtn.classList.toggle('active', lang === 'ko');
+    enBtn.classList.toggle('active', lang === 'en');
+    koBtn.setAttribute('aria-pressed', String(lang === 'ko'));
+    enBtn.setAttribute('aria-pressed', String(lang === 'en'));
+  }
+
   function render() {
     ensureValidDevice();
+    const en = isEn();
 
     // Season buttons
     document.getElementById('btn-winter').classList.toggle('active', state.season === 'winter');
@@ -1159,7 +1514,7 @@
     // Dynamic device group
     const devWrap = document.getElementById('grp-device');
     devWrap.innerHTML = DEVICE_OPTIONS[state.season].map(d =>
-      `<button type="button" class="chip ${state.device === d.id ? 'active' : ''}" data-val="${d.id}">${d.label}</button>`
+      `<button type="button" class="chip ${state.device === d.id ? 'active' : ''}" data-val="${d.id}">${devLabel(d)}</button>`
     ).join('');
     devWrap.querySelectorAll('.chip').forEach(b => {
       b.addEventListener('click', () => {
@@ -1176,7 +1531,7 @@
       b.classList.toggle('active', b.dataset.val === state.boilerMode);
     });
 
-    // Time & outdoor temperature slider (-20℃ ~ 50℃)
+    // Time & outdoor temperature slider (-20℃ ~ 50℃ = -4°F ~ 122°F)
     document.querySelectorAll('#grp-time .chip').forEach(b => {
       b.classList.toggle('active', b.dataset.val === state.time);
     });
@@ -1184,21 +1539,27 @@
     const outEnds = document.getElementById('outtemp-ends');
     outInp.min = -20;
     outInp.max = 50;
-    outEnds.innerHTML = '<span>-20℃</span><span>0℃</span><span>15℃</span><span>30℃</span><span>50℃</span>';
+    outEnds.innerHTML = [-20, 0, 15, 30, 50].map(v => `<span>${tempStr(v)}</span>`).join('');
     const curT = curOutTemp();
     outInp.value = Math.max(-20, Math.min(50, curT));
     let tTag = '';
-    if (curT <= -12) tTag = ' (한파)';
-    else if (curT <= -5) tTag = ' (강추위)';
-    else if (curT >= 40) tTag = ' (극한 폭염)';
-    else if (curT >= 33) tTag = ' (폭염)';
-    document.getElementById('val-outtemp').textContent = `${curT}℃${tTag}`;
+    if (curT <= -12) tTag = pick(' (한파)', ' (cold wave)');
+    else if (curT <= -5) tTag = pick(' (강추위)', ' (bitter cold)');
+    else if (curT >= 40) tTag = pick(' (극한 폭염)', ' (extreme heat)');
+    else if (curT >= 33) tTag = pick(' (폭염)', ' (heat wave)');
+    document.getElementById('val-outtemp').textContent = `${tempStr(curT)}${tTag}`;
 
     // Ranges
     document.getElementById('inp-pyeong').value = state.pyeong;
-    document.getElementById('val-pyeong').textContent = `${state.pyeong}평`;
+    document.getElementById('val-pyeong').textContent = areaStr(state.pyeong);
+    document.getElementById('pyeong-ends').innerHTML = [6, 50, 100].map(v => `<span>${areaStr(v)}</span>`).join('');
     document.getElementById('inp-bill').value = state.bill;
-    document.getElementById('val-bill').textContent = `${state.bill}만 원`;
+    document.getElementById('val-bill').textContent = en
+      ? `≈ $${Math.round(state.bill * 7).toLocaleString('en-US')}/mo`
+      : `${state.bill}만 원`;
+    document.getElementById('bill-ends').innerHTML = [5, 50, 150].map(v =>
+      `<span>${billStr(v)}</span>`
+    ).join('');
 
     // Items & savings (cap realistic max saving at 38% of bill)
     const items = buildItems();
@@ -1210,18 +1571,30 @@
     // Hero
     const hero = document.getElementById('hero-card');
     hero.classList.toggle('winter', state.season === 'winter');
-    document.getElementById('hero-save').innerHTML = `약 ${estSave.toFixed(1)}<span>만 원/월</span>`;
-    document.getElementById('hero-pct').textContent = `약 ${pct}% 절감`;
+    document.getElementById('hero-save').innerHTML = en
+      ? `≈ $${Math.round(estSave * 7).toLocaleString('en-US')}<span>/mo</span>`
+      : `약 ${estSave.toFixed(1)}<span>만 원/월</span>`;
+    document.getElementById('hero-pct').textContent = en ? `≈ ${pct}% saved` : `약 ${pct}% 절감`;
     document.getElementById('hero-bar').style.width = `${Math.min(100, pct * 2)}%`;
-    document.getElementById('hero-annual').textContent = `6개월 기준 약 ${(estSave * 6).toFixed(0)}만 원 절약`;
+    document.getElementById('hero-annual').textContent = en
+      ? `≈ $${Math.round(estSave * 6 * 7).toLocaleString('en-US')} saved over 6 months`
+      : `6개월 기준 약 ${(estSave * 6).toFixed(0)}만 원 절약`;
 
     const tOut = curOutTemp();
-    const timeLabel = state.time === 'day' ? '낮' : '밤';
-    const insulText = { good: '단열 양호', mid: '노후 창호', poor: '단창·외풍' }[state.insul];
-    const dirText = { south: '남향', east: '동향', west: '서향', north: '북향' }[state.dir];
-    document.getElementById('hero-summary').textContent = state.season === 'winter'
-      ? `${timeLabel} · 외기 ${tOut}℃ / ${dirText}·${insulText} ${state.pyeong}평 기준: ${items[0].title}부터 챙기시면 효과적입니다.`
-      : `${timeLabel} · 외기 ${tOut}℃ / ${dirText}·${insulText} ${state.pyeong}평 기준: ${items[0].title}부터 적용해 보세요.`;
+    const timeLabel = state.time === 'day' ? pick('낮', 'Day') : pick('밤', 'Night');
+    const insulText = en
+      ? { good: 'Well insulated', mid: 'Older windows', poor: 'Single glazing & drafts' }[state.insul]
+      : { good: '단열 양호', mid: '노후 창호', poor: '단창·외풍' }[state.insul];
+    const dirText = en
+      ? { south: 'South', east: 'East', west: 'West', north: 'North' }[state.dir]
+      : { south: '남향', east: '동향', west: '서향', north: '북향' }[state.dir];
+    document.getElementById('hero-summary').textContent = en
+      ? (state.season === 'winter'
+          ? `${timeLabel} · outdoor ${tempStr(tOut)} / ${dirText}-facing · ${insulText} · ${areaStr(state.pyeong)} — best place to start: ${items[0].title}.`
+          : `${timeLabel} · outdoor ${tempStr(tOut)} / ${dirText}-facing · ${insulText} · ${areaStr(state.pyeong)} — good place to start: ${items[0].title}.`)
+      : (state.season === 'winter'
+          ? `${timeLabel} · 외기 ${tempStr(tOut)} / ${dirText}·${insulText} ${state.pyeong}평 기준: ${items[0].title}부터 챙기시면 효과적입니다.`
+          : `${timeLabel} · 외기 ${tempStr(tOut)} / ${dirText}·${insulText} ${state.pyeong}평 기준: ${items[0].title}부터 적용해 보세요.`);
 
     // Checklist
     let doneCount = 0;
@@ -1230,13 +1603,15 @@
     listEl.innerHTML = items.map(it => {
       const done = lsGet(`chk_${it.id}`, '0') === '1';
       if (done) { doneCount++; doneSave += it.save; }
+      const doneTag = pick('적용 중', 'Applied');
+      const saveTag = en ? `+$${Math.round(it.save * 7)}` : `+${it.save.toFixed(1)}만`;
       return `
         <div class="check-item ${done ? 'done' : ''}" role="checkbox" aria-checked="${done}" tabindex="0" data-id="${it.id}">
           <span class="check-box">${done ? '✓' : ''}</span>
           <div class="check-body">
             <div class="check-head">
-              <span class="check-name">${it.title}${done ? '<span class="check-done-tag">적용 중</span>' : ''}</span>
-              <span class="check-save">+${it.save.toFixed(1)}만</span>
+              <span class="check-name">${it.title}${done ? `<span class="check-done-tag">${doneTag}</span>` : ''}</span>
+              <span class="check-save">${saveTag}</span>
             </div>
             <p class="check-desc">${it.desc}</p>
           </div>
@@ -1258,14 +1633,29 @@
     });
 
     const cappedDoneSave = Math.min(doneSave, maxCap);
-    document.getElementById('hero-checked').textContent = `체크 완료 ${doneCount}/${items.length}건`;
+    document.getElementById('hero-checked').textContent = en
+      ? `Checked ${doneCount}/${items.length}`
+      : `체크 완료 ${doneCount}/${items.length}건`;
     document.getElementById('chk-sum').textContent = doneCount > 0
-      ? `실천 중 약 ${cappedDoneSave.toFixed(1)}만 원/월`
-      : '눌러서 체크하세요';
+      ? (en
+          ? `Saving ≈ $${Math.round(cappedDoneSave * 7).toLocaleString('en-US')}/mo`
+          : `실천 중 약 ${cappedDoneSave.toFixed(1)}만 원/월`)
+      : pick('눌러서 체크하세요', 'Tap to check off');
 
     renderDiagram();
     renderSupplies();
   }
+
+  // Bind language toggle
+  ['ko', 'en'].forEach(l => {
+    document.getElementById(`btn-lang-${l}`).addEventListener('click', () => {
+      if (lang === l) return;
+      lang = l;
+      lsSet('hvac_lang', lang);
+      applyStaticLang();
+      render();
+    });
+  });
 
   // Bind season
   document.getElementById('btn-winter').addEventListener('click', () => {
@@ -1352,30 +1742,48 @@
     };
     const keyMap = { boilerMode: 'hvac_boiler_mode', outTempW: 'hvac_outtemp_w', outTempS: 'hvac_outtemp_s' };
     Object.entries(DEFAULTS).forEach(([k, v]) => lsSet(keyMap[k] || `hvac_${k}`, v));
-    showToast('기본값으로 되돌렸어요.');
+    showToast(pick('기본값으로 되돌렸어요.', 'Reset to defaults.'));
     render();
   });
 
 
   document.getElementById('btn-copy-summary').addEventListener('click', () => {
+    const en = isEn();
     const tOut = curOutTemp();
-    const sText = state.season === 'winter' ? '겨울 난방' : '여름 냉방';
-    const tmText = state.time === 'day' ? '낮' : '밤';
-    const spText = { home: '가정집', studio: '원룸·오피스텔', shop: '상가·가게', office: '소형 사무실' }[state.space];
-    const dirText = { south: '남향', east: '동향', west: '서향', north: '북향' }[state.dir];
-    const inText = { good: '좋음(이중창)', mid: '보통(오래된 창)', poor: '약함(단창·외풍)' }[state.insul];
-    const devText = DEVICE_OPTIONS[state.season].find(d => d.id === state.device)?.label || '';
+    const sText = en
+      ? (state.season === 'winter' ? 'Winter heating' : 'Summer cooling')
+      : (state.season === 'winter' ? '겨울 난방' : '여름 냉방');
+    const tmText = state.time === 'day' ? pick('낮', 'Day') : pick('밤', 'Night');
+    const spText = en
+      ? { home: 'Home', studio: 'Studio / officetel', shop: 'Shop / storefront', office: 'Small office' }[state.space]
+      : { home: '가정집', studio: '원룸·오피스텔', shop: '상가·가게', office: '소형 사무실' }[state.space];
+    const dirText = en
+      ? { south: 'South-facing', east: 'East-facing', west: 'West-facing', north: 'North-facing' }[state.dir]
+      : { south: '남향', east: '동향', west: '서향', north: '북향' }[state.dir];
+    const inText = en
+      ? { good: 'Good (double-glazed)', mid: 'Fair (older windows)', poor: 'Poor (single glazing & drafts)' }[state.insul]
+      : { good: '좋음(이중창)', mid: '보통(오래된 창)', poor: '약함(단창·외풍)' }[state.insul];
+    const devObj = DEVICE_OPTIONS[state.season].find(d => d.id === state.device);
+    const devText = devObj ? devLabel(devObj) : '';
     const bmText = (state.season === 'winter' && state.device === 'boiler')
-      ? ` (${state.boilerMode === 'ondol' ? '온돌 모드' : '실내 모드'})` : '';
+      ? (en
+          ? ` (${state.boilerMode === 'ondol' ? 'Ondol mode' : 'Room mode'})`
+          : ` (${state.boilerMode === 'ondol' ? '온돌 모드' : '실내 모드'})`)
+      : '';
     const saveTxt = document.getElementById('hero-save').textContent.replace(/\s+/g, ' ').trim();
-    const text = `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 외기 ${tOut}℃\n• 공간: ${spText} ${state.pyeong}평 · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비 ${state.bill}만 원\n• 예상 절감: ${saveTxt}`;
+    const text = en
+      ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Monthly bill ≈ $${Math.round(state.bill * 7).toLocaleString('en-US')}/mo\n• Estimated savings: ${saveTxt}`
+      : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 외기 ${tOut}℃\n• 공간: ${spText} ${state.pyeong}평 · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비 ${state.bill}만 원\n• 예상 절감: ${saveTxt}`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast('진단 요약을 복사했어요!')).catch(() => showToast('복사에 실패했어요.'));
+      navigator.clipboard.writeText(text)
+        .then(() => showToast(pick('진단 요약을 복사했어요!', 'Diagnosis summary copied!')))
+        .catch(() => showToast(pick('복사에 실패했어요.', 'Copy failed.')));
     } else {
-      showToast('이 브라우저에선 자동 복사가 제한돼요.');
+      showToast(pick('이 브라우저에선 자동 복사가 제한돼요.', "Automatic copy isn't available in this browser."));
     }
   });
 
+  applyStaticLang();
   render();
 })();
 </script>
