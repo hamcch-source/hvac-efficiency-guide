@@ -757,15 +757,25 @@
   }
   .reset-btn {
     appearance: none;
-    border: 0;
-    background: transparent;
-    color: var(--quiet);
+    border: 1.5px solid #9CA3AF;
+    background: #E5E7EB;
+    color: #000000;
     font-family: inherit;
     font-size: 17px;
-    font-weight: 700;
-    padding: 6px 8px;
+    font-weight: 800;
+    padding: 8px 14px;
     min-height: 40px;
+    border-radius: 999px;
+    white-space: nowrap;
     cursor: pointer;
+    transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 120ms ease-out;
+  }
+  .reset-btn:hover { background: #D1D5DB; border-color: #6B7280; }
+  .reset-btn:active { background: #C4CAD2; border-color: #6B7280; transform: scale(.97); }
+  @media (prefers-color-scheme: dark) {
+    .reset-btn { background: #374151; border-color: #6B7280; color: #FFFFFF; }
+    .reset-btn:hover { background: #4B5563; border-color: #9CA3AF; }
+    .reset-btn:active { background: #556070; border-color: #9CA3AF; }
   }
 </style>
 </head>
