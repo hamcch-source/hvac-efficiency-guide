@@ -114,7 +114,7 @@
   }
   .lang-seg button {
     appearance: none;
-    border: 0;
+    border: 1.5px solid #6B7280;
     background: transparent;
     color: var(--quiet);
     font-family: inherit;
@@ -130,8 +130,13 @@
   .lang-seg button.active {
     background: var(--key);
     color: var(--on-key);
+    border: 2px solid #111827;
   }
   .lang-seg button:active { transform: scale(.97); }
+  @media (prefers-color-scheme: dark) {
+    .lang-seg button { border-color: #9CA3AF; }
+    .lang-seg button.active { border-color: #111827; }
+  }
   .title-block h1 {
     margin: 0;
     font-size: 27px;
@@ -162,7 +167,7 @@
   }
   .season-seg button {
     appearance: none;
-    border: 0;
+    border: 1.5px solid #6B7280;
     background: transparent;
     color: var(--quiet);
     font-family: inherit;
@@ -177,12 +182,19 @@
   .season-seg button#btn-winter.active {
     background: var(--red-solid);
     color: #FFFFFF;
+    border: 2px solid #111827;
   }
   .season-seg button#btn-summer.active {
     background: var(--blue-solid);
     color: #FFFFFF;
+    border: 2px solid #111827;
   }
   .season-seg button:active { transform: scale(.97); }
+  @media (prefers-color-scheme: dark) {
+    .season-seg button { border-color: #9CA3AF; }
+    .season-seg button#btn-winter.active,
+    .season-seg button#btn-summer.active { border-color: #FFFFFF; }
+  }
 
   /* Desktop header: title | season switch | language switch on one row */
   @media (min-width: 780px) {
@@ -360,7 +372,7 @@
   .chips.c3 .chip { font-size: 20px; padding: 12px 3px; }
   .chip {
     appearance: none;
-    border: 0;
+    border: 1.5px solid #6B7280;
     background: var(--fill);
     color: var(--text);
     font-family: inherit;
@@ -379,17 +391,16 @@
     background: var(--green-solid);
     color: #FFFFFF;
     font-weight: 700;
+    border: 2px solid #111827;
   }
   /* Insulation strength gradient (weak = lighter, strong = darker, low saturation sage) */
   #grp-insul .chip[data-val="poor"].active {
     background: #DDE7E3;
     color: #263D34;
-    box-shadow: inset 0 0 0 1.5px #9DB4AB;
   }
   #grp-insul .chip[data-val="mid"].active {
     background: #AFC4BC;
     color: #1E352D;
-    box-shadow: inset 0 0 0 1.5px #7B968B;
   }
   #grp-insul .chip[data-val="good"].active {
     background: var(--green-solid);
@@ -425,15 +436,17 @@
     font-weight: 700;
   }
   @media (prefers-color-scheme: dark) {
+    .chip { border-color: #9CA3AF; }
+    .chip.active { border-color: #FFFFFF; }
     #grp-insul .chip[data-val="poor"].active {
       background: #D1DDD8;
       color: #1E352D;
-      box-shadow: none;
+      border-color: #111827;
     }
     #grp-insul .chip[data-val="mid"].active {
       background: #9FB5AD;
       color: #142620;
-      box-shadow: none;
+      border-color: #111827;
     }
     #grp-insul .chip[data-val="good"].active {
       background: var(--green-solid);
@@ -451,10 +464,12 @@
     #grp-time .chip[data-val="day"].active {
       background: #7DD3FC;
       color: #082F49;
+      border-color: #111827;
     }
     #grp-time .chip[data-val="night"].active {
       background: #A0A7B0;
       color: #181C21;
+      border-color: #111827;
     }
   }
   .chip:active { transform: scale(.97); }
@@ -638,7 +653,7 @@
     padding: 11px 12px;
     border-radius: 12px;
     background: var(--fill);
-    border: 0;
+    border: 1.5px solid #6B7280;
     width: 100%;
     text-align: left;
     font-family: inherit;
@@ -648,6 +663,9 @@
     transition: transform 120ms ease-out;
   }
   .supply-item:active { transform: scale(.98); }
+  @media (prefers-color-scheme: dark) {
+    .supply-item { border-color: #9CA3AF; }
+  }
   .supply-item img {
     width: 34px;
     height: 34px;
@@ -700,6 +718,7 @@
     width: 100%;
     min-height: 56px;
     border-radius: 14px;
+    border: 2px solid #1F3D33;
     background: var(--green-solid);
     color: #FFFFFF;
     font-size: 20px;
@@ -708,6 +727,9 @@
     transition: transform 120ms ease-out;
   }
   .cta:active { transform: scale(.98); }
+  @media (prefers-color-scheme: dark) {
+    .cta { border-color: #FFFFFF; }
+  }
 
   /* CTA row: copy + share */
   .cta-row {
@@ -717,7 +739,6 @@
   }
   .cta-row .cta {
     width: auto;
-    border: 0;
     cursor: pointer;
     font-family: inherit;
     padding: 0 14px;
@@ -730,7 +751,7 @@
     white-space: nowrap;
     background: #FACC15;
     color: #1F2937;
-    border: 1.5px solid rgb(161 98 7 / .35);
+    border: 2px solid #713F12;
   }
   .cta-row .cta-share:hover { background: #EAB308; }
   .cta-row .cta-share:focus-visible { outline: 2px solid #1F2937; outline-offset: 2px; }
@@ -757,7 +778,7 @@
   }
   .reset-btn {
     appearance: none;
-    border: 1.5px solid #9CA3AF;
+    border: 1.5px solid #6B7280;
     background: #E5E7EB;
     color: #000000;
     font-family: inherit;
@@ -770,12 +791,12 @@
     cursor: pointer;
     transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 120ms ease-out;
   }
-  .reset-btn:hover { background: #D1D5DB; border-color: #6B7280; }
-  .reset-btn:active { background: #C4CAD2; border-color: #6B7280; transform: scale(.97); }
+  .reset-btn:hover { background: #D1D5DB; border-color: #374151; }
+  .reset-btn:active { background: #C4CAD2; border-color: #374151; transform: scale(.97); }
   @media (prefers-color-scheme: dark) {
-    .reset-btn { background: #374151; border-color: #6B7280; color: #FFFFFF; }
-    .reset-btn:hover { background: #4B5563; border-color: #9CA3AF; }
-    .reset-btn:active { background: #556070; border-color: #9CA3AF; }
+    .reset-btn { background: #374151; border-color: #9CA3AF; color: #FFFFFF; }
+    .reset-btn:hover { background: #4B5563; border-color: #D1D5DB; }
+    .reset-btn:active { background: #556070; border-color: #D1D5DB; }
   }
 </style>
 </head>
