@@ -627,8 +627,9 @@
     gap: 8px;
   }
   @media (min-width: 520px) {
-    .supply-list { grid-template-columns: 1fr 1fr; }
+    .supply-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  .supply-item > span { min-width: 0; }
   .supply-item {
     display: flex;
     align-items: center;
