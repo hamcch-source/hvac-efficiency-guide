@@ -2481,6 +2481,7 @@
       lsSet('hvac_lang', lang);
       applyStaticLang();
       render();
+      alignScrollFab();
     });
   });
 
@@ -2693,6 +2694,24 @@
   document.getElementById('btn-scroll-up').addEventListener('click', () => scrollByScreen(-1));
   document.getElementById('btn-scroll-down').addEventListener('click', () => scrollByScreen(1));
 
+  // Align the floating ▲ / ▼ column horizontally with the center of the Reset button
+  function alignScrollFab() {
+    const resetBtn = document.getElementById('btn-reset');
+    const scrollFab = document.getElementById('scroll-fab');
+    if (!resetBtn || !scrollFab) return;
+    const r = resetBtn.getBoundingClientRect();
+    const fabW = scrollFab.offsetWidth || 44;
+    if (r.width > 0) {
+      const cx = r.left + r.width / 2;
+      const left = Math.max(8, Math.min(window.innerWidth - fabW - 8, Math.round(cx - fabW / 2)));
+      scrollFab.style.left = left + 'px';
+      scrollFab.style.right = 'auto';
+    }
+  }
+  window.addEventListener('DOMContentLoaded', alignScrollFab);
+  window.addEventListener('load', alignScrollFab);
+  window.addEventListener('resize', alignScrollFab);
+
   if (window.matchMedia) {
     const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
     if (darkMq.addEventListener) darkMq.addEventListener('change', render);
@@ -2701,6 +2720,7 @@
   applyStaticLang();
   render();
   initFx();
+  alignScrollFab();
 })();
 </script>
 </body>
