@@ -1413,52 +1413,103 @@
     return state[SET_TEMP_CFG[activeSetTempMode()].key];
   }
 
-  // Recommended setpoint band for each slider. It follows the selected options:
-  //   Ondol water: 55~60℃ base · 53~58℃ with good insulation · 57~62℃ with poor insulation or ≤ -5℃
-  //   Room / heat pump: 20~22℃ base · 19~21℃ good · 20~21℃ poor or ≤ -5℃ · electric heater 18~20℃
-  //   AC: inverter & ceiling system 26~28℃ · fixed-speed 25~27℃
+  // Recommended setpoint band for each slider. It follows the selected options AND live outdoor temperature:
+  //   Winter heat — 4 outdoor levels (mild ≥5℃ · normal 0~4℃ · cold -9~-1℃ · severe ≤-10℃)
+  //     Ondol water (40~75℃): 50~55 · 55~60 · 58~63 · 62~67, then -2℃ good / +2℃ poor insulation
+  //     Room / heat pump (16~28℃): 18~20 · 20~22 · 20~21 · 19~21, then -1℃ good / +1℃ poor insulation
+  //     Electric heater (16~28℃): 18~20 · 18~19 at ≤ -10℃
+  //   Summer AC — 4 outdoor levels (cool ≤27℃ · normal 28~32℃ · hot 33~36℃ · extreme ≥37℃)
+  //     Inverter / ceiling (18~30℃): 27~29 · 26~28 · 25~27 · 24~26, then -1℃ for fixed-speed AC
+  //   Bands are always clamped to the slider's own range.
+  function clampBand(lo, hi, min, max) {
+    const c = v => Math.max(min, Math.min(max, v));
+    return { lo: c(lo), hi: c(hi) };
+  }
+  const HEAT_BASE = {
+    ondol: { mild: [50, 55], normal: [55, 60], cold: [58, 63], severe: [62, 67] },
+    room: { mild: [18, 20], normal: [20, 22], cold: [20, 21], severe: [19, 21] }
+  };
+  const AC_BASE = {
+    cool: [27, 29], normal: [26, 28], hot: [25, 27], extreme: [24, 26]
+  };
+  function winterHeatLevel(t) {
+    if (t >= 5) return 'mild';
+    if (t >= 0) return 'normal';
+    if (t >= -9) return 'cold';
+    return 'severe';
+  }
+  function heatRecBandFor(kind, insul, level) {
+    const base = HEAT_BASE[kind][level];
+    const adj = insul === 'good' ? (kind === 'ondol' ? -2 : -1)
+      : insul === 'poor' ? (kind === 'ondol' ? 2 : 1) : 0;
+    const lim = kind === 'ondol' ? [40, 75] : [16, 28];
+    const b = clampBand(base[0] + adj, base[1] + adj, lim[0], lim[1]);
+    return { lo: b.lo, hi: b.hi, variant: `${kind}-${level}` };
+  }
   function heatRecBand() {
-    const cold = state.season === 'winter' && curOutTemp() <= -5;
-    if (state.season === 'winter' && state.device === 'electric') {
-      return { lo: 18, hi: 20, variant: 'electric' };
+    // The heat slider only applies in winter; in summer keep the neutral default band.
+    if (state.season !== 'winter') {
+      const kind = heatTempMode();
+      const base = HEAT_BASE[kind].normal;
+      return { lo: base[0], hi: base[1], variant: `${kind}-normal` };
     }
-    if (heatTempMode() === 'ondol') {
-      if (state.insul === 'good') return { lo: 53, hi: 58, variant: 'ondol-good' };
-      if (state.insul === 'poor' || cold) return { lo: 57, hi: 62, variant: 'ondol-cold' };
-      return { lo: 55, hi: 60, variant: 'ondol-mid' };
+    const t = curOutTemp();
+    if (state.device === 'electric') {
+      const b = clampBand(18, t <= -10 ? 19 : 20, 16, 28);
+      return { lo: b.lo, hi: b.hi, variant: t <= -10 ? 'electric-severe' : 'electric' };
     }
-    if (state.insul === 'good') return { lo: 19, hi: 21, variant: 'room-good' };
-    if (state.insul === 'poor' || cold) return { lo: 20, hi: 21, variant: 'room-cold' };
-    return { lo: 20, hi: 22, variant: 'room-mid' };
+    return heatRecBandFor(heatTempMode(), state.insul, winterHeatLevel(t));
+  }
+  function acLevel(t) {
+    if (t <= 27) return 'cool';
+    if (t <= 32) return 'normal';
+    if (t <= 36) return 'hot';
+    return 'extreme';
+  }
+  function acRecBandFor(level, device) {
+    const base = AC_BASE[level];
+    const adj = device === 'fixed' ? -1 : 0;
+    const b = clampBand(base[0] + adj, base[1] + adj, 18, 30);
+    return { lo: b.lo, hi: b.hi, variant: device === 'fixed' ? 'ac-fixed' : `ac-${level}` };
   }
   function acRecBand() {
-    if (state.season === 'summer' && state.device === 'fixed') return { lo: 25, hi: 27, variant: 'ac-fixed' };
-    if (state.season === 'summer' && state.device === 'system') return { lo: 26, hi: 28, variant: 'ac-system' };
-    return { lo: 26, hi: 28, variant: 'ac-inverter' };
+    // The AC slider only applies in summer; in winter keep the neutral default band.
+    if (state.season !== 'summer') return acRecBandFor('normal', state.device);
+    return acRecBandFor(acLevel(curOutTemp()), state.device);
   }
   const REC_NOTES = {
     ko: {
-      'ondol-mid': '가장 효율 좋은 구간',
-      'ondol-good': '단열 좋음 · 살짝 낮춰도 충분',
-      'ondol-cold': '단열 약함·한파 · 살짝 올려 여유',
-      'room-mid': '적정 실내 온도',
-      'room-good': '단열 좋음 · 살짝 낮게',
-      'room-cold': '내복·보조 난방 보강',
+      'ondol-mild': '포근한 날 · 기본 난방수',
+      'ondol-normal': '표준 난방수 구간',
+      'ondol-cold': '추운 날 · 살짝 올려 여유',
+      'ondol-severe': '강추위 · 동파·과열 주의',
+      'room-mild': '포근한 날 · 기본 실내 온도',
+      'room-normal': '적정 실내 온도',
+      'room-cold': '내복·보조 난방 보강 권장',
+      'room-severe': '과난방 대신 보온·동파 주의',
       'electric': '보조 난방·타이머 권장',
-      'ac-inverter': '유지 운전',
-      'ac-system': '구역 차단 병행',
+      'electric-severe': '강추위 · 보조 난방·타이머 권장',
+      'ac-cool': '환기·선풍기 병행 추천',
+      'ac-normal': '표준 절약 권장',
+      'ac-hot': '선풍기 동시 가동 권장',
+      'ac-extreme': '커튼 차단·건강 주의',
       'ac-fixed': '강풍 후 선풍기 전환'
     },
     en: {
-      'ondol-mid': 'Most efficient range',
-      'ondol-good': 'Good insulation · slightly lower is fine',
-      'ondol-cold': 'Poor insulation / cold snap · a bit higher for margin',
-      'room-mid': 'Recommended indoor temp',
-      'room-good': 'Good insulation · slightly lower',
+      'ondol-mild': 'Mild day · standard water temp',
+      'ondol-normal': 'Standard water temperature',
+      'ondol-cold': 'Cold day · a bit higher for margin',
+      'ondol-severe': 'Bitter cold · watch for frozen pipes & overheating',
+      'room-mild': 'Mild day · standard indoor temp',
+      'room-normal': 'Recommended indoor temp',
       'room-cold': 'Add layers & backup heat',
+      'room-severe': 'Avoid overheating · insulate & watch pipes',
       'electric': 'Backup heat · use a timer',
-      'ac-inverter': 'Hold steady',
-      'ac-system': 'Shut off unused zones',
+      'electric-severe': 'Bitter cold · backup heat & timer',
+      'ac-cool': 'Ventilate & use a fan together',
+      'ac-normal': 'Standard saving setting',
+      'ac-hot': 'Run a fan alongside',
+      'ac-extreme': 'Block the sun · mind your health',
       'ac-fixed': 'Blast on high, then switch to a fan'
     }
   };
@@ -1513,6 +1564,7 @@
     const isW = state.season === 'winter';
     const en = isEn();
     const items = [];
+    const acB = state.season === 'summer' ? acRecBand() : null;
 
     // 0. Time-of-day & Outdoor Temperature priority tip
     const tOut = curOutTemp();
@@ -1595,8 +1647,8 @@
         items.push({
           id: 'st_night_warm',
           title: en
-            ? `Tropical night (${tStr}): 81°F + 2–3 h sleep timer + fan`
-            : `열대야(${tStr}): 27℃ + 취침 예약 2~3시간 + 선풍기`,
+            ? `Tropical night (${tStr}): ${tempStr(acB.lo)} + 2–3 h sleep timer + fan`
+            : `열대야(${tStr}): ${acB.lo}℃ + 취침 예약 2~3시간 + 선풍기`,
           desc: pick(
             '새벽엔 체온이 내려가므로 계속 강하게 틀기보다 예약 정지로 넘겨도 쾌적합니다.',
             'Body temperature drops before dawn, so a timer shutoff keeps you comfortable without running full blast all night.'),
@@ -1606,8 +1658,8 @@
         items.push({
           id: 'st_day_mod',
           title: en
-            ? `Daytime (${tStr}): AC at 79–81°F · gentle cooling + fan instead of dehumidify`
-            : `낮(${tStr}): 에어컨 26~27℃ · 제습 대신 약냉방+선풍기`,
+            ? `Daytime (${tStr}): AC at ${tempRangeStr(acB.lo, acB.hi)} · gentle cooling + fan instead of dehumidify`
+            : `낮(${tStr}): 에어컨 ${acB.lo}~${acB.hi}℃ · 제습 대신 약냉방+선풍기`,
           desc: pick(
             '습도가 아주 높지 않다면 일반 냉방+선풍기 조합이 제습 모드보다 전력 효율이 안정적입니다.',
             'Unless humidity is very high, normal cooling plus a fan is more energy-efficient than dehumidify mode.'),
@@ -1737,6 +1789,8 @@
           const ob = heatRecBand();
           const obKo = tempRangeStr(ob.lo, ob.hi);
           const obEn = tempRangeStr(ob.lo, ob.hi);
+          const rbM = heatRecBandFor('room', state.insul, winterHeatLevel(curOutTemp()));
+          const rbMKo = tempRangeStr(rbM.lo, rbM.hi);
           items.push({
             id: 'w_boiler_ondol',
             title: insulGood
@@ -1744,8 +1798,8 @@
               : pick(`온돌 모드 추천: 난방수 ${obKo} 고정 유지`, `Ondol mode recommended: hold water at ${obEn}`),
             desc: insulGood
               ? pick(
-                  '단열이 좋은 곳은 온돌·실내 모드 모두 괜찮지만, 실내 20~22℃ 고정으로 과열을 막으면 더 효율적입니다.',
-                  'With good insulation, Ondol and Room mode both work—holding 68–72°F indoors prevents overheating and saves even more.')
+                  `단열이 좋은 곳은 온돌·실내 모드 모두 괜찮지만, 온돌 난방수 ${obKo}·실내 ${rbMKo} 고정으로 과열을 막으면 더 효율적입니다.`,
+                  `With good insulation, Ondol and Room mode both work—holding water at ${obEn} or the room at ${rbMKo} prevents overheating and saves even more.`)
               : pick(
                   '단열이 약한 곳(특히 단독주택)은 외풍 때문에 실내 센서가 오작동하기 쉬워 온돌 모드로 바닥 열기를 지켜야 절감됩니다.',
                   'In drafty or poorly insulated homes (especially detached houses), room sensors misread cold air—Ondol mode saves more by keeping the floor evenly warm.'),
@@ -1754,15 +1808,17 @@
               : Math.max(0.4, b * (state.insul === 'poor' ? 0.09 : 0.075))
           });
         } else {
+          const rbR = heatRecBand();
+          const rbRTxt = tempRangeStr(rbR.lo, rbR.hi);
           items.push({
             id: 'w_boiler_room',
             title: insulGood
-              ? pick('실내 모드: 조절기 위치 확인 + 20~22℃ 설정', 'Room mode: check thermostat placement + set 68–72°F')
+              ? pick(`실내 모드: 조절기 위치 확인 + ${rbRTxt} 설정`, `Room mode: check thermostat placement + set ${rbRTxt}`)
               : pick('실내 모드 주의: 온돌 모드로 바꾸면 더 아껴요', 'Room mode: switch to Ondol mode to save more'),
             desc: insulGood
               ? pick(
-                  '단열이 좋아 외풍이 적으니 조절기를 외풍·햇빛 없는 안쪽 벽에 두고 20~22℃로 고정하면 효율적입니다.',
-                  'With good insulation and few drafts, mount the thermostat on an interior wall away from drafts and sunlight, and hold 68–72°F.')
+                  `단열이 좋아 외풍이 적으니 조절기를 외풍·햇빛 없는 안쪽 벽에 두고 ${rbRTxt}로 고정하면 효율적입니다.`,
+                  `With good insulation and few drafts, mount the thermostat on an interior wall away from drafts and sunlight, and hold ${rbRTxt}.`)
               : pick(
                   "단열이 약한 주택(특히 단독주택)은 실내 센서가 찬 바람을 읽어 보일러가 계속 돕니다. 위에서 '온돌 모드'를 눌러 비교해 보세요.",
                   'In drafty/poorly insulated homes (especially detached houses), cold drafts trick the room sensor into running nonstop. Tap Ondol mode above to compare.'),
@@ -1792,12 +1848,13 @@
       }
     } else {
       if (state.device === 'inverter') {
+        const invT = tempStr(acB.lo);
         items.push({
           id: 's_inv',
-          title: pick('인버터는 효율 1위 — 26℃로 켜 둔 채 껐다 켰다 하지 않기', 'Inverter AC is the most efficient — hold 79°F and do not switch it on and off'),
+          title: pick(`인버터는 효율 1위 — ${invT}로 켜 둔 채 껐다 켰다 하지 않기`, `Inverter AC is the most efficient — hold ${invT} and do not switch it on and off`),
           desc: pick(
-            '인버터는 설정 온도에 닿으면 실외기가 저속으로 돌며 전력을 아껴 셋 중 효율이 가장 좋습니다. 26℃로 켜 둔 채 유지하고, 30~60분 잠깐 외출할 땐 끄지 않고 1~2℃만 올리는 편이 재가동 전력보다 아낍니다.',
-            'Once it reaches the set temperature, an inverter runs its outdoor unit at low speed to save power—the most efficient of the three. Hold 79°F, and for a 30–60 minute errand raise the setting by 2–4°F instead of switching off—a full restart uses more.'),
+            `인버터는 설정 온도에 닿으면 실외기가 저속으로 돌며 전력을 아껴 셋 중 효율이 가장 좋습니다. ${invT}로 켜 둔 채 유지하고, 30~60분 잠깐 외출할 땐 끄지 않고 1~2℃만 올리는 편이 재가동 전력보다 아낍니다.`,
+            `Once it reaches the set temperature, an inverter runs its outdoor unit at low speed to save power—the most efficient of the three. Hold ${invT}, and for a 30–60 minute errand raise the setting by 2–4°F instead of switching off—a full restart uses more.`),
           save: Math.max(0.05, b * 0.095)
         });
       } else if (state.device === 'fixed') {
