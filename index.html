@@ -207,6 +207,10 @@
     .lang-seg { grid-column: 1; grid-row: 2; justify-self: end; }
     .season-seg { grid-column: 1; grid-row: 3; }
   }
+  /* Wider English labels: 2 columns on narrow phones so words are never broken */
+  @media (max-width: 420px) {
+    html[lang="en"] .chips.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 
   .card {
     background: var(--card);
@@ -343,6 +347,7 @@
   .field-val {
     font-size: 18px;
     font-weight: 800;
+    white-space: nowrap;
     color: var(--text);
   }
   .chips {
