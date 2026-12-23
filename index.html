@@ -967,8 +967,8 @@
           <span class="rec-badge" id="rec-actemp">권장 26~28℃</span>
           <span class="rec-note" id="rec-actemp-note">유지 운전</span>
         </div>
-        <div class="range-ends" id="actemp-ends"><span>18℃</span><span>24℃</span><span>30℃</span></div>
-        <input type="range" id="inp-actemp" min="18" max="30" step="1" value="26" aria-label="에어컨 설정 온도">
+        <div class="range-ends" id="actemp-ends"><span>18℃</span><span>25℃</span><span>32℃</span></div>
+        <input type="range" id="inp-actemp" min="18" max="32" step="1" value="26" aria-label="에어컨 설정 온도">
       </div>
 
       <div class="field">
@@ -1364,7 +1364,7 @@
   if (Number.isNaN(state.setTempS)) state.setTempS = 26;
   state.setTempWRoom = Math.max(16, Math.min(28, state.setTempWRoom));
   state.setTempWOndol = Math.max(40, Math.min(75, state.setTempWOndol));
-  state.setTempS = Math.max(18, Math.min(30, state.setTempS));
+  state.setTempS = Math.max(18, Math.min(32, state.setTempS));
   function curOutTemp() {
     return state.season === 'winter' ? state.outTempW : state.outTempS;
   }
@@ -1393,12 +1393,12 @@
   // Set-temperature sliders: both are always shown right under the outdoor temp slider.
   //   Heat slider (#field-heat-temp): boiler ondol mode = heating water temp (40–75℃),
   //     boiler room mode / heat pump / electric heater = room target temp (16–28℃)
-  //   AC slider (#field-ac-temp): summer AC target temp (18–30℃)
+  //   AC slider (#field-ac-temp): summer AC target temp (18–32℃)
   //   Only the slider for the current season is counted in the savings calculation.
   const SET_TEMP_CFG = {
     room: { key: 'setTempWRoom', lsKey: 'hvac_set_w_room', min: 16, max: 28, ends: [16, 22, 28], labelKey: 'setTempRoomLabel' },
     ondol: { key: 'setTempWOndol', lsKey: 'hvac_set_w_ondol', min: 40, max: 75, ends: [40, 58, 75], labelKey: 'setTempOndolLabel' },
-    ac: { key: 'setTempS', lsKey: 'hvac_set_s', min: 18, max: 30, ends: [18, 24, 30], labelKey: 'setTempAcLabel' }
+    ac: { key: 'setTempS', lsKey: 'hvac_set_s', min: 18, max: 32, ends: [18, 25, 32], labelKey: 'setTempAcLabel' }
   };
   function heatTempMode() {
     if (state.season === 'winter') {
@@ -1422,7 +1422,7 @@
   //       Electric keeps the band and adds a bedtime-timer/fire-safety note.
   //   Summer AC — 4 outdoor levels per KMA official advisories
   //     (cool ≤27℃ 선선한 날 · normal 28~32℃ 표준 · hot 33~37℃ 폭염 주의보/경보 · heatwave ≥38℃ 극폭염)
-  //     Inverter / ceiling (18~30℃): 25~27 · 26~28 · 27~29 · 28~29, then -1℃ for fixed-speed AC
+  //     Inverter / ceiling (18~32℃): 25~27 · 26~28 · 27~29 · 28~30, then -1℃ for fixed-speed AC
   //     Night (after dark, summer only): all AC +1℃ (sleep timer + fan alongside)
   //     (the hotter outside, the higher the recommended indoor setting — smaller indoor/outdoor gap)
   //   Bands are always clamped to the slider's own range.
@@ -1435,7 +1435,7 @@
     room: { mild: [18, 20], normal: [20, 22], cold: [20, 21], severe: [19, 21] }
   };
   const AC_BASE = {
-    cool: [25, 27], normal: [26, 28], hot: [27, 29], heatwave: [28, 29]
+    cool: [25, 27], normal: [26, 28], hot: [27, 29], heatwave: [28, 30]
   };
   function winterHeatLevel(t) {
     if (t >= 5) return 'mild';
@@ -1482,7 +1482,7 @@
   function acRecBandFor(level, device, night) {
     const base = AC_BASE[level];
     const adj = (device === 'fixed' ? -1 : 0) + (night ? 1 : 0);
-    const b = clampBand(base[0] + adj, base[1] + adj, 18, 30);
+    const b = clampBand(base[0] + adj, base[1] + adj, SET_TEMP_CFG.ac.min, SET_TEMP_CFG.ac.max);
     return {
       lo: b.lo, hi: b.hi, variant: device === 'fixed' ? 'ac-fixed' : `ac-${level}`,
       night: !!night, nightKey: night ? 'nightAc' : null
@@ -2314,12 +2314,12 @@
     document.getElementById('actemp-label').textContent = aLabel;
     const aInp = document.getElementById('inp-actemp');
     aInp.setAttribute('aria-label', aLabel);
-    aInp.min = 18;
-    aInp.max = 30;
+    aInp.min = SET_TEMP_CFG.ac.min;
+    aInp.max = SET_TEMP_CFG.ac.max;
     aInp.value = state.setTempS;
     document.getElementById('val-actemp').textContent = tempStr(state.setTempS);
-    document.getElementById('actemp-ends').innerHTML = [18, 24, 30].map(v => `<span>${tempStr(v)}</span>`).join('');
-    applyRecBand('actemp', aInp, 18, 30, acRecBand());
+    document.getElementById('actemp-ends').innerHTML = SET_TEMP_CFG.ac.ends.map(v => `<span>${tempStr(v)}</span>`).join('');
+    applyRecBand('actemp', aInp, SET_TEMP_CFG.ac.min, SET_TEMP_CFG.ac.max, acRecBand());
     const aHint = document.getElementById('actemp-hint');
     if (state.season === 'winter') {
       aHint.hidden = false;
