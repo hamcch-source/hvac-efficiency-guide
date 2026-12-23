@@ -348,6 +348,10 @@
     margin-bottom: 16px;
   }
   .field:last-child { margin-bottom: 0; }
+  /* Slider fields: extra room so the finger thumb never touches the next slider */
+  #field-outtemp, #field-heat-temp, #field-ac-temp {
+    margin-bottom: 28px;
+  }
   .field-label {
     display: flex;
     justify-content: space-between;
@@ -521,7 +525,7 @@
       ) center top / calc(100% - 30px) 8px no-repeat,
       linear-gradient(#CBD2D9, #CBD2D9) center bottom / 100% 7px no-repeat;
     outline: none;
-    margin: 2px 0 32px;
+    margin: 2px 0 42px;
     cursor: pointer;
   }
   @media (prefers-color-scheme: dark) {
@@ -860,7 +864,7 @@
         </div>
       </div>
 
-      <div class="field">
+      <div class="field" id="field-outtemp">
         <div class="field-label"><span data-i18n="outTempLabel">현재 외부 기온</span> <span class="field-val" id="val-outtemp">2℃</span></div>
         <div class="range-ends" id="outtemp-ends"><span>-20℃</span><span>0℃</span><span>15℃</span><span>30℃</span><span>50℃</span></div>
         <input type="range" id="inp-outtemp" min="-20" max="50" step="1" value="2" aria-label="현재 외부 기온" data-i18n-aria="outTempLabel">
