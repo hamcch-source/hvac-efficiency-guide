@@ -382,6 +382,12 @@
     font-weight: 700;
     margin-bottom: 8px;
   }
+  .bill-label {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 2px 10px;
+  }
+  .bill-label .field-val { margin-left: auto; }
   #field-boiler-mode .field-label {
     justify-content: flex-start;
     flex-wrap: wrap;
@@ -1047,7 +1053,7 @@
       </div>
 
       <div class="field">
-        <div class="field-label"><span data-i18n="billLabel">월 평균 냉난방비</span> <span class="field-val" id="val-bill">18만 원</span></div>
+        <div class="field-label bill-label"><span data-i18n="billLabel">월 평균 냉난방비 (사용한 요금 기준)</span> <span class="field-val" id="val-bill">18만 원</span></div>
         <div class="range-ends" id="bill-ends"><span>5만 원</span><span>50만 원</span><span>150만 원</span></div>
         <input type="range" id="inp-bill" min="5" max="150" step="1" value="18" aria-label="월 평균 냉난방비" data-i18n-aria="billLabel">
       </div>
@@ -1194,7 +1200,7 @@
       heatHintSummer: '겨울 난방에 적용',
       acHintWinter: '여름 냉방에 적용',
       heatHintElectric: '타이머·보조 난방 권장',
-      billLabel: '월 평균 냉난방비',
+      billLabel: '월 평균 냉난방비 (사용한 요금 기준)',
       heroLabel: '이 조건에서 줄일 수 있는 돈',
       heroNote: '간이 추정치예요. 실제 절감액은 지역 기온·층고·사용 시간에 따라 달라질 수 있습니다.',
       airflowTitle: '바람길 · 서큘레이터 배치',
@@ -1256,7 +1262,7 @@
       heatHintSummer: 'Applies to winter heating',
       acHintWinter: 'Applies to summer cooling',
       heatHintElectric: 'Timer / backup heating recommended',
-      billLabel: 'Avg. monthly heating/cooling bill',
+      billLabel: 'Monthly bill (what you paid)',
       heroLabel: 'Money you can save under these conditions',
       heroNote: 'Rough estimate · converted at {fx}. Actual savings vary with local temperatures, ceiling height, and usage time.',
       airflowTitle: 'Airflow · Circulator Placement',
