@@ -1,0 +1,24 @@
+{
+  "name": "냉난방 효율 진단기 (HVAC Efficiency Checker)",
+  "short_name": "냉난방 진단기",
+  "description": "건물 조건별 냉난방 절약 진단 무료 웹 도구 · 가입·개인정보 수집 없음",
+  "start_url": "/hvac-efficiency-guide/",
+  "scope": "/hvac-efficiency-guide/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1565C0",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
