@@ -361,6 +361,31 @@
     flex-wrap: wrap;
     gap: 4px 6px;
   }
+  .st-label {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  .st-name {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 6px;
+    min-width: 0;
+  }
+  .st-hint {
+    display: inline-block;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .st-hint[hidden] { display: none; }
+  .st-hint.winter { background: var(--red-bg); color: var(--red); }
+  .st-hint.summer { background: var(--blue-bg); color: var(--blue); }
+  .st-hint.warn { background: var(--amber-bg); color: var(--amber); }
   .field-val {
     font-size: 18px;
     font-weight: 800;
@@ -840,6 +865,24 @@
         <input type="range" id="inp-outtemp" min="-20" max="50" step="1" value="2" aria-label="현재 외부 기온" data-i18n-aria="outTempLabel">
       </div>
 
+      <div class="field" id="field-heat-temp">
+        <div class="field-label st-label">
+          <span class="st-name"><span id="heattemp-label">보일러(난방기) 설정 온도</span><span class="st-hint winter" id="heattemp-hint" hidden>겨울 난방에 적용</span></span>
+          <span class="field-val" id="val-heattemp">21℃</span>
+        </div>
+        <div class="range-ends" id="heattemp-ends"><span>16℃</span><span>22℃</span><span>28℃</span></div>
+        <input type="range" id="inp-heattemp" min="16" max="28" step="1" value="21" aria-label="보일러(난방기) 설정 온도">
+      </div>
+
+      <div class="field" id="field-ac-temp">
+        <div class="field-label st-label">
+          <span class="st-name"><span id="actemp-label">에어컨 설정 온도</span><span class="st-hint summer" id="actemp-hint" hidden>여름 냉방에 적용</span></span>
+          <span class="field-val" id="val-actemp">26℃</span>
+        </div>
+        <div class="range-ends" id="actemp-ends"><span>18℃</span><span>24℃</span><span>30℃</span></div>
+        <input type="range" id="inp-actemp" min="18" max="30" step="1" value="26" aria-label="에어컨 설정 온도">
+      </div>
+
       <div class="field">
         <div class="field-label" data-i18n="spaceLabel">공간 종류</div>
         <div class="chips" id="grp-space">
@@ -886,12 +929,6 @@
           <button type="button" class="chip" data-val="ondol" data-i18n="boilerOndol">온돌 모드</button>
           <button type="button" class="chip" data-val="room" data-i18n="boilerRoom">실내 모드</button>
         </div>
-      </div>
-
-      <div class="field" id="field-set-temp">
-        <div class="field-label"><span id="settemp-label">실내 설정 온도</span> <span class="field-val" id="val-settemp">21℃</span></div>
-        <div class="range-ends" id="settemp-ends"><span>16℃</span><span>22℃</span><span>28℃</span></div>
-        <input type="range" id="inp-settemp" min="16" max="28" step="1" value="21" aria-label="실내 설정 온도">
       </div>
 
       <div class="field">
@@ -1030,9 +1067,12 @@
       boilerModeHint: '(현재 쓰는 모드 선택)',
       boilerOndol: '온돌 모드',
       boilerRoom: '실내 모드',
-      setTempRoomLabel: '실내 설정 온도',
-      setTempOndolLabel: '온돌 난방수 온도',
+      setTempRoomLabel: '보일러(난방기) 설정 온도',
+      setTempOndolLabel: '보일러 난방수 온도',
       setTempAcLabel: '에어컨 설정 온도',
+      heatHintSummer: '겨울 난방에 적용',
+      acHintWinter: '여름 냉방에 적용',
+      heatHintElectric: '타이머·보조 난방 권장',
       billLabel: '월 평균 냉난방비',
       heroLabel: '이 조건에서 줄일 수 있는 돈',
       heroNote: '간이 추정치예요. 실제 절감액은 지역 기온·층고·사용 시간에 따라 달라질 수 있습니다.',
@@ -1085,9 +1125,12 @@
       boilerModeHint: '(pick what you use now)',
       boilerOndol: 'Ondol mode',
       boilerRoom: 'Room mode',
-      setTempRoomLabel: 'Target room temp',
-      setTempOndolLabel: 'Ondol water temp',
+      setTempRoomLabel: 'Heater / Boiler target temp',
+      setTempOndolLabel: 'Boiler water temp',
       setTempAcLabel: 'AC target temp',
+      heatHintSummer: 'Applies to winter heating',
+      acHintWinter: 'Applies to summer cooling',
+      heatHintElectric: 'Timer / backup heating recommended',
       billLabel: 'Avg. monthly heating/cooling bill',
       heroLabel: 'Money you can save under these conditions',
       heroNote: 'Rough estimate · converted at {fx}. Actual savings vary with local temperatures, ceiling height, and usage time.',
@@ -1243,25 +1286,27 @@
     }
   }
 
-  // Set-temperature slider: one field reused for three modes
-  //   room  = winter boiler room mode or heat pump AC (16–28℃)
-  //   ondol = winter boiler ondol mode, heating-water temp (40–75℃)
-  //   ac    = summer air conditioner (18–30℃)
-  //   null  = winter electric heater (slider hidden)
+  // Set-temperature sliders: both are always shown right under the outdoor temp slider.
+  //   Heat slider (#field-heat-temp): boiler ondol mode = heating water temp (40–75℃),
+  //     boiler room mode / heat pump / electric heater = room target temp (16–28℃)
+  //   AC slider (#field-ac-temp): summer AC target temp (18–30℃)
+  //   Only the slider for the current season is counted in the savings calculation.
   const SET_TEMP_CFG = {
     room: { key: 'setTempWRoom', lsKey: 'hvac_set_w_room', min: 16, max: 28, ends: [16, 22, 28], labelKey: 'setTempRoomLabel' },
     ondol: { key: 'setTempWOndol', lsKey: 'hvac_set_w_ondol', min: 40, max: 75, ends: [40, 58, 75], labelKey: 'setTempOndolLabel' },
     ac: { key: 'setTempS', lsKey: 'hvac_set_s', min: 18, max: 30, ends: [18, 24, 30], labelKey: 'setTempAcLabel' }
   };
-  function setTempMode() {
-    if (state.season === 'summer') return 'ac';
-    if (state.device === 'electric') return null;
-    if (state.device === 'boiler' && state.boilerMode === 'ondol') return 'ondol';
-    return 'room';
+  function heatTempMode() {
+    if (state.season === 'winter') {
+      return (state.device === 'boiler' && state.boilerMode === 'ondol') ? 'ondol' : 'room';
+    }
+    return state.boilerMode === 'ondol' ? 'ondol' : 'room';
+  }
+  function activeSetTempMode() {
+    return state.season === 'summer' ? 'ac' : heatTempMode();
   }
   function curSetTempC() {
-    const mode = setTempMode();
-    return mode ? state[SET_TEMP_CFG[mode].key] : null;
+    return state[SET_TEMP_CFG[activeSetTempMode()].key];
   }
 
   let toastTimer = null;
@@ -1585,7 +1630,7 @@
 
     // 5. Set-temperature item — lower indoor setpoint saves more in winter,
     //    higher AC setpoint saves more in summer
-    const stMode = setTempMode();
+    const stMode = activeSetTempMode();
     if (stMode) {
       const stC = state[SET_TEMP_CFG[stMode].key];
       const stT = tempStr(stC);
@@ -1933,20 +1978,50 @@
       b.classList.toggle('active', b.dataset.val === state.boilerMode);
     });
 
-    // Set-temperature field visibility & slider (hidden for winter electric heaters)
-    const stMode = setTempMode();
-    const stCfg = stMode ? SET_TEMP_CFG[stMode] : null;
-    document.getElementById('field-set-temp').style.display = stCfg ? 'block' : 'none';
-    if (stCfg) {
-      const stInp = document.getElementById('inp-settemp');
-      const stLabel = I18N[lang][stCfg.labelKey];
-      document.getElementById('settemp-label').textContent = stLabel;
-      stInp.setAttribute('aria-label', stLabel);
-      stInp.min = stCfg.min;
-      stInp.max = stCfg.max;
-      stInp.value = state[stCfg.key];
-      document.getElementById('val-settemp').textContent = tempStr(state[stCfg.key]);
-      document.getElementById('settemp-ends').innerHTML = stCfg.ends.map(v => `<span>${tempStr(v)}</span>`).join('');
+    // Heat-temp slider (always visible): label & range follow boiler mode
+    const stMode = activeSetTempMode();
+    const hCfg = SET_TEMP_CFG[heatTempMode()];
+    const hLabel = I18N[lang][hCfg.labelKey];
+    document.getElementById('heattemp-label').textContent = hLabel;
+    const hInp = document.getElementById('inp-heattemp');
+    hInp.setAttribute('aria-label', hLabel);
+    hInp.min = hCfg.min;
+    hInp.max = hCfg.max;
+    hInp.value = state[hCfg.key];
+    document.getElementById('val-heattemp').textContent = tempStr(state[hCfg.key]);
+    document.getElementById('heattemp-ends').innerHTML = hCfg.ends.map(v => `<span>${tempStr(v)}</span>`).join('');
+    const hHint = document.getElementById('heattemp-hint');
+    if (state.season === 'summer') {
+      hHint.hidden = false;
+      hHint.textContent = I18N[lang].heatHintSummer;
+      hHint.className = 'st-hint winter';
+    } else if (state.device === 'electric') {
+      hHint.hidden = false;
+      hHint.textContent = I18N[lang].heatHintElectric;
+      hHint.className = 'st-hint warn';
+    } else {
+      hHint.hidden = true;
+      hHint.textContent = '';
+    }
+
+    // AC slider (always visible): active in summer, hint badge in winter
+    const aLabel = I18N[lang].setTempAcLabel;
+    document.getElementById('actemp-label').textContent = aLabel;
+    const aInp = document.getElementById('inp-actemp');
+    aInp.setAttribute('aria-label', aLabel);
+    aInp.min = 18;
+    aInp.max = 30;
+    aInp.value = state.setTempS;
+    document.getElementById('val-actemp').textContent = tempStr(state.setTempS);
+    document.getElementById('actemp-ends').innerHTML = [18, 24, 30].map(v => `<span>${tempStr(v)}</span>`).join('');
+    const aHint = document.getElementById('actemp-hint');
+    if (state.season === 'winter') {
+      aHint.hidden = false;
+      aHint.textContent = I18N[lang].acHintWinter;
+      aHint.className = 'st-hint summer';
+    } else {
+      aHint.hidden = true;
+      aHint.textContent = '';
     }
 
     // Time & outdoor temperature slider (-20℃ ~ 50℃ = -4°F ~ 122°F)
@@ -2147,12 +2222,15 @@
     lsSet('hvac_bill', state.bill);
     render();
   });
-  document.getElementById('inp-settemp').addEventListener('input', e => {
-    const mode = setTempMode();
-    if (!mode) return;
-    const cfg = SET_TEMP_CFG[mode];
+  document.getElementById('inp-heattemp').addEventListener('input', e => {
+    const cfg = SET_TEMP_CFG[heatTempMode()];
     state[cfg.key] = Number(e.target.value);
     lsSet(cfg.lsKey, state[cfg.key]);
+    render();
+  });
+  document.getElementById('inp-actemp').addEventListener('input', e => {
+    state.setTempS = Number(e.target.value);
+    lsSet('hvac_set_s', state.setTempS);
     render();
   });
 
@@ -2212,7 +2290,7 @@
           ? ` (${state.boilerMode === 'ondol' ? 'Ondol mode' : 'Room mode'})`
           : ` (${state.boilerMode === 'ondol' ? '온돌 모드' : '실내 모드'})`)
       : '';
-    const stModeS = setTempMode();
+    const stModeS = activeSetTempMode();
     const stLine = stModeS
       ? (en
           ? `\n• Set temp: ${stModeS === 'ac' ? 'AC' : stModeS === 'ondol' ? 'Ondol water' : 'Room'} ${tempStr(state[SET_TEMP_CFG[stModeS].key])}`
