@@ -1624,11 +1624,14 @@
       }
     } else {
       if (isDay && tOut >= 31) {
+        const hotDayLabel = tOut >= 38
+          ? pick(`낮 극폭염(${tStr})`, `Extreme heatwave day (${tStr})`)
+          : tOut >= 33
+            ? pick(`낮 폭염(${tStr})`, `Heatwave day (${tStr})`)
+            : pick(`낮 무더위(${tStr})`, `Hot day (${tStr})`);
         items.push({
           id: 'st_day_hot',
-          title: en
-            ? `Heat-wave day (${tStr}): block windows completely + run AC with a circulator`
-            : `낮 폭염(${tStr}): 창문 완전 차단 + 에어컨·서큘레이터 병행`,
+          title: `${hotDayLabel}: ${pick('창문 완전 차단 + 에어컨·서큘레이터 병행', 'block windows completely + run AC with a circulator')}`,
           desc: pick(
             '외부 열기가 강할 땐 창문을 열지 말고, 커튼을 쳐 직사광선부터 막는 게 가장 먼저입니다.',
             'When outside heat is intense, do not open the windows—first close the curtains to block direct sun.'),
