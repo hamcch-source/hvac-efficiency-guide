@@ -1418,7 +1418,7 @@
   //     Ondol water (40~75℃): 50~55 · 55~60 · 58~63 · 62~67, then -2℃ good / +2℃ poor insulation
   //     Room / heat pump (16~28℃): 18~20 · 20~22 · 20~21 · 19~21, then -1℃ good / +1℃ poor insulation
   //     Electric heater (16~28℃): 18~20 · 18~19 at ≤ -10℃
-  //   Summer AC — 4 outdoor levels (cool ≤27℃ · normal 28~32℃ · hot 33~36℃ · heatwave ≥37℃)
+  //   Summer AC — 4 outdoor levels (cool ≤27℃ 선선한 날 · normal 28~32℃ 표준 · hot 33~36℃ 폭염 · heatwave ≥37℃ 극폭염)
   //     Inverter / ceiling (18~30℃): 25~27 · 26~28 · 27~29 · 28~29, then -1℃ for fixed-speed AC
   //     (the hotter outside, the higher the recommended indoor setting — smaller indoor/outdoor gap)
   //   Bands are always clamped to the slider's own range.
@@ -1492,8 +1492,8 @@
       'electric-severe': '강추위 · 보조 난방·타이머 권장',
       'ac-cool': '선선한 날 · 자연 환기 병행',
       'ac-normal': '표준 절약 권장',
-      'ac-hot': '무더위 · 온도 차 줄이고 선풍기 병행',
-      'ac-heatwave': '폭염 · 냉방병 예방·선풍기·커튼 필수',
+      'ac-hot': '폭염 · 온도 차 줄이고 선풍기 병행',
+      'ac-heatwave': '극폭염 · 냉방병 예방·선풍기·커튼 필수',
       'ac-fixed': '강풍 후 선풍기 전환'
     },
     en: {
@@ -1509,8 +1509,8 @@
       'electric-severe': 'Bitter cold · backup heat & timer',
       'ac-cool': 'Mild day · ventilate with AC',
       'ac-normal': 'Standard saving setting',
-      'ac-hot': 'Hot day · smaller gap + fan',
-      'ac-heatwave': 'Heatwave · avoid cold shock + fan & curtains',
+      'ac-hot': 'Heatwave · smaller gap + fan',
+      'ac-heatwave': 'Extreme heatwave · avoid cold shock + fan & curtains',
       'ac-fixed': 'Blast on high, then switch to a fan'
     }
   };
@@ -2307,7 +2307,7 @@
     let tTag = '';
     if (curT <= -12) tTag = pick(' (한파)', ' (cold wave)');
     else if (curT <= -5) tTag = pick(' (강추위)', ' (bitter cold)');
-    else if (curT >= 40) tTag = pick(' (심한 폭염)', ' (severe heat wave)');
+    else if (curT >= 37) tTag = pick(' (극폭염)', ' (extreme heatwave)');
     else if (curT >= 33) tTag = pick(' (폭염)', ' (heat wave)');
     document.getElementById('val-outtemp').textContent = `${tempStr(curT)}${tTag}`;
 
