@@ -1418,9 +1418,12 @@
   //     Ondol water (40~75℃): 50~55 · 55~60 · 58~63 · 62~67, then -2℃ good / +2℃ poor insulation
   //     Room / heat pump (16~28℃): 18~20 · 20~22 · 20~21 · 19~21, then -1℃ good / +1℃ poor insulation
   //     Electric heater (16~28℃): 18~20 · 18~19 at ≤ -10℃
+  //     Night (after dark, winter only): Ondol +1℃ (defends against radiant chill), Room / heat pump -1℃ (sleep saving);
+  //       Electric keeps the band and adds a bedtime-timer/fire-safety note.
   //   Summer AC — 4 outdoor levels per KMA official advisories
   //     (cool ≤27℃ 선선한 날 · normal 28~32℃ 표준 · hot 33~37℃ 폭염 주의보/경보 · heatwave ≥38℃ 극폭염)
   //     Inverter / ceiling (18~30℃): 25~27 · 26~28 · 27~29 · 28~29, then -1℃ for fixed-speed AC
+  //     Night (after dark, summer only): all AC +1℃ (sleep timer + fan alongside)
   //     (the hotter outside, the higher the recommended indoor setting — smaller indoor/outdoor gap)
   //   Bands are always clamped to the slider's own range.
   function clampBand(lo, hi, min, max) {
@@ -1440,13 +1443,17 @@
     if (t >= -9) return 'cold';
     return 'severe';
   }
-  function heatRecBandFor(kind, insul, level) {
+  function heatRecBandFor(kind, insul, level, night) {
     const base = HEAT_BASE[kind][level];
     const adj = insul === 'good' ? (kind === 'ondol' ? -2 : -1)
       : insul === 'poor' ? (kind === 'ondol' ? 2 : 1) : 0;
+    const nightAdj = night ? (kind === 'ondol' ? 1 : -1) : 0;
     const lim = kind === 'ondol' ? [40, 75] : [16, 28];
-    const b = clampBand(base[0] + adj, base[1] + adj, lim[0], lim[1]);
-    return { lo: b.lo, hi: b.hi, variant: `${kind}-${level}` };
+    const b = clampBand(base[0] + adj + nightAdj, base[1] + adj + nightAdj, lim[0], lim[1]);
+    return {
+      lo: b.lo, hi: b.hi, variant: `${kind}-${level}`,
+      night: !!night, nightKey: night ? (kind === 'ondol' ? 'nightOndol' : 'nightRoom') : null
+    };
   }
   function heatRecBand() {
     // The heat slider only applies in winter; in summer keep the neutral default band.
@@ -1456,11 +1463,15 @@
       return { lo: base[0], hi: base[1], variant: `${kind}-normal` };
     }
     const t = curOutTemp();
+    const night = state.time === 'night';
     if (state.device === 'electric') {
       const b = clampBand(18, t <= -10 ? 19 : 20, 16, 28);
-      return { lo: b.lo, hi: b.hi, variant: t <= -10 ? 'electric-severe' : 'electric' };
+      return {
+        lo: b.lo, hi: b.hi, variant: t <= -10 ? 'electric-severe' : 'electric',
+        night, nightKey: night ? 'nightElectric' : null
+      };
     }
-    return heatRecBandFor(heatTempMode(), state.insul, winterHeatLevel(t));
+    return heatRecBandFor(heatTempMode(), state.insul, winterHeatLevel(t), night);
   }
   function acLevel(t) {
     if (t <= 27) return 'cool';
@@ -1468,16 +1479,19 @@
     if (t <= 37) return 'hot';
     return 'heatwave';
   }
-  function acRecBandFor(level, device) {
+  function acRecBandFor(level, device, night) {
     const base = AC_BASE[level];
-    const adj = device === 'fixed' ? -1 : 0;
+    const adj = (device === 'fixed' ? -1 : 0) + (night ? 1 : 0);
     const b = clampBand(base[0] + adj, base[1] + adj, 18, 30);
-    return { lo: b.lo, hi: b.hi, variant: device === 'fixed' ? 'ac-fixed' : `ac-${level}` };
+    return {
+      lo: b.lo, hi: b.hi, variant: device === 'fixed' ? 'ac-fixed' : `ac-${level}`,
+      night: !!night, nightKey: night ? 'nightAc' : null
+    };
   }
   function acRecBand() {
     // The AC slider only applies in summer; in winter keep the neutral default band.
     if (state.season !== 'summer') return acRecBandFor('normal', state.device);
-    return acRecBandFor(acLevel(curOutTemp()), state.device);
+    return acRecBandFor(acLevel(curOutTemp()), state.device, state.time === 'night');
   }
   const REC_NOTES = {
     ko: {
@@ -1495,7 +1509,11 @@
       'ac-normal': '표준 절약 권장',
       'ac-hot': '폭염 · 온도 차 줄이고 선풍기 병행',
       'ac-heatwave': '극폭염 · 냉방병 예방·선풍기·커튼 필수',
-      'ac-fixed': '강풍 후 선풍기 전환'
+      'ac-fixed': '강풍 후 선풍기 전환',
+      'nightOndol': ' · 밤 +1℃',
+      'nightRoom': ' · 밤 수면 -1℃',
+      'nightAc': ' · 밤 수면 +1℃',
+      'nightElectric': '취침 시 타이머 필수 · 화재 주의'
     },
     en: {
       'ondol-mild': 'Mild day · standard water temp',
@@ -1512,7 +1530,11 @@
       'ac-normal': 'Standard saving setting',
       'ac-hot': 'Heatwave · smaller gap + fan',
       'ac-heatwave': 'Extreme heatwave · avoid cold shock + fan & curtains',
-      'ac-fixed': 'Blast on high, then switch to a fan'
+      'ac-fixed': 'Blast on high, then switch to a fan',
+      'nightOndol': ' · night +2°F',
+      'nightRoom': ' · sleep -2°F',
+      'nightAc': ' · sleep +2°F',
+      'nightElectric': 'Bedtime timer required · fire safety'
     }
   };
   function bandText(band) {
@@ -1525,7 +1547,14 @@
     const badge = document.getElementById(`rec-${prefix}`);
     const note = document.getElementById(`rec-${prefix}-note`);
     if (badge) badge.textContent = bandText(band);
-    if (note) note.textContent = (REC_NOTES[lang] && REC_NOTES[lang][band.variant]) || '';
+    if (note) {
+      const notes = REC_NOTES[lang] || {};
+      const baseNote = notes[band.variant] || '';
+      const nightNote = band.night && band.nightKey ? (notes[band.nightKey] || '') : '';
+      note.textContent = band.nightKey === 'nightElectric'
+        ? (nightNote || baseNote)
+        : baseNote + nightNote;
+    }
     const dark = isDarkScheme();
     const C = dark
       ? { peak: '#22C55E', soft: '#166534', base: '#525866' }
@@ -1794,7 +1823,7 @@
           const ob = heatRecBand();
           const obKo = tempRangeStr(ob.lo, ob.hi);
           const obEn = tempRangeStr(ob.lo, ob.hi);
-          const rbM = heatRecBandFor('room', state.insul, winterHeatLevel(curOutTemp()));
+          const rbM = heatRecBandFor('room', state.insul, winterHeatLevel(curOutTemp()), state.time === 'night');
           const rbMKo = tempRangeStr(rbM.lo, rbM.hi);
           items.push({
             id: 'w_boiler_ondol',
@@ -1846,8 +1875,12 @@
           id: 'w_elec',
           title: pick('전기히터는 셋 중 효율이 가장 낮음 — 타이머로 보조 난방만', 'Electric heaters are the least efficient of the three — timer-only, backup use'),
           desc: pick(
-            '전기히터는 전력 단가가 높아 보일러·냉난방기보다 효율이 가장 낮습니다. 공간 전체를 데우지 말고 문풍지 보강한 구역에만 30~60분 타이머로 보조 난방으로만 쓰세요.',
-            'Electric heaters cost the most per unit of heat, so they are the least efficient of the three. Do not heat the whole room—use them only as backup, on a 30–60 minute timer, in drafty spots you have sealed.'),
+            state.time === 'night'
+              ? '전기히터는 전력 단가가 높아 보일러·냉난방기보다 효율이 가장 낮습니다. 공간 전체를 데우지 말고 문풍지 보강한 구역에만 30~60분 타이머로 보조 난방으로만 쓰세요. 밤에는 취침 시 타이머 필수 · 화재 주의.'
+              : '전기히터는 전력 단가가 높아 보일러·냉난방기보다 효율이 가장 낮습니다. 공간 전체를 데우지 말고 문풍지 보강한 구역에만 30~60분 타이머로 보조 난방으로만 쓰세요.',
+            state.time === 'night'
+              ? 'Electric heaters cost the most per unit of heat, so they are the least efficient of the three. Do not heat the whole room—use them only as backup, on a 30–60 minute timer, in drafty spots you have sealed. At night, always use a sleep timer and watch for fire safety.'
+              : 'Electric heaters cost the most per unit of heat, so they are the least efficient of the three. Do not heat the whole room—use them only as backup, on a 30–60 minute timer, in drafty spots you have sealed.'),
           save: Math.max(0.05, b * 0.025)
         });
       }
