@@ -800,8 +800,8 @@
     bottom: calc(18px + env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
-    /* Wide enough to clear the Reset button (~41px tall) above and below: 64px, capped at 14vh on short viewports */
-    gap: min(64px, 14vh);
+    /* Tight enough to stay close above/below the Reset button (~41px tall): 48px, capped at 12vh on short viewports */
+    gap: min(48px, 12vh);
     z-index: 15;
     transition: transform 180ms ease-out;
   }
@@ -2697,22 +2697,19 @@
   document.getElementById('btn-scroll-down').addEventListener('click', () => scrollByScreen(1));
 
   // Center the floating ▲ / ▼ column on the initial-screen (scrollY = 0) Reset button:
-  // ▲ above, ▼ below, with the column's horizontal and vertical centers on the button's center.
+  // ▲ above, ▼ below, vertically centered on the initial-screen Reset button and docked to the right edge.
   function alignScrollFab() {
     const resetBtn = document.getElementById('btn-reset');
     const scrollFab = document.getElementById('scroll-fab');
     if (!resetBtn || !scrollFab) return;
     const r = resetBtn.getBoundingClientRect();
     if (r.width <= 0) return;
-    const cx = r.left + r.width / 2;
     const cyDoc = r.top + window.scrollY + r.height / 2; // document Y of Reset center (constant while scrolling)
-    const fabW = scrollFab.offsetWidth || 44;
-    const fabH = scrollFab.offsetHeight || 152;
-    const left = Math.max(8, Math.min(window.innerWidth - fabW - 8, Math.round(cx - fabW / 2)));
+    const fabH = scrollFab.offsetHeight || 136;
     const top = Math.max(12, Math.min(window.innerHeight - fabH - 12, Math.round(cyDoc - fabH / 2)));
-    scrollFab.style.left = left + 'px';
+    scrollFab.style.right = '6px';
+    scrollFab.style.left = 'auto';
     scrollFab.style.top = top + 'px';
-    scrollFab.style.right = 'auto';
     scrollFab.style.bottom = 'auto';
   }
   window.addEventListener('DOMContentLoaded', alignScrollFab);
