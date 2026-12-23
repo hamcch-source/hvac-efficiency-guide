@@ -523,10 +523,11 @@
         transparent 2px,
         transparent 10%
       ) center top / calc(100% - 30px) 8px no-repeat,
-      linear-gradient(#CBD2D9, #CBD2D9) center bottom / 100% 7px no-repeat;
+      var(--bar-bg, linear-gradient(#CBD2D9, #CBD2D9)) center bottom / 100% 7px no-repeat;
     outline: none;
     margin: 2px 0 42px;
     cursor: pointer;
+    touch-action: pan-y;
   }
   @media (prefers-color-scheme: dark) {
     input[type="range"] {
@@ -538,7 +539,7 @@
           transparent 2px,
           transparent 10%
         ) center top / calc(100% - 30px) 8px no-repeat,
-        linear-gradient(#525866, #525866) center bottom / 100% 7px no-repeat;
+        var(--bar-bg, linear-gradient(#525866, #525866)) center bottom / 100% 7px no-repeat;
     }
   }
   input[type="range"]::-webkit-slider-thumb {
@@ -570,6 +571,34 @@
     font-weight: 700;
     color: var(--text);
     margin: 2px 0 2px;
+  }
+  /* Recommended setpoint band: green badge + one-line note above the slider */
+  .rec-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin: 0 0 6px;
+  }
+  .rec-badge {
+    display: inline-block;
+    background: #15803D;
+    color: #FFFFFF;
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .rec-note {
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--quiet);
+  }
+  @media (prefers-color-scheme: dark) {
+    .rec-badge { background: #22C55E; color: #052E16; }
   }
 
   /* Airflow diagram */
@@ -745,6 +774,52 @@
     transform: translateX(-50%) translateY(0);
   }
 
+  /* Floating quick-scroll buttons (▲ / ▼) for phones */
+  .scroll-fab {
+    position: fixed;
+    right: 12px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 15;
+    transition: transform 180ms ease-out;
+  }
+  /* Lift the buttons above the toast while it is visible */
+  .scroll-fab.toast-open { transform: translateY(-92px); }
+  .scroll-fab button {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #111827;
+    background: #FFFFFF;
+    color: #111827;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgb(0 0 0 / .22);
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .scroll-fab button:active { transform: scale(.95); }
+  @media (prefers-color-scheme: dark) {
+    .scroll-fab button {
+      border-color: #FFFFFF;
+      background: #1B1D22;
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgb(0 0 0 / .5);
+    }
+  }
+
   /* CTA */
   .cta {
     display: flex;
@@ -875,6 +950,10 @@
           <span class="st-name"><span id="heattemp-label">보일러(난방기) 설정 온도</span><span class="st-hint winter" id="heattemp-hint" hidden>겨울 난방에 적용</span></span>
           <span class="field-val" id="val-heattemp">21℃</span>
         </div>
+        <div class="rec-row">
+          <span class="rec-badge" id="rec-heattemp">권장 55~60℃</span>
+          <span class="rec-note" id="rec-heattemp-note">가장 효율 좋은 구간</span>
+        </div>
         <div class="range-ends" id="heattemp-ends"><span>16℃</span><span>22℃</span><span>28℃</span></div>
         <input type="range" id="inp-heattemp" min="16" max="28" step="1" value="21" aria-label="보일러(난방기) 설정 온도">
       </div>
@@ -883,6 +962,10 @@
         <div class="field-label st-label">
           <span class="st-name"><span id="actemp-label">에어컨 설정 온도</span><span class="st-hint summer" id="actemp-hint" hidden>여름 냉방에 적용</span></span>
           <span class="field-val" id="val-actemp">26℃</span>
+        </div>
+        <div class="rec-row">
+          <span class="rec-badge" id="rec-actemp">권장 26~28℃</span>
+          <span class="rec-note" id="rec-actemp-note">유지 운전</span>
         </div>
         <div class="range-ends" id="actemp-ends"><span>18℃</span><span>24℃</span><span>30℃</span></div>
         <input type="range" id="inp-actemp" min="18" max="30" step="1" value="26" aria-label="에어컨 설정 온도">
@@ -1003,6 +1086,11 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="scroll-fab" id="scroll-fab" role="group" aria-label="화면 이동" data-i18n-aria="scrollAria">
+  <button type="button" id="btn-scroll-up" aria-label="위로 스크롤" data-i18n-aria="scrollUpAria">▲</button>
+  <button type="button" id="btn-scroll-down" aria-label="아래로 스크롤" data-i18n-aria="scrollDownAria">▼</button>
+</div>
+
 <script>
 (function() {
   const DEFAULTS = {
@@ -1089,7 +1177,10 @@
       copyBtn: '내 진단 결과 요약 복사하기',
       shareBtn: '공유하기',
       shareAria: '진단 결과 공유하기',
-      privacyNote: '본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에만 공개 환율 숫자(KRW→USD)를 조회합니다.'
+      privacyNote: '본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에만 공개 환율 숫자(KRW→USD)를 조회합니다.',
+      scrollAria: '화면 이동',
+      scrollUpAria: '위로 스크롤',
+      scrollDownAria: '아래로 스크롤'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1147,7 +1238,10 @@
       copyBtn: 'Copy My Diagnosis Summary',
       shareBtn: 'Share',
       shareAria: 'Share diagnosis results',
-      privacyNote: 'This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Only public exchange-rate numbers (KRW→USD) are fetched for English currency estimates.'
+      privacyNote: 'This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Only public exchange-rate numbers (KRW→USD) are fetched for English currency estimates.',
+      scrollAria: 'Page scroll',
+      scrollUpAria: 'Scroll up',
+      scrollDownAria: 'Scroll down'
     }
   };
 
@@ -1241,6 +1335,11 @@
   function billStr(won) {
     return lang === 'en' ? `$${fxUsd(won).toLocaleString('en-US')}` : `${won}만 원`;
   }
+  // Temperature band text: "55~60℃" (ko) / "131–140°F" (en)
+  function tempRangeStr(lo, hi) {
+    if (lang === 'en') return `${String(tempStr(lo)).replace('°F', '')}–${tempStr(hi)}`;
+    return `${lo}~${hi}℃`;
+  }
 
   let state = {
     season: lsGet('hvac_season', DEFAULTS.season),
@@ -1314,13 +1413,99 @@
     return state[SET_TEMP_CFG[activeSetTempMode()].key];
   }
 
+  // Recommended setpoint band for each slider. It follows the selected options:
+  //   Ondol water: 55~60℃ base · 53~58℃ with good insulation · 57~62℃ with poor insulation or ≤ -5℃
+  //   Room / heat pump: 20~22℃ base · 19~21℃ good · 20~21℃ poor or ≤ -5℃ · electric heater 18~20℃
+  //   AC: inverter & ceiling system 26~28℃ · fixed-speed 25~27℃
+  function heatRecBand() {
+    const cold = state.season === 'winter' && curOutTemp() <= -5;
+    if (state.season === 'winter' && state.device === 'electric') {
+      return { lo: 18, hi: 20, variant: 'electric' };
+    }
+    if (heatTempMode() === 'ondol') {
+      if (state.insul === 'good') return { lo: 53, hi: 58, variant: 'ondol-good' };
+      if (state.insul === 'poor' || cold) return { lo: 57, hi: 62, variant: 'ondol-cold' };
+      return { lo: 55, hi: 60, variant: 'ondol-mid' };
+    }
+    if (state.insul === 'good') return { lo: 19, hi: 21, variant: 'room-good' };
+    if (state.insul === 'poor' || cold) return { lo: 20, hi: 21, variant: 'room-cold' };
+    return { lo: 20, hi: 22, variant: 'room-mid' };
+  }
+  function acRecBand() {
+    if (state.season === 'summer' && state.device === 'fixed') return { lo: 25, hi: 27, variant: 'ac-fixed' };
+    if (state.season === 'summer' && state.device === 'system') return { lo: 26, hi: 28, variant: 'ac-system' };
+    return { lo: 26, hi: 28, variant: 'ac-inverter' };
+  }
+  const REC_NOTES = {
+    ko: {
+      'ondol-mid': '가장 효율 좋은 구간',
+      'ondol-good': '단열 좋음 · 살짝 낮춰도 충분',
+      'ondol-cold': '단열 약함·한파 · 살짝 올려 여유',
+      'room-mid': '적정 실내 온도',
+      'room-good': '단열 좋음 · 살짝 낮게',
+      'room-cold': '내복·보조 난방 보강',
+      'electric': '보조 난방·타이머 권장',
+      'ac-inverter': '유지 운전',
+      'ac-system': '구역 차단 병행',
+      'ac-fixed': '강풍 후 선풍기 전환'
+    },
+    en: {
+      'ondol-mid': 'Most efficient range',
+      'ondol-good': 'Good insulation · slightly lower is fine',
+      'ondol-cold': 'Poor insulation / cold snap · a bit higher for margin',
+      'room-mid': 'Recommended indoor temp',
+      'room-good': 'Good insulation · slightly lower',
+      'room-cold': 'Add layers & backup heat',
+      'electric': 'Backup heat · use a timer',
+      'ac-inverter': 'Hold steady',
+      'ac-system': 'Shut off unused zones',
+      'ac-fixed': 'Blast on high, then switch to a fan'
+    }
+  };
+  function bandText(band) {
+    return isEn() ? `Recommended ${tempRangeStr(band.lo, band.hi)}` : `권장 ${band.lo}~${band.hi}℃`;
+  }
+  function isDarkScheme() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function applyRecBand(prefix, inp, min, max, band) {
+    const badge = document.getElementById(`rec-${prefix}`);
+    const note = document.getElementById(`rec-${prefix}-note`);
+    if (badge) badge.textContent = bandText(band);
+    if (note) note.textContent = (REC_NOTES[lang] && REC_NOTES[lang][band.variant]) || '';
+    const dark = isDarkScheme();
+    const C = dark
+      ? { peak: '#22C55E', soft: '#166534', base: '#525866' }
+      : { peak: '#15803D', soft: '#86EFAC', base: '#CBD2D9' };
+    const span = max - min;
+    const a = ((band.lo - min) / span) * 100;
+    const b = ((band.hi - min) / span) * 100;
+    const mid = (a + b) / 2;
+    const pad = 14;
+    const l = Math.max(0, a - pad);
+    const r = Math.min(100, b + pad);
+    const stops = [`${C.base} 0%`];
+    if (l > 0.1) stops.push(`${C.base} ${l.toFixed(1)}%`);
+    stops.push(`${C.soft} ${a.toFixed(1)}%`);
+    stops.push(`${C.peak} ${mid.toFixed(1)}%`);
+    stops.push(`${C.soft} ${b.toFixed(1)}%`);
+    if (r < 99.9) stops.push(`${C.base} ${r.toFixed(1)}%`);
+    stops.push(`${C.base} 100%`);
+    inp.style.setProperty('--bar-bg', `linear-gradient(to right, ${stops.join(', ')})`);
+  }
+
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById('toast');
+    const fab = document.getElementById('scroll-fab');
     el.textContent = msg;
     el.classList.add('show');
+    if (fab) fab.classList.add('toast-open');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    toastTimer = setTimeout(() => {
+      el.classList.remove('show');
+      if (fab) fab.classList.remove('toast-open');
+    }, 2600);
   }
 
   function buildItems() {
@@ -1549,11 +1734,14 @@
       if (state.device === 'boiler') {
         const insulGood = state.insul === 'good';
         if (state.boilerMode === 'ondol') {
+          const ob = heatRecBand();
+          const obKo = tempRangeStr(ob.lo, ob.hi);
+          const obEn = tempRangeStr(ob.lo, ob.hi);
           items.push({
             id: 'w_boiler_ondol',
             title: insulGood
-              ? pick('온돌 모드: 난방수 55~60℃ 고정 유지', 'Ondol mode: keep the water at a steady 131–140°F')
-              : pick('온돌 모드 추천: 난방수 55~60℃ 고정 유지', 'Ondol mode recommended: hold water at 131–140°F'),
+              ? pick(`온돌 모드: 난방수 ${obKo} 고정 유지`, `Ondol mode: keep the water at a steady ${obEn}`)
+              : pick(`온돌 모드 추천: 난방수 ${obKo} 고정 유지`, `Ondol mode recommended: hold water at ${obEn}`),
             desc: insulGood
               ? pick(
                   '단열이 좋은 곳은 온돌·실내 모드 모두 괜찮지만, 실내 20~22℃ 고정으로 과열을 막으면 더 효율적입니다.',
@@ -1641,71 +1829,87 @@
       const stT = tempStr(stC);
       let rate, tKo, tEn, dKo, dEn;
       if (stMode === 'ac') {
-        if (stC >= 26) {
+        const ab = acRecBand();
+        const lo = ab.lo, hi = ab.hi;
+        const loT = tempStr(lo);
+        const recRange = tempRangeStr(lo - 1, lo);
+        if (stC >= lo) {
           rate = 0.075;
           tKo = `에어컨 설정 ${stT}: 권장 절약 온도`;
           tEn = `AC setpoint ${stT}: recommended saving temperature`;
           dKo = '권장 절약 온도입니다! 선풍기를 같이 틀면 체감 온도가 2℃ 더 내려가요.';
           dEn = 'This is the recommended saving temperature! Adding a fan makes it feel about 4°F cooler.';
-        } else if (stC >= 24) {
+        } else if (stC >= lo - 2) {
           rate = 0.045;
-          tKo = `에어컨 설정 ${stT}: 26℃로 1~2℃만 올려 보세요`;
-          tEn = `AC setpoint ${stT}: raise it 2–4°F to 79°F`;
-          dKo = '26℃로 1~2℃만 올리면 냉방비가 눈에 띄게 줄어듭니다.';
-          dEn = 'Raising it just 1–2°C (2–4°F) to 79°F noticeably cuts cooling bills.';
-        } else if (stC >= 22) {
+          tKo = `에어컨 설정 ${stT}: ${lo}℃로 1~2℃만 올려 보세요`;
+          tEn = `AC setpoint ${stT}: raise it 2–4°F to ${loT}`;
+          dKo = `${lo}℃로 1~2℃만 올리면 냉방비가 눈에 띄게 줄어듭니다.`;
+          dEn = `Raising it just 1–2°C (2–4°F) to ${loT} noticeably cuts cooling bills.`;
+        } else if (stC >= lo - 4) {
           rate = 0.02;
-          tKo = `에어컨 설정 ${stT}: 낮음 — 25~26℃ 권장`;
-          tEn = `AC setpoint ${stT}: low — 77–79°F recommended`;
-          dKo = '꽤 낮은 설정입니다. 25~26℃로 올려 보세요.';
-          dEn = 'Quite a low setting. Try raising it to 77–79°F.';
+          tKo = `에어컨 설정 ${stT}: 낮음 — ${lo - 1}~${lo}℃ 권장`;
+          tEn = `AC setpoint ${stT}: low — ${recRange} recommended`;
+          dKo = `꽤 낮은 설정입니다. ${lo - 1}~${lo}℃로 올려 보세요.`;
+          dEn = `Quite a low setting. Try raising it to ${recRange}.`;
         } else {
           rate = 0.005;
-          tKo = `에어컨 설정 ${stT}: 과냉방 구간 — 26℃ 권장`;
-          tEn = `AC setpoint ${stT}: over-cooling — 79°F recommended`;
-          dKo = '과냉방 구간입니다! 건강과 요금 모두 위해 26℃ 근처를 권합니다.';
-          dEn = 'Over-cooling range! For both your health and your bill, aim for around 79°F.';
+          tKo = `에어컨 설정 ${stT}: 과냉방 구간 — ${lo}℃ 권장`;
+          tEn = `AC setpoint ${stT}: over-cooling — ${loT} recommended`;
+          dKo = `과냉방 구간입니다! 건강과 요금 모두 위해 ${lo}℃ 근처를 권합니다.`;
+          dEn = `Over-cooling range! For both your health and your bill, aim for around ${loT}.`;
         }
       } else if (stMode === 'ondol') {
-        if (stC <= 55) {
-          rate = 0.075;
-          tKo = `온돌 난방수 ${stT}: 아주 알뜰한 설정`;
-          tEn = `Ondol water ${stT}: very frugal setting`;
-          dKo = '아주 알뜰한 난방수 설정입니다! 55℃ 이하로도 바닥이 충분히 따뜻해요.';
-          dEn = 'Very frugal water temperature! The floor still feels plenty warm at 131°F or below.';
-        } else if (stC <= 60) {
-          rate = 0.055;
-          tKo = `온돌 난방수 ${stT}: 권장 적정 온도`;
-          tEn = `Ondol water ${stT}: recommended range`;
-          dKo = '권장 적정 난방수 온도입니다. 이 선을 꾸준히 지켜 주세요.';
-          dEn = 'This is the recommended water temperature. Hold this line.';
-        } else if (stC <= 65) {
+        const hb = heatRecBand();
+        const lo = hb.lo, hi = hb.hi;
+        const bandKo = `${lo}~${hi}℃`;
+        const bandEn = tempRangeStr(lo, hi);
+        if (stC < lo - 5) {
           rate = 0.03;
-          tKo = `온돌 난방수 ${stT}: 조금 높음 — 1~2℃만 낮춰 보세요`;
-          tEn = `Ondol water ${stT}: a bit high — drop 2–4°F`;
-          dKo = '조금 높습니다. 1~2℃만 낮춰도 바닥 온기는 충분히 유지돼요.';
-          dEn = 'A bit high. Lower it by just 2–4°F and the floor stays warm enough.';
+          tKo = `온돌 난방수 ${stT}: 너무 낮음 — ${bandKo} 권장`;
+          tEn = `Ondol water ${stT}: too low — ${bandEn} recommended`;
+          dKo = `난방수가 너무 낮으면 바닥이 덜 데워지고 물이 빨리 식어 보일러가 자주 돌 수 있어요. ${bandKo}를 권합니다.`;
+          dEn = `If the water is too low, the floor heats less and the water cools quickly, so the boiler may cycle on and off more. ${bandEn} is recommended.`;
+        } else if (stC < lo) {
+          rate = 0.055;
+          tKo = `온돌 난방수 ${stT}: 조금 낮음 — ${bandKo}로 올려 보세요`;
+          tEn = `Ondol water ${stT}: slightly low — try raising it to ${bandEn}`;
+          dKo = `조금 낮은 편이에요. 추운 날엔 ${bandKo}로 올려 비교해 보세요.`;
+          dEn = `Slightly low. On cold days, raise it to ${bandEn} and compare.`;
+        } else if (stC <= hi) {
+          rate = 0.075;
+          tKo = `온돌 난방수 ${stT}: 가장 효율 좋은 권장 구간`;
+          tEn = `Ondol water ${stT}: best-efficiency recommended range`;
+          dKo = '가장 효율 좋은 권장 난방수 구간입니다!';
+          dEn = 'This is the most efficient recommended water temperature range!';
+        } else if (stC <= hi + 5) {
+          rate = 0.035;
+          tKo = `온돌 난방수 ${stT}: 조금 높음 — ${bandKo}로 낮춰 보세요`;
+          tEn = `Ondol water ${stT}: a bit high — lower it to ${bandEn}`;
+          dKo = `조금 높습니다. ${bandKo}로 낮춰 쓰면 가스비를 더 아껴요.`;
+          dEn = `A little high. Lowering it to ${bandEn} saves more on gas.`;
         } else {
           rate = 0.005;
-          tKo = `온돌 난방수 ${stT}: 과열 구간 — 55~60℃ 권장`;
-          tEn = `Ondol water ${stT}: overheating — 131–140°F recommended`;
-          dKo = '과열 구간입니다! 55~60℃로 낮춰 보일러 연료를 아끼세요.';
-          dEn = 'Overheating range! Lower it to 131–140°F to cut boiler fuel use.';
+          tKo = `온돌 난방수 ${stT}: 과난방 구간 — ${bandKo} 권장`;
+          tEn = `Ondol water ${stT}: overheating — ${bandEn} recommended`;
+          dKo = `과난방 구간입니다! 배관 열손실도 커지니 ${bandKo}를 권합니다.`;
+          dEn = `Overheating range! Pipe heat loss grows too, so ${bandEn} is recommended.`;
         }
       } else {
-        if (stC <= 20) {
+        const rb = heatRecBand();
+        const lo = rb.lo, hi = rb.hi;
+        if (stC <= lo) {
           rate = 0.075;
           tKo = `실내 설정 ${stT}: 아주 알뜰한 설정`;
           tEn = `Room setpoint ${stT}: very frugal setting`;
           dKo = '아주 알뜰한 설정입니다! 1℃ 낮출 때마다 약 5~7%씩 아껴요.';
           dEn = 'Very frugal setting! Every 1°C (about 2°F) lower saves roughly 5–7%.';
-        } else if (stC <= 22) {
+        } else if (stC <= hi) {
           rate = 0.055;
           tKo = `실내 설정 ${stT}: 권장 적정 온도`;
           tEn = `Room setpoint ${stT}: recommended range`;
           dKo = '권장 적정 온도입니다. 이 선을 꾸준히 지켜 주세요.';
           dEn = 'This is the recommended range. Hold this line.';
-        } else if (stC <= 24) {
+        } else if (stC <= hi + 2) {
           rate = 0.03;
           tKo = `실내 설정 ${stT}: 조금 높음 — 1~2℃만 낮추면 확 아껴요`;
           tEn = `Room setpoint ${stT}: a bit high — drop 2–4°F to save more`;
@@ -1713,10 +1917,10 @@
           dEn = 'A bit high. Put on long underwear and socks, and lower it just 2–4°F to save a lot more.';
         } else {
           rate = 0.005;
-          tKo = `실내 설정 ${stT}: 과난방 구간 — 20~22℃ 권장`;
-          tEn = `Room setpoint ${stT}: overheating — 68–72°F recommended`;
-          dKo = '과난방 구간입니다! 20~22℃로 내려 쓰는 걸 권합니다.';
-          dEn = 'Overheating range! We recommend lowering it to 68–72°F.';
+          tKo = `실내 설정 ${stT}: 과난방 구간 — ${lo}~${hi}℃ 권장`;
+          tEn = `Room setpoint ${stT}: overheating — ${tempRangeStr(lo, hi)} recommended`;
+          dKo = `과난방 구간입니다! ${lo}~${hi}℃로 내려 쓰는 걸 권합니다.`;
+          dEn = `Overheating range! We recommend lowering it to ${tempRangeStr(lo, hi)}.`;
         }
       }
       items.push({
@@ -1995,6 +2199,7 @@
     hInp.value = state[hCfg.key];
     document.getElementById('val-heattemp').textContent = tempStr(state[hCfg.key]);
     document.getElementById('heattemp-ends').innerHTML = hCfg.ends.map(v => `<span>${tempStr(v)}</span>`).join('');
+    applyRecBand('heattemp', hInp, hCfg.min, hCfg.max, heatRecBand());
     const hHint = document.getElementById('heattemp-hint');
     if (state.season === 'summer') {
       hHint.hidden = false;
@@ -2019,6 +2224,7 @@
     aInp.value = state.setTempS;
     document.getElementById('val-actemp').textContent = tempStr(state.setTempS);
     document.getElementById('actemp-ends').innerHTML = [18, 24, 30].map(v => `<span>${tempStr(v)}</span>`).join('');
+    applyRecBand('actemp', aInp, 18, 30, acRecBand());
     const aHint = document.getElementById('actemp-hint');
     if (state.season === 'winter') {
       aHint.hidden = false;
@@ -2356,6 +2562,23 @@
       shareFallbackCopy();
     }
   });
+
+  // Floating ▲ / ▼ buttons: scroll about 70% of a screen smoothly
+  function scrollByScreen(dir) {
+    const delta = Math.round(window.innerHeight * 0.7) * dir;
+    try {
+      window.scrollBy({ top: delta, behavior: 'smooth' });
+    } catch (e) {
+      window.scrollBy(0, delta);
+    }
+  }
+  document.getElementById('btn-scroll-up').addEventListener('click', () => scrollByScreen(-1));
+  document.getElementById('btn-scroll-down').addEventListener('click', () => scrollByScreen(1));
+
+  if (window.matchMedia) {
+    const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (darkMq.addEventListener) darkMq.addEventListener('change', render);
+  }
 
   applyStaticLang();
   render();
