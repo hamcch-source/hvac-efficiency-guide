@@ -356,6 +356,11 @@
     font-weight: 700;
     margin-bottom: 8px;
   }
+  #field-boiler-mode .field-label {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
   .field-val {
     font-size: 18px;
     font-weight: 800;
@@ -876,7 +881,7 @@
       </div>
 
       <div class="field" id="field-boiler-mode">
-        <div class="field-label"><span data-i18n="boilerModeLabel">보일러 운전 방식</span> <span style="font-size:15px;font-weight:700;color:var(--quiet)" data-i18n="boilerModeHint">현재 쓰는 모드 선택</span></div>
+        <div class="field-label"><span data-i18n="boilerModeLabel">보일러 운전 방식</span> <span style="font-size:15px;font-weight:700;color:var(--quiet)" data-i18n="boilerModeHint">(현재 쓰는 모드 선택)</span></div>
         <div class="chips" id="grp-boiler-mode">
           <button type="button" class="chip" data-val="ondol" data-i18n="boilerOndol">온돌 모드</button>
           <button type="button" class="chip" data-val="room" data-i18n="boilerRoom">실내 모드</button>
@@ -1013,7 +1018,7 @@
       insulPoorSub: '단창·외풍',
       deviceLabel: '주 사용 기기',
       boilerModeLabel: '보일러 운전 방식',
-      boilerModeHint: '현재 쓰는 모드 선택',
+      boilerModeHint: '(현재 쓰는 모드 선택)',
       boilerOndol: '온돌 모드',
       boilerRoom: '실내 모드',
       billLabel: '월 평균 냉난방비',
@@ -1065,7 +1070,7 @@
       insulPoorSub: 'Single pane, drafty',
       deviceLabel: 'Main equipment',
       boilerModeLabel: 'Boiler mode',
-      boilerModeHint: 'Pick what you use now',
+      boilerModeHint: '(pick what you use now)',
       boilerOndol: 'Ondol mode',
       boilerRoom: 'Room mode',
       billLabel: 'Avg. monthly heating/cooling bill',
