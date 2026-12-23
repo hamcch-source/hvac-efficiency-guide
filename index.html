@@ -777,8 +777,8 @@
       </div>
 
       <div class="field">
-        <div class="field-label"><span data-i18n="areaLabel">면적</span> <span class="field-val" id="val-pyeong">25평</span></div>
-        <div class="range-ends" id="pyeong-ends"><span>6평</span><span>50평</span><span>100평</span></div>
+        <div class="field-label"><span data-i18n="areaLabel">면적</span> <span class="field-val" id="val-pyeong">83㎡ (25평)</span></div>
+        <div class="range-ends" id="pyeong-ends"><span>20㎡ (6평)</span><span>165㎡ (50평)</span><span>331㎡ (100평)</span></div>
         <input type="range" id="inp-pyeong" min="6" max="100" step="1" value="25" aria-label="면적" data-i18n-aria="areaLabel">
       </div>
 
@@ -1095,8 +1095,9 @@
   function tempStr(c) {
     return lang === 'en' ? `${Math.round(c * 9 / 5 + 32)}°F` : `${c}℃`;
   }
+  const sqm = (p) => Math.round(p * 3.305785);
   function areaStr(p) {
-    return lang === 'en' ? `${Math.round(p * 35.58).toLocaleString('en-US')} sq ft` : `${p}평`;
+    return lang === 'en' ? `${sqm(p)} m²` : `${sqm(p)}㎡ (${p}평)`;
   }
   function billStr(won) {
     return lang === 'en' ? `$${fxUsd(won).toLocaleString('en-US')}` : `${won}만 원`;
@@ -1550,7 +1551,7 @@
           : `<strong>Summer key:</strong> So cool air does not pool on the floor, place the circulator opposite the AC and aim it diagonally up at the ceiling so the whole <strong>${areaStr(state.pyeong)}</strong> cools evenly.`)
       : (isW
           ? `<strong>겨울 핵심:</strong> <strong>${dirName}</strong> 창가 쪽으로 찬 공기가 내려오므로, 서큘레이터는 천장 방향으로 비스듬히 쏴서 뜬 온기를 바닥으로 돌려 주세요.`
-          : `<strong>여름 핵심:</strong> 찬 공기가 바닥에만 고이지 않게 서큘레이터를 에어컨 맞은편에 두고 천장 대각선으로 올려 쏘면 <strong>${state.pyeong}평</strong> 전체가 고르게 식습니다.`);
+          : `<strong>여름 핵심:</strong> 찬 공기가 바닥에만 고이지 않게 서큘레이터를 에어컨 맞은편에 두고 천장 대각선으로 올려 쏘면 <strong>${areaStr(state.pyeong)}</strong> 전체가 고르게 식습니다.`);
   }
 
   function renderSupplies() {
@@ -1721,8 +1722,8 @@
           ? `${timeLabel} · outdoor ${tempStr(tOut)} / ${dirText}-facing · ${insulText} · ${areaStr(state.pyeong)} — best place to start: ${items[0].title}.`
           : `${timeLabel} · outdoor ${tempStr(tOut)} / ${dirText}-facing · ${insulText} · ${areaStr(state.pyeong)} — good place to start: ${items[0].title}.`)
       : (state.season === 'winter'
-          ? `${timeLabel} · 외기 ${tempStr(tOut)} / ${dirText}·${insulText} ${state.pyeong}평 기준: ${items[0].title}부터 챙기시면 효과적입니다.`
-          : `${timeLabel} · 외기 ${tempStr(tOut)} / ${dirText}·${insulText} ${state.pyeong}평 기준: ${items[0].title}부터 적용해 보세요.`);
+          ? `${timeLabel} · 외기 ${tempStr(tOut)} / ${dirText}·${insulText} ${areaStr(state.pyeong)} 기준: ${items[0].title}부터 챙기시면 효과적입니다.`
+          : `${timeLabel} · 외기 ${tempStr(tOut)} / ${dirText}·${insulText} ${areaStr(state.pyeong)} 기준: ${items[0].title}부터 적용해 보세요.`);
 
     // Checklist
     let doneCount = 0;
@@ -1903,7 +1904,7 @@
     const saveTxt = document.getElementById('hero-save').textContent.replace(/\s+/g, ' ').trim();
     const text = en
       ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Monthly bill ≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo\n• Estimated savings: ${saveTxt}`
-      : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 외기 ${tOut}℃\n• 공간: ${spText} ${state.pyeong}평 · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비 ${state.bill}만 원\n• 예상 절감: ${saveTxt}`;
+      : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 외기 ${tOut}℃\n• 공간: ${spText} ${areaStr(state.pyeong)} · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비 ${state.bill}만 원\n• 예상 절감: ${saveTxt}`;
     return text;
   }
 
