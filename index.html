@@ -389,6 +389,12 @@
   }
   .bill-label .field-val { margin-left: auto; }
   .bill-label > span[data-i18n="billLabel"] { text-wrap: balance; }
+  .out-label {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 2px 8px;
+  }
+  .out-label .field-val { margin-left: auto; }
   #field-boiler-mode .field-label {
     justify-content: flex-start;
     flex-wrap: wrap;
@@ -974,7 +980,7 @@
       </div>
 
       <div class="field" id="field-outtemp">
-        <div class="field-label"><span data-i18n="outTempLabel">현재 외부 기온</span> <span class="field-val" id="val-outtemp">2℃</span></div>
+        <div class="field-label out-label"><span data-i18n="outTempLabel">현재 외부 기온</span> <span class="field-val" id="val-outtemp">2℃</span></div>
         <div class="range-ends" id="outtemp-ends"><span>-20℃</span><span>0℃</span><span>15℃</span><span>30℃</span><span>50℃</span></div>
         <input type="range" id="inp-outtemp" min="-20" max="50" step="1" value="2" aria-label="현재 외부 기온" data-i18n-aria="outTempLabel">
       </div>
@@ -1257,7 +1263,7 @@
       boilerModeHint: '(pick what you use now)',
       boilerOndol: 'Ondol mode',
       boilerRoom: 'Room mode',
-      setTempRoomLabel: 'Heater / Boiler target temp',
+      setTempRoomLabel: 'Heater / boiler target temp',
       setTempOndolLabel: 'Boiler water temp',
       setTempAcLabel: 'AC target temp',
       heatHintSummer: 'Applies to winter heating',
@@ -1265,7 +1271,7 @@
       heatHintElectric: 'Timer / backup heating recommended',
       billLabel: 'Monthly bill (what you paid)',
       heroLabel: 'Money you can save under these conditions',
-      heroNote: 'Rough estimate · converted at {fx}. Actual savings vary with local temperatures, ceiling height, and usage time.',
+      heroNote: 'Rough estimate · {fx}. Actual savings vary with local temperatures, ceiling height, and usage time.',
       airflowTitle: 'Airflow · Circulator Placement',
       guideTitle: 'Priority Action Guide',
       suppliesTitle: 'Extra Supplies (Examples)',
@@ -1644,7 +1650,7 @@
           id: 'wt_day_mild',
           title: en
             ? `Mild daytime (${tStr}): open curtains for sun, air out in under 10 min`
-            : `낮 영상(${tStr}): 커튼 열어 햇볕 들이고 환기는 10분 이내`,
+            : `낮 영상 ${tStr}: 커튼 열어 햇볕 들이고 환기는 10분 이내`,
           desc: (state.dir === 'south' || state.dir === 'west'
             ? pick(
                 '햇볕 잘 드는 방향이라 난방기 출력을 한 단계 낮춰도 실내 온도가 잘 유지됩니다.',
@@ -1659,7 +1665,7 @@
           id: 'wt_day_cold',
           title: en
             ? `Sub-zero daytime (${tStr}): vent max 5 min · seal door gaps`
-            : `낮 영하(${tStr}): 환기는 최소(5분) · 출입문 틈새 관리`,
+            : `낮 영하 ${Math.abs(tOut)}℃: 환기는 최소(5분) · 출입문 틈새 관리`,
           desc: pick(
             '바깥이 영하라 환기할 때 열이 빠르게 빠져나갑니다. 정오 무렵에만 짧게 열어 주세요.',
             'Heat escapes fast when it is below freezing outside. Open the windows briefly around noon only.'),
@@ -1711,7 +1717,7 @@
             : `선선한 밤(${tStr}): 에어컨 끄고 맞통풍·선풍기 전환`,
           desc: pick(
             '바깥이 25℃ 이하라면 찬 바깥 공기를 들이는 게 전기료 0원으로 가장 시원합니다.',
-            'When it is below 77°F outside, bringing in cool night air is the cheapest way to stay cool—zero electricity.'),
+            'When it is 77°F or below outside, bringing in cool night air is the cheapest way to stay cool—zero electricity.'),
           save: Math.max(0.5, b * 0.09)
         });
       } else if (!isDay && tOut > 25) {
@@ -1729,7 +1735,7 @@
         items.push({
           id: 'st_day_mod',
           title: en
-            ? `Daytime (${tStr}): AC at ${tempRangeStr(acB.lo, acB.hi)} · gentle cooling + fan instead of dehumidify`
+            ? `Daytime (${tStr}): AC at ${tempRangeStr(acB.lo, acB.hi)} · gentle cooling + fan instead of dehumidify mode`
             : `낮(${tStr}): 에어컨 ${acB.lo}~${acB.hi}℃ · 제습 대신 약냉방+선풍기`,
           desc: pick(
             '습도가 아주 높지 않다면 일반 냉방+선풍기 조합이 제습 모드보다 전력 효율이 안정적입니다.',
@@ -1831,7 +1837,7 @@
               'Raising humidity by just 10% helps air hold heat, so you can set the heater 2–4°F lower and still feel warm.')
           : pick(
               '바람이 피부에 닿으면 체감 온도가 2℃가량 내려가 설정 온도를 올릴 수 있어요.',
-              'Air moving across your skin lowers the felt temperature by about 4°F, letting you raise the thermostat setting.'),
+              'Air moving across your skin makes it feel about 4°F cooler, so you can raise the thermostat setting.'),
         save: Math.max(0.2, b * 0.05)
       });
     }
@@ -1870,7 +1876,7 @@
             desc: insulGood
               ? pick(
                   `단열이 좋은 곳은 온돌·실내 모드 모두 괜찮지만, 온돌 난방수 ${obKo}·실내 ${rbMKo} 고정으로 과열을 막으면 더 효율적입니다.`,
-                  `With good insulation, Ondol and Room mode both work—holding water at ${obEn} or the room at ${rbMKo} prevents overheating and saves even more.`)
+                  `With good insulation, Ondol mode and Room mode both work—holding water at ${obEn} or the room at ${rbMKo} prevents overheating and saves even more.`)
               : pick(
                   '단열이 약한 곳(특히 단독주택)은 외풍 때문에 실내 센서가 오작동하기 쉬워 온돌 모드로 바닥 열기를 지켜야 절감됩니다.',
                   'In drafty or poorly insulated homes (especially detached houses), room sensors misread cold air—Ondol mode saves more by keeping the floor evenly warm.'),
@@ -1913,8 +1919,8 @@
           title: pick('전기히터는 셋 중 효율이 가장 낮음 — 타이머로 보조 난방만', 'Electric heaters are the least efficient of the three — timer-only, backup use'),
           desc: pick(
             state.time === 'night'
-              ? '전기히터는 전력 단가가 높아 보일러·냉난방기보다 효율이 가장 낮습니다. 공간 전체를 데우지 말고 문풍지 보강한 구역에만 30~60분 타이머로 보조 난방으로만 쓰세요. 밤에는 취침 시 타이머 필수 · 화재 주의.'
-              : '전기히터는 전력 단가가 높아 보일러·냉난방기보다 효율이 가장 낮습니다. 공간 전체를 데우지 말고 문풍지 보강한 구역에만 30~60분 타이머로 보조 난방으로만 쓰세요.',
+              ? '전기히터는 전력 단가가 높아 보일러·냉난방기보다 효율이 가장 낮습니다. 공간 전체를 데우지 말고 문풍지 보강한 구역에만 30~60분 타이머로 보조 난방으로 쓰세요. 밤에는 취침 시 타이머 필수 · 화재 주의.'
+              : '전기히터는 전력 단가가 높아 보일러·냉난방기보다 효율이 가장 낮습니다. 공간 전체를 데우지 말고 문풍지 보강한 구역에만 30~60분 타이머로 보조 난방으로 쓰세요.',
             state.time === 'night'
               ? 'Electric heaters cost the most per unit of heat, so they are the least efficient of the three. Do not heat the whole room—use them only as backup, on a 30–60 minute timer, in drafty spots you have sealed. At night, always use a sleep timer and watch for fire safety.'
               : 'Electric heaters cost the most per unit of heat, so they are the least efficient of the three. Do not heat the whole room—use them only as backup, on a 30–60 minute timer, in drafty spots you have sealed.'),
@@ -1944,7 +1950,7 @@
       } else {
         items.push({
           id: 's_sys',
-          title: pick('천장형 시스템: 요즘은 대부분 인버터 — 넓은 공간은 구역 차단·필터 세척이 핵심', 'Ceiling systems are mostly inverter these days — in large spaces, zone shutoff and clean filters are key'),
+          title: pick('천장형 시스템: 요즘은 대부분 인버터 — 넓은 공간은 구역 차단·필터 세척이 핵심', 'Ceiling systems are mostly inverter these days — in large spaces, zone shutoff and filter cleaning are key'),
           desc: pick(
             '요즘 천장형 시스템은 대부분 인버터 방식이지만, 넓은 공간을 여러 구역으로 나눠 쓰면 안 쓰는 구역까지 계속 돌기 쉽습니다. 날개는 수평으로 두어 찬 공기를 넓게 퍼지게 하고, 안 쓰는 구역은 확실히 차단하며 2주마다 필터 먼지를 털어 주세요.',
             'Most ceiling systems today are inverter type, but in a large space split into several zones it is easy to keep cooling areas nobody uses. Keep the louvers level so cool air spreads wide, shut unused zones off, and brush the filter dust every 2 weeks.'),
@@ -2382,7 +2388,7 @@
     if (curT <= -12) tTag = pick(' (한파)', ' (cold wave)');
     else if (curT <= -5) tTag = pick(' (강추위)', ' (bitter cold)');
     else if (curT >= 38) tTag = pick(' (극폭염)', ' (extreme heatwave)');
-    else if (curT >= 33) tTag = pick(' (폭염)', ' (heat wave)');
+    else if (curT >= 33) tTag = pick(' (폭염)', ' (heatwave)');
     document.getElementById('val-outtemp').textContent = `${tempStr(curT)}${tTag}`;
 
     // Ranges
@@ -2642,8 +2648,8 @@
       : '';
     const saveTxt = document.getElementById('hero-save').textContent.replace(/\s+/g, ' ').trim();
     const text = en
-      ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Monthly bill ≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo${stLine}\n• Estimated savings: ${saveTxt}`
-      : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 외기 ${tOut}℃\n• 공간: ${spText} ${areaStr(state.pyeong)} · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비 ${state.bill}만 원${stLine}\n• 예상 절감: ${saveTxt}`;
+      ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Monthly bill (paid) ≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo${stLine}\n• Estimated savings: ${saveTxt}`
+      : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 외기 ${tOut}℃\n• 공간: ${spText} ${areaStr(state.pyeong)} · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비(사용한 요금) ${state.bill}만 원${stLine}\n• 예상 절감: ${saveTxt}`;
     return text;
   }
 
