@@ -1416,27 +1416,40 @@
     // 4. Device-specific setting
     if (isW) {
       if (state.device === 'boiler') {
+        const insulGood = state.insul === 'good';
         if (state.boilerMode === 'ondol') {
           items.push({
             id: 'w_boiler_ondol',
-            title: pick('온돌 모드: 난방수 55~60℃ 고정 유지', 'Ondol mode: keep the water at a steady 131–140°F'),
-            desc: pick(
-              '잘 고르셨어요! 외풍이 있어도 실내온도계 오작동 없이 바닥 열기를 일정하게 지켜 줍니다.',
-              'Good choice! Even with drafts, it keeps the floor evenly warm without the room thermostat misreading.'),
-            save: Math.max(0.4, b * 0.07)
+            title: insulGood
+              ? pick('온돌 모드: 난방수 55~60℃ 고정 유지', 'Ondol mode: keep the water at a steady 131–140°F')
+              : pick('온돌 모드 추천: 난방수 55~60℃ 고정 유지', 'Ondol mode recommended: hold water at 131–140°F'),
+            desc: insulGood
+              ? pick(
+                  '단열이 좋은 곳은 온돌·실내 모드 모두 괜찮지만, 실내 20~22℃ 고정으로 과열을 막으면 더 효율적입니다.',
+                  'With good insulation, Ondol and Room mode both work—holding 68–72°F indoors prevents overheating and saves even more.')
+              : pick(
+                  '단열이 약한 곳(특히 단독주택)은 외풍 때문에 실내 센서가 오작동하기 쉬워 온돌 모드로 바닥 열기를 지켜야 절감됩니다.',
+                  'In drafty or poorly insulated homes (especially detached houses), room sensors misread cold air—Ondol mode saves more by keeping the floor evenly warm.'),
+            save: insulGood
+              ? Math.max(0.4, b * 0.055)
+              : Math.max(0.4, b * (state.insul === 'poor' ? 0.09 : 0.075))
           });
         } else {
           items.push({
             id: 'w_boiler_room',
-            title: pick('실내 모드: 조절기 위치 확인 + 20~22℃ 설정', 'Room mode: check thermostat placement + set 68–72°F'),
-            desc: state.insul === 'poor'
+            title: insulGood
+              ? pick('실내 모드: 조절기 위치 확인 + 20~22℃ 설정', 'Room mode: check thermostat placement + set 68–72°F')
+              : pick('실내 모드 주의: 온돌 모드로 바꾸면 더 아껴요', 'Room mode: switch to Ondol mode to save more'),
+            desc: insulGood
               ? pick(
-                  '외풍 있는 곳은 실내 센서가 차게 읽어 보일러가 계속 돕니다. 온돌 모드로 바꿔 비교해 보세요.',
-                  'With drafts, the room sensor reads cold and the boiler keeps running. Try switching to Ondol mode and compare.')
+                  '단열이 좋아 외풍이 적으니 조절기를 외풍·햇빛 없는 안쪽 벽에 두고 20~22℃로 고정하면 효율적입니다.',
+                  'With good insulation and few drafts, mount the thermostat on an interior wall away from drafts and sunlight, and hold 68–72°F.')
               : pick(
-                  '단열이 양호하니 조절기를 외풍·햇빛 없는 안쪽 벽에 두고 20~22℃로 고정하면 효율적입니다.',
-                  'With good insulation, mount the thermostat on an interior wall away from drafts and sunlight, and hold 68–72°F.'),
-            save: Math.max(0.4, b * (state.insul === 'poor' ? 0.085 : 0.055))
+                  "단열이 약한 주택(특히 단독주택)은 실내 센서가 찬 바람을 읽어 보일러가 계속 돕니다. 위에서 '온돌 모드'를 눌러 비교해 보세요.",
+                  'In drafty/poorly insulated homes (especially detached houses), cold drafts trick the room sensor into running nonstop. Tap Ondol mode above to compare.'),
+            save: insulGood
+              ? Math.max(0.4, b * 0.07)
+              : Math.max(0.2, b * (state.insul === 'poor' ? 0.04 : 0.045))
           });
         }
       } else if (state.device === 'heatpump') {
