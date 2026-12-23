@@ -374,6 +374,7 @@
     line-height: 1.18;
     transition: transform 120ms ease-out;
   }
+  .chip .nowrap { white-space: nowrap; }
   .chip.active {
     background: var(--green-solid);
     color: #FFFFFF;
@@ -806,7 +807,7 @@
       <div class="field">
         <div class="field-label" data-i18n="spaceLabel">공간 종류</div>
         <div class="chips" id="grp-space">
-          <button type="button" class="chip" data-val="home" data-i18n="spaceHome">가정집</button>
+          <button type="button" class="chip" data-val="home" data-i18n-html="spaceHome">가정집 <span class="nowrap">(아파트)</span></button>
           <button type="button" class="chip" data-val="studio" data-i18n="spaceStudio">원룸·오피스텔</button>
           <button type="button" class="chip" data-val="shop" data-i18n="spaceShop">상가·가게</button>
           <button type="button" class="chip" data-val="office" data-i18n="spaceOffice">소형 사무실</button>
@@ -961,7 +962,8 @@
       timeNight: '밤 (해 진 뒤)',
       outTempLabel: '현재 외부 기온',
       spaceLabel: '공간 종류',
-      spaceHome: '가정집',
+      spaceHome: '가정집 <span class="nowrap">(아파트)</span>',
+      spaceHomePlain: '가정집 (아파트)',
       spaceStudio: '원룸·오피스텔',
       spaceShop: '상가·가게',
       spaceOffice: '소형 사무실',
@@ -1012,7 +1014,8 @@
       timeNight: 'Night (after dark)',
       outTempLabel: 'Current outdoor temp',
       spaceLabel: 'Space type',
-      spaceHome: 'Home',
+      spaceHome: 'Home <span class="nowrap">(Apt)</span>',
+      spaceHomePlain: 'Home (Apt)',
       spaceStudio: 'Studio / officetel',
       spaceShop: 'Shop / storefront',
       spaceOffice: 'Small office',
@@ -1923,9 +1926,8 @@
       ? (state.season === 'winter' ? 'Winter heating' : 'Summer cooling')
       : (state.season === 'winter' ? '겨울 난방' : '여름 냉방');
     const tmText = state.time === 'day' ? pick('낮', 'Day') : pick('밤', 'Night');
-    const spText = en
-      ? { home: 'Home', studio: 'Studio / officetel', shop: 'Shop / storefront', office: 'Small office' }[state.space]
-      : { home: '가정집', studio: '원룸·오피스텔', shop: '상가·가게', office: '소형 사무실' }[state.space];
+    const spKey = { home: 'spaceHomePlain', studio: 'spaceStudio', shop: 'spaceShop', office: 'spaceOffice' }[state.space];
+    const spText = I18N[lang][spKey] || '';
     const dirText = en
       ? { south: 'South-facing', east: 'East-facing', west: 'West-facing', north: 'North-facing' }[state.dir]
       : { south: '남향', east: '동향', west: '서향', north: '북향' }[state.dir];
