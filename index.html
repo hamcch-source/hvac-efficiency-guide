@@ -1336,9 +1336,9 @@
       }
     }
 
-    // 1. Insulation / draft item
+    // 1. Insulation / draft item — better insulation always means a bigger saving
     if (state.insul === 'poor') {
-      const rate = isW ? 0.11 : 0.08;
+      const rate = 0.035;
       items.push({
         id: isW ? 'w_draft' : 's_film',
         title: isW
@@ -1346,12 +1346,12 @@
           : pick('서·남향 창문 열차단 필름·암막 커튼', 'Heat-blocking film or blackout curtains on west/south windows'),
         desc: isW
           ? pick(
-              '단창·외풍이 있으면 난방열의 30% 안팎이 창으로 샙니다. 틈새만 막아도 체감 온도가 확 올라가요.',
-              'With single glazing and drafts, roughly 30% of heating escapes through the windows. Sealing the gaps alone makes it feel noticeably warmer.')
+              '단창·외풍으로 열 손실이 커서 지금 조건에선 절감 효과가 낮아요. 문풍지·단열 뽁뽁이로 틈새부터 보강하면 효과가 확 올라갑니다.',
+              'With single glazing and drafts, heat loss is large, so the saving is low under these conditions. Start by sealing gaps with weatherstripping and insulating film to raise it fast.')
           : pick(
-              '직사광선 열기가 들어오면 에어컨이 쉴 새 없이 돕니다. 낮 시간 창가 차단이 핵심이에요.',
-              'When direct sun heats the room, the AC runs nonstop. Blocking the windows during the day is the key.'),
-        save: Math.max(0.4, b * rate)
+              '단창·노후 창으로 열기가 쉽게 들어와 절감 효과가 낮아요. 열차단 필름·암막 커튼부터 보강하면 냉방 부담이 크게 줄어요.',
+              'Single glazing lets heat in easily, so the saving is low. Start with heat-blocking film and blackout curtains to cut the cooling load.'),
+        save: Math.max(0.05, b * rate)
       });
     } else if (state.insul === 'mid') {
       items.push({
@@ -1361,27 +1361,27 @@
           : pick('햇빛 드는 시간 블라인드 45° 차단', 'Tilt blinds to 45° during sunny hours'),
         desc: isW
           ? pick(
-              '바닥과 창틀 하단으로 들어오는 찬 공기만 막아도 보일러 재가동 횟수가 줄어듭니다.',
-              'Blocking cold air that seeps in along the floor and lower frame reduces how often the boiler restarts.')
+              '보통 수준의 단열이에요. 틈새를 보강하고 밤에는 커튼·블라인드로 찬 공기를 한 번 더 막으면 추가 절감이 가능합니다.',
+              'Fair insulation. Sealing gaps and closing curtains or blinds at night blocks cold air once more for extra savings.')
           : pick(
-              '빛은 살리고 열기만 꺾으면 실내 온도가 보통 2℃ 안팎 낮아집니다.',
-              'Letting light in while deflecting the heat lowers indoor temperature by about 4°F.'),
-        save: Math.max(0.3, b * 0.065)
+              '보통 수준의 단열이에요. 해가 드는 시간에 블라인드·커튼으로 직사광을 막으면 추가 절감이 가능합니다.',
+              'Fair insulation. Closing blinds or curtains during sunny hours blocks direct sun for extra savings.'),
+        save: Math.max(0.05, b * (isW ? 0.065 : 0.06))
       });
     } else {
       items.push({
         id: isW ? 'w_vent' : 's_night',
         title: isW
-          ? pick('환기는 오전 11시~오후 3시, 10분 이내로', 'Air out between 11 a.m. and 3 p.m. for under 10 min')
-          : pick('새벽·저녁 짧은 맞통풍으로 열기 배출', 'Short cross-ventilation at dawn and dusk to flush out heat'),
+          ? pick('단열 양호: 오전 11시~오후 3시, 10분 이내 환기', 'Good insulation: air out 11 a.m.–3 p.m. for under 10 min')
+          : pick('단열 양호: 새벽·저녁 짧은 맞통풍으로 열기 배출', 'Good insulation: short cross-ventilation at dawn and dusk'),
         desc: isW
           ? pick(
-              '단열이 좋아서 잦은 환기보다 한낮에 짧게 열고 바로 닫는 게 열손실이 가장 적습니다.',
-              'With good insulation, a short mid-day airing and closing right away loses the least heat—better than frequent venting.')
+              '이중창·단열이 잘 돼 있어 열 손실(냉기 누수)이 적고 절감 효과가 가장 큽니다. 잦은 환기보다 한낮에 10분 이내로 짧게 열고 바로 닫는 게 열 손실이 가장 적어요.',
+              'Double-glazed and well insulated, so heat loss (cold-air leaks) is small and the saving is the largest. A short 10-minute mid-day airing, closed right away, loses the least heat.')
           : pick(
-              '에어컨 켜기 전 5분만 뜨거운 공기를 빼면 초기 전력 피크가 크게 줄어요.',
-              'Letting the hot air out for just 5 minutes before turning on the AC greatly cuts the initial power spike.'),
-        save: Math.max(0.2, b * 0.04)
+              '이중창·단열이 잘 돼 있어 열 손실(냉기 누수)이 적고 절감 효과가 가장 큽니다. 에어컨 켜기 전 5분만 짧게 맞통풍해 뜨거운 공기를 빼면 초기 전력 피크가 크게 줄어요.',
+              'Double-glazed and well insulated, so heat loss (cold-air leaks) is small and the saving is the largest. A short 5-minute cross-ventilation before turning on the AC cuts the initial power spike.'),
+        save: Math.max(0.05, b * (isW ? 0.11 : 0.09))
       });
     }
 
@@ -1538,30 +1538,74 @@
       }
     }
 
-    // 5. Direction bonus tip
-    if (isW && (state.dir === 'north' || state.dir === 'west')) {
-      items.push({
-        id: 'w_dir',
-        title: en
-          ? (state.dir === 'north' ? 'North-facing' : 'West-facing') + ' window: block evening chill (long curtains)'
-          : (state.dir === 'north' ? '북향' : '서향') + ' 창가 저녁 찬기 차단(커튼 길게)',
-        desc: pick(
-          '해가 없는 시간대 복사 냉기가 심하니 바닥에 닿는 긴 커튼으로 공기층을 만들어 주세요.',
-          'With no direct sun, radiant chill is strong—hang floor-length curtains to create an insulating air layer.'),
-        save: Math.max(0.2, b * 0.04)
-      });
-    } else if (!isW && (state.dir === 'west' || state.dir === 'south')) {
-      items.push({
-        id: 's_dir',
-        title: en
-          ? (state.dir === 'west' ? 'West afternoon sun' : 'South midday sun') + ': block it out'
-          : (state.dir === 'west' ? '서향 오후 햇볕' : '남향 한낮 직사광') + ' 집중 차단',
-        desc: pick(
-          '오후 1~5시 열기 유입을 줄이면 에어컨 압축기 가동 시간이 눈에 띄게 줄어듭니다.',
-          'Cutting heat gain between 1 and 5 p.m. noticeably reduces AC compressor run time.'),
-        save: Math.max(0.3, b * 0.05)
-      });
-    }
+    // 5. Direction item — every direction gets its own line, ordered best to worst
+    //    Winter: South > East > West > North · Summer: North > East > South > West
+    const dirTips = isW ? {
+      south: {
+        rate: 0.05,
+        titleKo: '남향 창문: 겨울 햇볕이 가장 잘 들어 난방비 절감 최고',
+        titleEn: 'South-facing window: winter sun pours in — biggest heating saving',
+        descKo: '낮에는 커튼을 활짝 열어 햇볕을 들이고, 해가 지면 바로 닫아 밤 복사냉기를 막으세요.',
+        descEn: 'Open the curtains wide during the day to let the sun in, then close them at sunset to block overnight radiant chill.'
+      },
+      east: {
+        rate: 0.035,
+        titleKo: '동향 창문: 오전 햇볕이 잘 들어 난방 부담 감소',
+        titleEn: 'East-facing window: morning sun cuts the heating load',
+        descKo: '오전 내내 햇볕이 들어요. 점심 이후에는 커튼을 닫아 데운 열이 빠져나가지 않게 하세요.',
+        descEn: 'Morning sun comes in; close the curtains after noon to keep the warmth in.'
+      },
+      west: {
+        rate: 0.02,
+        titleKo: '서향 창문: 오후 짧은 일사 — 해 진 뒤 긴 커튼 보강',
+        titleEn: 'West-facing window: brief afternoon sun — add long curtains after sunset',
+        descKo: '오후 햇볕은 짧아요. 해 진 뒤 바닥에 닿는 긴 커튼을 닫아 공기층을 만들면 창가 찬기를 크게 줄일 수 있어요.',
+        descEn: 'Afternoon sun is brief. Close floor-length curtains after sunset to create an insulating air layer and cut the chill by the window.'
+      },
+      north: {
+        rate: 0.005,
+        titleKo: '북향 창문: 직사광이 거의 없어 찬기 손실 큼 — 긴 커튼·단열 보강 필요',
+        titleEn: 'North-facing window: little direct sun, big chill loss — long curtains & insulation needed',
+        descKo: '해가 없는 시간대 복사 냉기가 심하니 바닥에 닿는 긴 커튼과 단열 뽁뽁이로 공기층을 만들어 주세요.',
+        descEn: 'With no direct sun, radiant chill is strong—use floor-length curtains and insulating film to create an air layer.'
+      }
+    } : {
+      north: {
+        rate: 0.05,
+        titleKo: '북향 창문: 직사광이 적어 냉방비 절감에 가장 유리',
+        titleEn: 'North-facing window: least direct sun — best cooling saving',
+        descKo: '직사광이 거의 없어 낮에도 시원해요. 밤에는 맞통풍으로 쌓인 열기를 빼 주세요.',
+        descEn: 'With almost no direct sun it stays cool even at midday; use cross-ventilation at night to flush out heat.'
+      },
+      east: {
+        rate: 0.035,
+        titleKo: '동향 창문: 오후 직사광이 적어 비교적 시원',
+        titleEn: 'East-facing window: little afternoon sun, relatively cool',
+        descKo: '오전 햇볕만 잠깐 들어요. 오전 11시 전에 블라인드를 내리면 한낮 열기 유입을 막을 수 있어요.',
+        descEn: 'Only brief morning sun; lowering the blinds before 11 a.m. keeps midday heat out.'
+      },
+      south: {
+        rate: 0.02,
+        titleKo: '남향 창문: 한낮 직사광 강함 — 블라인드·커튼 차단 필요',
+        titleEn: 'South-facing window: strong midday sun — block it with blinds & curtains',
+        descKo: '오전 11시~오후 3시 직사광이 가장 강해요. 블라인드·암막 커튼을 닫아 열기부터 차단하세요.',
+        descEn: 'Direct sun is strongest from 11 a.m. to 3 p.m. Close blinds or blackout curtains to block the heat first.'
+      },
+      west: {
+        rate: 0.005,
+        titleKo: '서향 창문: 오후 1~5시 열기가 가장 강해 냉방 부담 큼 — 열차단 필름·커튼 권장',
+        titleEn: 'West-facing window: strongest 1–5 p.m. heat — heat-blocking film & curtains recommended',
+        descKo: '오후 1~5시 서향 직사광이 에어컨을 쉴 새 없이 돌게 해요. 열차단 필름·암막 커튼을 꼭 챙기세요.',
+        descEn: 'Sun from 1 to 5 p.m. keeps the AC running nonstop; heat-blocking film or blackout curtains are a must.'
+      }
+    };
+    const dirTip = dirTips[state.dir];
+    items.push({
+      id: (isW ? 'w_dir_' : 's_dir_') + state.dir,
+      title: pick(dirTip.titleKo, dirTip.titleEn),
+      desc: pick(dirTip.descKo, dirTip.descEn),
+      save: Math.max(0.05, b * dirTip.rate)
+    });
 
     return items;
   }
@@ -1780,12 +1824,12 @@
       `<span>${billStr(v)}</span>`
     ).join('');
 
-    // Items & savings (cap realistic max saving at 38% of bill)
+    // Items & savings (cap realistic max saving at 45% of bill)
     const items = buildItems();
     const rawSum = items.reduce((s, it) => s + it.save, 0);
-    const maxCap = state.bill * 0.38;
+    const maxCap = state.bill * 0.45;
     const estSave = Math.min(rawSum, maxCap);
-    const pct = Math.min(38, Math.round((estSave / state.bill) * 100));
+    const pct = Math.min(45, Math.round((estSave / state.bill) * 100));
 
     // Hero
     const hero = document.getElementById('hero-card');
