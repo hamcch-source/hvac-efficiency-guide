@@ -143,12 +143,6 @@
   @media (max-width: 420px) {
     .title-block h1 { font-size: 24px; }
   }
-  @media (max-width: 420px) {
-    .header-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .title-block { grid-column: 1; grid-row: 1; }
-    .lang-seg { grid-column: 1; grid-row: 2; justify-self: end; }
-    .season-seg { grid-column: 1; grid-row: 3; }
-  }
   .title-block p {
     margin: 3px 0 0;
     font-size: 17px;
@@ -204,6 +198,14 @@
       justify-self: end;
     }
     .lang-seg { grid-column: 3; grid-row: 1; }
+  }
+
+  /* Narrow phones: title on top, then language switch, then season switch */
+  @media (max-width: 420px) {
+    .header-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .title-block { grid-column: 1; grid-row: 1; }
+    .lang-seg { grid-column: 1; grid-row: 2; justify-self: end; }
+    .season-seg { grid-column: 1; grid-row: 3; }
   }
 
   .card {
