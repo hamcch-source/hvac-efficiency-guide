@@ -800,8 +800,8 @@
     bottom: calc(18px + env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
-    /* ~1.2 cm on a phone: 45px, capped at 10vh so the ▲ button stays on screen on short viewports */
-    gap: min(45px, 10vh);
+    /* Wide enough to clear the Reset button (~41px tall) above and below: 64px, capped at 14vh on short viewports */
+    gap: min(64px, 14vh);
     z-index: 15;
     transition: transform 180ms ease-out;
   }
@@ -2696,19 +2696,24 @@
   document.getElementById('btn-scroll-up').addEventListener('click', () => scrollByScreen(-1));
   document.getElementById('btn-scroll-down').addEventListener('click', () => scrollByScreen(1));
 
-  // Align the floating ▲ / ▼ column horizontally with the center of the Reset button
+  // Center the floating ▲ / ▼ column on the initial-screen (scrollY = 0) Reset button:
+  // ▲ above, ▼ below, with the column's horizontal and vertical centers on the button's center.
   function alignScrollFab() {
     const resetBtn = document.getElementById('btn-reset');
     const scrollFab = document.getElementById('scroll-fab');
     if (!resetBtn || !scrollFab) return;
     const r = resetBtn.getBoundingClientRect();
+    if (r.width <= 0) return;
+    const cx = r.left + r.width / 2;
+    const cyDoc = r.top + window.scrollY + r.height / 2; // document Y of Reset center (constant while scrolling)
     const fabW = scrollFab.offsetWidth || 44;
-    if (r.width > 0) {
-      const cx = r.left + r.width / 2;
-      const left = Math.max(8, Math.min(window.innerWidth - fabW - 8, Math.round(cx - fabW / 2)));
-      scrollFab.style.left = left + 'px';
-      scrollFab.style.right = 'auto';
-    }
+    const fabH = scrollFab.offsetHeight || 152;
+    const left = Math.max(8, Math.min(window.innerWidth - fabW - 8, Math.round(cx - fabW / 2)));
+    const top = Math.max(12, Math.min(window.innerHeight - fabH - 12, Math.round(cyDoc - fabH / 2)));
+    scrollFab.style.left = left + 'px';
+    scrollFab.style.top = top + 'px';
+    scrollFab.style.right = 'auto';
+    scrollFab.style.bottom = 'auto';
   }
   window.addEventListener('DOMContentLoaded', alignScrollFab);
   window.addEventListener('load', alignScrollFab);
