@@ -888,6 +888,12 @@
         </div>
       </div>
 
+      <div class="field" id="field-set-temp">
+        <div class="field-label"><span id="settemp-label">실내 설정 온도</span> <span class="field-val" id="val-settemp">21℃</span></div>
+        <div class="range-ends" id="settemp-ends"><span>16℃</span><span>22℃</span><span>28℃</span></div>
+        <input type="range" id="inp-settemp" min="16" max="28" step="1" value="21" aria-label="실내 설정 온도">
+      </div>
+
       <div class="field">
         <div class="field-label"><span data-i18n="billLabel">월 평균 냉난방비</span> <span class="field-val" id="val-bill">18만 원</span></div>
         <div class="range-ends" id="bill-ends"><span>5만 원</span><span>50만 원</span><span>150만 원</span></div>
@@ -968,6 +974,9 @@
     insul: 'mid',
     device: 'boiler',
     boilerMode: 'room',
+    setTempWRoom: '21',
+    setTempWOndol: '58',
+    setTempS: '26',
     bill: '18'
   };
 
@@ -1021,6 +1030,9 @@
       boilerModeHint: '(현재 쓰는 모드 선택)',
       boilerOndol: '온돌 모드',
       boilerRoom: '실내 모드',
+      setTempRoomLabel: '실내 설정 온도',
+      setTempOndolLabel: '온돌 난방수 온도',
+      setTempAcLabel: '에어컨 설정 온도',
       billLabel: '월 평균 냉난방비',
       heroLabel: '이 조건에서 줄일 수 있는 돈',
       heroNote: '간이 추정치예요. 실제 절감액은 지역 기온·층고·사용 시간에 따라 달라질 수 있습니다.',
@@ -1073,6 +1085,9 @@
       boilerModeHint: '(pick what you use now)',
       boilerOndol: 'Ondol mode',
       boilerRoom: 'Room mode',
+      setTempRoomLabel: 'Target room temp',
+      setTempOndolLabel: 'Ondol water temp',
+      setTempAcLabel: 'AC target temp',
       billLabel: 'Avg. monthly heating/cooling bill',
       heroLabel: 'Money you can save under these conditions',
       heroNote: 'Rough estimate · converted at {fx}. Actual savings vary with local temperatures, ceiling height, and usage time.',
@@ -1190,10 +1205,19 @@
     insul: lsGet('hvac_insul', DEFAULTS.insul),
     device: lsGet('hvac_device', DEFAULTS.device),
     boilerMode: lsGet('hvac_boiler_mode', DEFAULTS.boilerMode),
+    setTempWRoom: Number(lsGet('hvac_set_w_room', DEFAULTS.setTempWRoom)),
+    setTempWOndol: Number(lsGet('hvac_set_w_ondol', DEFAULTS.setTempWOndol)),
+    setTempS: Number(lsGet('hvac_set_s', DEFAULTS.setTempS)),
     bill: Number(lsGet('hvac_bill', DEFAULTS.bill)) || 18
   };
   if (Number.isNaN(state.outTempW)) state.outTempW = 2;
   if (Number.isNaN(state.outTempS)) state.outTempS = 31;
+  if (Number.isNaN(state.setTempWRoom)) state.setTempWRoom = 21;
+  if (Number.isNaN(state.setTempWOndol)) state.setTempWOndol = 58;
+  if (Number.isNaN(state.setTempS)) state.setTempS = 26;
+  state.setTempWRoom = Math.max(16, Math.min(28, state.setTempWRoom));
+  state.setTempWOndol = Math.max(40, Math.min(75, state.setTempWOndol));
+  state.setTempS = Math.max(18, Math.min(30, state.setTempS));
   function curOutTemp() {
     return state.season === 'winter' ? state.outTempW : state.outTempS;
   }
@@ -1217,6 +1241,27 @@
     if (!valid.includes(state.device)) {
       state.device = valid[0];
     }
+  }
+
+  // Set-temperature slider: one field reused for three modes
+  //   room  = winter boiler room mode or heat pump AC (16–28℃)
+  //   ondol = winter boiler ondol mode, heating-water temp (40–75℃)
+  //   ac    = summer air conditioner (18–30℃)
+  //   null  = winter electric heater (slider hidden)
+  const SET_TEMP_CFG = {
+    room: { key: 'setTempWRoom', lsKey: 'hvac_set_w_room', min: 16, max: 28, ends: [16, 22, 28], labelKey: 'setTempRoomLabel' },
+    ondol: { key: 'setTempWOndol', lsKey: 'hvac_set_w_ondol', min: 40, max: 75, ends: [40, 58, 75], labelKey: 'setTempOndolLabel' },
+    ac: { key: 'setTempS', lsKey: 'hvac_set_s', min: 18, max: 30, ends: [18, 24, 30], labelKey: 'setTempAcLabel' }
+  };
+  function setTempMode() {
+    if (state.season === 'summer') return 'ac';
+    if (state.device === 'electric') return null;
+    if (state.device === 'boiler' && state.boilerMode === 'ondol') return 'ondol';
+    return 'room';
+  }
+  function curSetTempC() {
+    const mode = setTempMode();
+    return mode ? state[SET_TEMP_CFG[mode].key] : null;
   }
 
   let toastTimer = null;
@@ -1538,7 +1583,101 @@
       }
     }
 
-    // 5. Direction item — every direction gets its own line, ordered best to worst
+    // 5. Set-temperature item — lower indoor setpoint saves more in winter,
+    //    higher AC setpoint saves more in summer
+    const stMode = setTempMode();
+    if (stMode) {
+      const stC = state[SET_TEMP_CFG[stMode].key];
+      const stT = tempStr(stC);
+      let rate, tKo, tEn, dKo, dEn;
+      if (stMode === 'ac') {
+        if (stC >= 26) {
+          rate = 0.075;
+          tKo = `에어컨 설정 ${stT}: 권장 절약 온도`;
+          tEn = `AC setpoint ${stT}: recommended saving temperature`;
+          dKo = '권장 절약 온도입니다! 선풍기를 같이 틀면 체감 온도가 2℃ 더 내려가요.';
+          dEn = 'This is the recommended saving temperature! Adding a fan makes it feel about 4°F cooler.';
+        } else if (stC >= 24) {
+          rate = 0.045;
+          tKo = `에어컨 설정 ${stT}: 26℃로 1~2℃만 올려 보세요`;
+          tEn = `AC setpoint ${stT}: raise it 2–4°F to 79°F`;
+          dKo = '26℃로 1~2℃만 올리면 냉방비가 눈에 띄게 줄어듭니다.';
+          dEn = 'Raising it just 1–2°C (2–4°F) to 79°F noticeably cuts cooling bills.';
+        } else if (stC >= 22) {
+          rate = 0.02;
+          tKo = `에어컨 설정 ${stT}: 낮음 — 25~26℃ 권장`;
+          tEn = `AC setpoint ${stT}: low — 77–79°F recommended`;
+          dKo = '꽤 낮은 설정입니다. 25~26℃로 올려 보세요.';
+          dEn = 'Quite a low setting. Try raising it to 77–79°F.';
+        } else {
+          rate = 0.005;
+          tKo = `에어컨 설정 ${stT}: 과냉방 구간 — 26℃ 권장`;
+          tEn = `AC setpoint ${stT}: over-cooling — 79°F recommended`;
+          dKo = '과냉방 구간입니다! 건강과 요금 모두 위해 26℃ 근처를 권합니다.';
+          dEn = 'Over-cooling range! For both your health and your bill, aim for around 79°F.';
+        }
+      } else if (stMode === 'ondol') {
+        if (stC <= 55) {
+          rate = 0.075;
+          tKo = `온돌 난방수 ${stT}: 아주 알뜰한 설정`;
+          tEn = `Ondol water ${stT}: very frugal setting`;
+          dKo = '아주 알뜰한 난방수 설정입니다! 55℃ 이하로도 바닥이 충분히 따뜻해요.';
+          dEn = 'Very frugal water temperature! The floor still feels plenty warm at 131°F or below.';
+        } else if (stC <= 60) {
+          rate = 0.055;
+          tKo = `온돌 난방수 ${stT}: 권장 적정 온도`;
+          tEn = `Ondol water ${stT}: recommended range`;
+          dKo = '권장 적정 난방수 온도입니다. 이 선을 꾸준히 지켜 주세요.';
+          dEn = 'This is the recommended water temperature. Hold this line.';
+        } else if (stC <= 65) {
+          rate = 0.03;
+          tKo = `온돌 난방수 ${stT}: 조금 높음 — 1~2℃만 낮춰 보세요`;
+          tEn = `Ondol water ${stT}: a bit high — drop 2–4°F`;
+          dKo = '조금 높습니다. 1~2℃만 낮춰도 바닥 온기는 충분히 유지돼요.';
+          dEn = 'A bit high. Lower it by just 2–4°F and the floor stays warm enough.';
+        } else {
+          rate = 0.005;
+          tKo = `온돌 난방수 ${stT}: 과열 구간 — 55~60℃ 권장`;
+          tEn = `Ondol water ${stT}: overheating — 131–140°F recommended`;
+          dKo = '과열 구간입니다! 55~60℃로 낮춰 보일러 연료를 아끼세요.';
+          dEn = 'Overheating range! Lower it to 131–140°F to cut boiler fuel use.';
+        }
+      } else {
+        if (stC <= 20) {
+          rate = 0.075;
+          tKo = `실내 설정 ${stT}: 아주 알뜰한 설정`;
+          tEn = `Room setpoint ${stT}: very frugal setting`;
+          dKo = '아주 알뜰한 설정입니다! 1℃ 낮출 때마다 약 5~7%씩 아껴요.';
+          dEn = 'Very frugal setting! Every 1°C (about 2°F) lower saves roughly 5–7%.';
+        } else if (stC <= 22) {
+          rate = 0.055;
+          tKo = `실내 설정 ${stT}: 권장 적정 온도`;
+          tEn = `Room setpoint ${stT}: recommended range`;
+          dKo = '권장 적정 온도입니다. 이 선을 꾸준히 지켜 주세요.';
+          dEn = 'This is the recommended range. Hold this line.';
+        } else if (stC <= 24) {
+          rate = 0.03;
+          tKo = `실내 설정 ${stT}: 조금 높음 — 1~2℃만 낮추면 확 아껴요`;
+          tEn = `Room setpoint ${stT}: a bit high — drop 2–4°F to save more`;
+          dKo = '조금 높습니다. 내복·양말 챙겨 1~2℃만 낮추면 확 아껴요.';
+          dEn = 'A bit high. Put on long underwear and socks, and lower it just 2–4°F to save a lot more.';
+        } else {
+          rate = 0.005;
+          tKo = `실내 설정 ${stT}: 과난방 구간 — 20~22℃ 권장`;
+          tEn = `Room setpoint ${stT}: overheating — 68–72°F recommended`;
+          dKo = '과난방 구간입니다! 20~22℃로 내려 쓰는 걸 권합니다.';
+          dEn = 'Overheating range! We recommend lowering it to 68–72°F.';
+        }
+      }
+      items.push({
+        id: 'set_temp',
+        title: pick(tKo, tEn),
+        desc: pick(dKo, dEn),
+        save: Math.max(0.05, b * rate)
+      });
+    }
+
+    // 6. Direction item — every direction gets its own line, ordered best to worst
     //    Winter: South > East > West > North · Summer: North > East > South > West
     const dirTips = isW ? {
       south: {
@@ -1794,6 +1933,22 @@
       b.classList.toggle('active', b.dataset.val === state.boilerMode);
     });
 
+    // Set-temperature field visibility & slider (hidden for winter electric heaters)
+    const stMode = setTempMode();
+    const stCfg = stMode ? SET_TEMP_CFG[stMode] : null;
+    document.getElementById('field-set-temp').style.display = stCfg ? 'block' : 'none';
+    if (stCfg) {
+      const stInp = document.getElementById('inp-settemp');
+      const stLabel = I18N[lang][stCfg.labelKey];
+      document.getElementById('settemp-label').textContent = stLabel;
+      stInp.setAttribute('aria-label', stLabel);
+      stInp.min = stCfg.min;
+      stInp.max = stCfg.max;
+      stInp.value = state[stCfg.key];
+      document.getElementById('val-settemp').textContent = tempStr(state[stCfg.key]);
+      document.getElementById('settemp-ends').innerHTML = stCfg.ends.map(v => `<span>${tempStr(v)}</span>`).join('');
+    }
+
     // Time & outdoor temperature slider (-20℃ ~ 50℃ = -4°F ~ 122°F)
     document.querySelectorAll('#grp-time .chip').forEach(b => {
       b.classList.toggle('active', b.dataset.val === state.time);
@@ -1824,12 +1979,12 @@
       `<span>${billStr(v)}</span>`
     ).join('');
 
-    // Items & savings (cap realistic max saving at 45% of bill)
+    // Items & savings (cap realistic max saving at 55% of bill; summer worst case ≈ 54%)
     const items = buildItems();
     const rawSum = items.reduce((s, it) => s + it.save, 0);
-    const maxCap = state.bill * 0.45;
+    const maxCap = state.bill * 0.55;
     const estSave = Math.min(rawSum, maxCap);
-    const pct = Math.min(45, Math.round((estSave / state.bill) * 100));
+    const pct = Math.min(55, Math.round((estSave / state.bill) * 100));
 
     // Hero
     const hero = document.getElementById('hero-card');
@@ -1851,13 +2006,18 @@
     const dirText = en
       ? { south: 'South', east: 'East', west: 'West', north: 'North' }[state.dir]
       : { south: '남향', east: '동향', west: '서향', north: '북향' }[state.dir];
+    const stC = curSetTempC();
+    const stShort = stC === null ? '' : (en
+      ? (stMode === 'ac' ? `AC ${tempStr(stC)}` : stMode === 'ondol' ? `Ondol water ${tempStr(stC)}` : `Room ${tempStr(stC)}`)
+      : (stMode === 'ac' ? `에어컨 ${tempStr(stC)}` : stMode === 'ondol' ? `온돌 난방수 ${tempStr(stC)}` : `실내 ${tempStr(stC)}`));
+    const stPart = stShort ? ` · ${stShort}` : '';
     document.getElementById('hero-summary').textContent = en
       ? (state.season === 'winter'
-          ? `${timeLabel} · outdoor ${tempStr(tOut)} / ${dirText}-facing · ${insulText} · ${areaStr(state.pyeong)} — best place to start: ${items[0].title}.`
-          : `${timeLabel} · outdoor ${tempStr(tOut)} / ${dirText}-facing · ${insulText} · ${areaStr(state.pyeong)} — good place to start: ${items[0].title}.`)
+          ? `${timeLabel} · outdoor ${tempStr(tOut)} / ${dirText}-facing · ${insulText} · ${areaStr(state.pyeong)}${stPart} — best place to start: ${items[0].title}.`
+          : `${timeLabel} · outdoor ${tempStr(tOut)} / ${dirText}-facing · ${insulText} · ${areaStr(state.pyeong)}${stPart} — good place to start: ${items[0].title}.`)
       : (state.season === 'winter'
-          ? `${timeLabel} · 외기 ${tempStr(tOut)} / ${dirText}·${insulText} ${areaStr(state.pyeong)} 기준: ${items[0].title}부터 챙기시면 효과적입니다.`
-          : `${timeLabel} · 외기 ${tempStr(tOut)} / ${dirText}·${insulText} ${areaStr(state.pyeong)} 기준: ${items[0].title}부터 적용해 보세요.`);
+          ? `${timeLabel} · 외기 ${tempStr(tOut)} / ${dirText}·${insulText} ${areaStr(state.pyeong)}${stPart} 기준: ${items[0].title}부터 챙기시면 효과적입니다.`
+          : `${timeLabel} · 외기 ${tempStr(tOut)} / ${dirText}·${insulText} ${areaStr(state.pyeong)}${stPart} 기준: ${items[0].title}부터 적용해 보세요.`);
 
     // Checklist
     let doneCount = 0;
@@ -1987,6 +2147,14 @@
     lsSet('hvac_bill', state.bill);
     render();
   });
+  document.getElementById('inp-settemp').addEventListener('input', e => {
+    const mode = setTempMode();
+    if (!mode) return;
+    const cfg = SET_TEMP_CFG[mode];
+    state[cfg.key] = Number(e.target.value);
+    lsSet(cfg.lsKey, state[cfg.key]);
+    render();
+  });
 
   // Reset
   document.getElementById('btn-reset').addEventListener('click', () => {
@@ -2001,9 +2169,19 @@
       insul: DEFAULTS.insul,
       device: DEFAULTS.device,
       boilerMode: DEFAULTS.boilerMode,
+      setTempWRoom: Number(DEFAULTS.setTempWRoom),
+      setTempWOndol: Number(DEFAULTS.setTempWOndol),
+      setTempS: Number(DEFAULTS.setTempS),
       bill: Number(DEFAULTS.bill)
     };
-    const keyMap = { boilerMode: 'hvac_boiler_mode', outTempW: 'hvac_outtemp_w', outTempS: 'hvac_outtemp_s' };
+    const keyMap = {
+      boilerMode: 'hvac_boiler_mode',
+      outTempW: 'hvac_outtemp_w',
+      outTempS: 'hvac_outtemp_s',
+      setTempWRoom: 'hvac_set_w_room',
+      setTempWOndol: 'hvac_set_w_ondol',
+      setTempS: 'hvac_set_s'
+    };
     Object.entries(DEFAULTS).forEach(([k, v]) => lsSet(keyMap[k] || `hvac_${k}`, v));
     showToast(pick('기본값으로 되돌렸어요.', 'Reset to defaults.'));
     render();
@@ -2034,10 +2212,16 @@
           ? ` (${state.boilerMode === 'ondol' ? 'Ondol mode' : 'Room mode'})`
           : ` (${state.boilerMode === 'ondol' ? '온돌 모드' : '실내 모드'})`)
       : '';
+    const stModeS = setTempMode();
+    const stLine = stModeS
+      ? (en
+          ? `\n• Set temp: ${stModeS === 'ac' ? 'AC' : stModeS === 'ondol' ? 'Ondol water' : 'Room'} ${tempStr(state[SET_TEMP_CFG[stModeS].key])}`
+          : `\n• 설정 온도: ${stModeS === 'ac' ? '에어컨' : stModeS === 'ondol' ? '난방수' : '실내'} ${tempStr(state[SET_TEMP_CFG[stModeS].key])}`)
+      : '';
     const saveTxt = document.getElementById('hero-save').textContent.replace(/\s+/g, ' ').trim();
     const text = en
-      ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Monthly bill ≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo\n• Estimated savings: ${saveTxt}`
-      : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 외기 ${tOut}℃\n• 공간: ${spText} ${areaStr(state.pyeong)} · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비 ${state.bill}만 원\n• 예상 절감: ${saveTxt}`;
+      ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Monthly bill ≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo${stLine}\n• Estimated savings: ${saveTxt}`
+      : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 외기 ${tOut}℃\n• 공간: ${spText} ${areaStr(state.pyeong)} · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비 ${state.bill}만 원${stLine}\n• 예상 절감: ${saveTxt}`;
     return text;
   }
 
