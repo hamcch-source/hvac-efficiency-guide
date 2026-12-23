@@ -10,9 +10,9 @@
     --ground: #F6F7F9;
     --card: #FFFFFF;
     --fill: #F1F3F5;
-    --text: #111214;
-    --quiet: #2F343C;
-    --faint: #4A505A;
+    --text: #000000;
+    --quiet: #111317;
+    --faint: #1F2329;
     --key: #111214;
     --on-key: #FFFFFF;
     --green: #466B5D;
@@ -20,10 +20,10 @@
     --green-bg: rgb(82 121 106 / .12);
     --amber: #A66E1E;
     --amber-bg: rgb(166 110 30 / .11);
-    --blue: #3B6EA5;
+    --blue: #2F5C8F;
     --blue-solid: #3B6EA5;
     --blue-bg: rgb(59 110 165 / .11);
-    --red: #B34B42;
+    --red: #93392F;
     --red-solid: #B34B42;
     --red-bg: rgb(179 75 66 / .11);
   }
@@ -32,9 +32,9 @@
       --ground: #101114;
       --card: #1B1D22;
       --fill: rgb(255 255 255 / .08);
-      --text: #F4F5F7;
-      --quiet: #E2E6EC;
-      --faint: #B8C0CC;
+      --text: #FFFFFF;
+      --quiet: #F3F4F6;
+      --faint: #E5E7EB;
       --key: #F4F5F7;
       --on-key: #111214;
       --green: #8FAEA2;
@@ -146,7 +146,7 @@
   .title-block p {
     margin: 3px 0 0;
     font-size: 17px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--quiet);
   }
 
@@ -209,7 +209,7 @@
   .card-title {
     margin: 0 0 14px;
     font-size: 21px;
-    font-weight: 700;
+    font-weight: 800;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -218,13 +218,13 @@
   }
   .card-sub {
     font-size: 16.5px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--quiet);
   }
 
   /* Hero backdrop card */
   .hero {
-    background: linear-gradient(135deg, #164E9E 0%, #1B64DA 55%, #0F8A5F 100%);
+    background: linear-gradient(135deg, #164E9E 0%, #1B64DA 55%, #0B6E4C 100%);
     color: #FFFFFF;
     border-radius: 20px;
     padding: 20px;
@@ -241,29 +241,29 @@
   }
   .hero-label {
     font-size: 17px;
-    font-weight: 600;
-    color: rgb(255 255 255 / .94);
+    font-weight: 700;
+    color: #FFFFFF;
     margin: 0 0 6px;
   }
   .hero-num {
     font-size: 48px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.08;
     letter-spacing: -0.025em;
     margin: 0;
   }
   .hero-num span {
     font-size: 22px;
-    font-weight: 600;
+    font-weight: 700;
     white-space: nowrap;
-    color: rgb(255 255 255 / .94);
+    color: #FFFFFF;
     margin-left: 3px;
   }
   .hero-badge {
-    background: rgb(255 255 255 / .16);
+    background: rgb(0 0 0 / .22);
     color: #FFFFFF;
     font-size: 17px;
-    font-weight: 700;
+    font-weight: 800;
     padding: 6px 12px;
     border-radius: 999px;
     white-space: nowrap;
@@ -288,23 +288,24 @@
     justify-content: space-between;
     margin-top: 7px;
     font-size: 16px;
-    font-weight: 500;
-    color: rgb(255 255 255 / .94);
+    font-weight: 700;
+    color: #FFFFFF;
   }
   .hero-summary {
     margin: 14px 0 0;
     padding: 12px 13px;
     border-radius: 12px;
-    background: rgb(255 255 255 / .12);
+    background: rgb(0 0 0 / .16);
     font-size: 17.5px;
+    font-weight: 600;
     line-height: 1.5;
     color: #FFFFFF;
   }
   .hero-note {
     margin: 10px 0 0;
     font-size: 15.5px;
-    font-weight: 500;
-    color: rgb(255 255 255 / .92);
+    font-weight: 700;
+    color: #FFFFFF;
   }
 
   /* Controls */
@@ -322,7 +323,7 @@
   }
   .field-val {
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--text);
   }
   .chips {
@@ -510,6 +511,7 @@
   .diagram-tip {
     margin: 0;
     font-size: 17px;
+    font-weight: 500;
     line-height: 1.55;
     color: var(--text);
   }
@@ -565,7 +567,7 @@
   }
   .check-name {
     font-size: 19px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.35;
   }
   .check-done-tag {
@@ -576,19 +578,19 @@
     background: var(--green-solid);
     color: #FFFFFF;
     font-size: 14.5px;
-    font-weight: 700;
+    font-weight: 800;
     vertical-align: middle;
   }
   .check-save {
     font-size: 17px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--green);
     white-space: nowrap;
   }
   .check-desc {
     margin: 4px 0 0;
     font-size: 16.5px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.55;
     color: var(--quiet);
   }
@@ -627,12 +629,12 @@
   }
   .supply-name {
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 800;
     display: block;
   }
   .supply-sub {
     font-size: 15.5px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--quiet);
     display: block;
     margin-top: 2px;
@@ -716,7 +718,7 @@
   .pill-tag {
     display: inline-block;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 800;
     padding: 3px 8px;
     border-radius: 999px;
     background: var(--blue-bg);
@@ -804,9 +806,9 @@
       <div class="field">
         <div class="field-label" data-i18n="insulLabel">창호·단열 상태</div>
         <div class="chips c3" id="grp-insul">
-          <button type="button" class="chip" data-val="good"><span data-i18n="insulGood">좋음</span><br><span style="font-size:15px;font-weight:600" data-i18n="insulGoodSub">이중창</span></button>
-          <button type="button" class="chip" data-val="mid"><span data-i18n="insulMid">보통</span><br><span style="font-size:15px;font-weight:600" data-i18n="insulMidSub">오래된 창</span></button>
-          <button type="button" class="chip" data-val="poor"><span data-i18n="insulPoor">약함</span><br><span style="font-size:15px;font-weight:600" data-i18n="insulPoorSub">단창·외풍</span></button>
+          <button type="button" class="chip" data-val="good"><span data-i18n="insulGood">좋음</span><br><span style="font-size:15px;font-weight:700" data-i18n="insulGoodSub">이중창</span></button>
+          <button type="button" class="chip" data-val="mid"><span data-i18n="insulMid">보통</span><br><span style="font-size:15px;font-weight:700" data-i18n="insulMidSub">오래된 창</span></button>
+          <button type="button" class="chip" data-val="poor"><span data-i18n="insulPoor">약함</span><br><span style="font-size:15px;font-weight:700" data-i18n="insulPoorSub">단창·외풍</span></button>
         </div>
       </div>
 
@@ -816,7 +818,7 @@
       </div>
 
       <div class="field" id="field-boiler-mode">
-        <div class="field-label"><span data-i18n="boilerModeLabel">보일러 운전 방식</span> <span style="font-size:15px;font-weight:600;color:var(--quiet)" data-i18n="boilerModeHint">현재 쓰는 모드 선택</span></div>
+        <div class="field-label"><span data-i18n="boilerModeLabel">보일러 운전 방식</span> <span style="font-size:15px;font-weight:700;color:var(--quiet)" data-i18n="boilerModeHint">현재 쓰는 모드 선택</span></div>
         <div class="chips" id="grp-boiler-mode">
           <button type="button" class="chip" data-val="ondol" data-i18n="boilerOndol">온돌 모드</button>
           <button type="button" class="chip" data-val="room" data-i18n="boilerRoom">실내 모드</button>
@@ -865,7 +867,7 @@
     <section class="card">
       <h2 class="card-title"><span data-i18n="suppliesTitle">보강 자재 예시</span> <span class="card-sub" data-i18n="suppliesSub">무료 앱 수익 모델 체험</span></h2>
       <div class="supply-list" id="supply-list"></div>
-      <p style="margin:12px 0 0;font-size:16px;font-weight:600;color:var(--text);line-height:1.6;" data-i18n-html="suppliesNote">
+      <p style="margin:12px 0 0;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;" data-i18n-html="suppliesNote">
         실제 사업에서는 가이드를 <strong>무료</strong>로 주고, 여기서 필요한 저비용 자재 제휴 링크 수수료나 소형 상가 맞춤 진단으로 수익을 냅니다.
       </p>
     </section>
@@ -877,11 +879,11 @@
         <span data-i18n="shareBtn">공유하기</span>
       </button>
     </div>
-    <p style="margin:2px 4px 0;font-size:16px;font-weight:600;color:var(--text);line-height:1.6;text-align:center;" data-i18n-html="privacyNote">
+    <p style="margin:2px 4px 0;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;" data-i18n-html="privacyNote">
       본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에만 공개 환율 숫자(KRW→USD)를 조회합니다.
     </p>
-    <p id="fx-note" hidden style="margin:2px 4px 0;font-size:16px;font-weight:600;color:var(--text);line-height:1.6;text-align:center;"></p>
-    <p id="disclaimer" style="margin:6px 4px 0;font-size:16px;font-weight:600;color:var(--text);line-height:1.6;text-align:center;">
+    <p id="fx-note" hidden style="margin:2px 4px 0;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;"></p>
+    <p id="disclaimer" style="margin:6px 4px 0;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;">
       <span data-disclaimer="ko" style="display:block;">※ 이 진단 결과는 참고용 추정치이며, 실제 건물 구조·노후도·기후·사용 습관 등에 따라 달라질 수 있습니다.</span>
       <span data-disclaimer="en" style="display:block;">※ These results are estimates for reference only and may vary depending on actual building structure, age, local climate, and usage habits.</span>
     </p>
@@ -1500,6 +1502,7 @@
 
     const winColor = isW ? '#60A5FA' : '#F59E0B';
     const airColor = isW ? '#EF4444' : '#2563EB';
+    const airTextColor = isW ? 'var(--red)' : 'var(--blue)';
     const airLabel = en
       ? (isW ? 'Warm air (rises)' : 'Cool air (sinks low)')
       : (isW ? '따뜻한 공기 (위로 뜸)' : '찬 공기 (아래로 가라앉음)');
@@ -1513,7 +1516,7 @@
       : [isW ? '천장 45~90° 향하게' : '에어컨 맞은편·천장 대각선'];
     const tipYs = fanTipLines.length > 1 ? [118, 130] : [122];
     const fanTipSvg = fanTipLines.map((line, i) =>
-      `<text x="294" y="${tipYs[i]}" text-anchor="middle" font-size="${en ? 10 : 10.5}" font-weight="600" fill="#0F8A5F">${line}</text>`
+      `<text x="294" y="${tipYs[i]}" text-anchor="middle" font-size="${en ? 10 : 10.5}" font-weight="700" style="fill:var(--green)">${line}</text>`
     ).join('');
 
     const svg = `
@@ -1530,11 +1533,11 @@
       <rect x="20" y="18" width="320" height="136" rx="14" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="2"/>
       <!-- window on top wall -->
       <rect x="112" y="14" width="136" height="9" rx="4" fill="${winColor}"/>
-      <text x="180" y="38" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor" opacity="0.8">${winLabel}</text>
+      <text x="180" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">${winLabel}</text>
 
       <!-- HVAC unit left -->
       <rect x="36" y="66" width="54" height="32" rx="8" fill="${airColor}" opacity="0.16" stroke="${airColor}" stroke-width="1.8"/>
-      <text x="63" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="${airColor}">${unitLabel}</text>
+      <text x="63" y="86" text-anchor="middle" font-size="11" font-weight="700" style="fill:${airTextColor}">${unitLabel}</text>
 
       <!-- Main airflow curve -->
       ${isW ? `
@@ -1547,10 +1550,10 @@
 
       <!-- Circulator right -->
       <circle cx="294" cy="84" r="22" fill="#0F8A5F" opacity="0.16" stroke="#0F8A5F" stroke-width="1.8"/>
-      <text x="294" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F8A5F">${fanName}</text>
+      <text x="294" y="88" text-anchor="middle" font-size="10.5" font-weight="700" style="fill:var(--green)">${fanName}</text>
       ${fanTipSvg}
 
-      <text x="180" y="144" text-anchor="middle" font-size="10.8" fill="currentColor" opacity="0.65">${airLabel}</text>
+      <text x="180" y="144" text-anchor="middle" font-size="10.8" font-weight="600" fill="currentColor" opacity="0.9">${airLabel}</text>
     </svg>`;
 
     document.getElementById('diagram-box').innerHTML = svg;
@@ -1629,7 +1632,7 @@
     koBtn.setAttribute('aria-pressed', String(lang === 'ko'));
     enBtn.setAttribute('aria-pressed', String(lang === 'en'));
     document.querySelectorAll('#disclaimer [data-disclaimer]').forEach(el => {
-      el.style.opacity = el.dataset.disclaimer === lang ? '1' : '.85';
+      el.style.opacity = '1';
     });
     applyFx();
   }
