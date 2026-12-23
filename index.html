@@ -1418,7 +1418,8 @@
   //     Ondol water (40~75℃): 50~55 · 55~60 · 58~63 · 62~67, then -2℃ good / +2℃ poor insulation
   //     Room / heat pump (16~28℃): 18~20 · 20~22 · 20~21 · 19~21, then -1℃ good / +1℃ poor insulation
   //     Electric heater (16~28℃): 18~20 · 18~19 at ≤ -10℃
-  //   Summer AC — 4 outdoor levels (cool ≤27℃ 선선한 날 · normal 28~32℃ 표준 · hot 33~36℃ 폭염 · heatwave ≥37℃ 극폭염)
+  //   Summer AC — 4 outdoor levels per KMA official advisories
+  //     (cool ≤27℃ 선선한 날 · normal 28~32℃ 표준 · hot 33~37℃ 폭염 주의보/경보 · heatwave ≥38℃ 극폭염)
   //     Inverter / ceiling (18~30℃): 25~27 · 26~28 · 27~29 · 28~29, then -1℃ for fixed-speed AC
   //     (the hotter outside, the higher the recommended indoor setting — smaller indoor/outdoor gap)
   //   Bands are always clamped to the slider's own range.
@@ -1464,7 +1465,7 @@
   function acLevel(t) {
     if (t <= 27) return 'cool';
     if (t <= 32) return 'normal';
-    if (t <= 36) return 'hot';
+    if (t <= 37) return 'hot';
     return 'heatwave';
   }
   function acRecBandFor(level, device) {
@@ -2307,7 +2308,7 @@
     let tTag = '';
     if (curT <= -12) tTag = pick(' (한파)', ' (cold wave)');
     else if (curT <= -5) tTag = pick(' (강추위)', ' (bitter cold)');
-    else if (curT >= 37) tTag = pick(' (극폭염)', ' (extreme heatwave)');
+    else if (curT >= 38) tTag = pick(' (극폭염)', ' (extreme heatwave)');
     else if (curT >= 33) tTag = pick(' (폭염)', ' (heat wave)');
     document.getElementById('val-outtemp').textContent = `${tempStr(curT)}${tTag}`;
 
