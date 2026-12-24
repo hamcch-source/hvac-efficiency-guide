@@ -911,6 +911,84 @@
     .cta-row .cta-row-copy { flex: 0 0 auto; }
   }
 
+  /* Share URL field + copy button (right under the CTA row) */
+  .share-url {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border: 2px solid #1F3D33;
+    border-radius: 18px;
+    background: var(--card);
+    min-width: 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    .share-url { border-color: #FFFFFF; }
+  }
+  .share-url-label {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .share-url-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .share-url-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 10px;
+    border: 2px solid #4B5563;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    text-overflow: ellipsis;
+  }
+  .share-url-input:focus { outline: 3px solid #1F3D33; outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    .share-url-input { border-color: #9CA3AF; }
+    .share-url-input:focus { outline-color: #FFFFFF; }
+  }
+  .share-url-copy {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    padding: 0 20px;
+    border: 2px solid #1F3D33;
+    border-radius: 14px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 120ms ease-out, background-color 120ms ease-out;
+  }
+  .share-url-copy:hover { background: var(--green-bg); }
+  .share-url-copy:active { transform: scale(.98); }
+  .share-url-copy:focus-visible { outline: 2px solid #1F2937; outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    .share-url-copy { border-color: #FFFFFF; }
+    .share-url-copy:focus-visible { outline-color: #FFFFFF; }
+  }
+
   .pill-tag {
     display: inline-block;
     font-size: 15px;
@@ -1113,6 +1191,13 @@
         <span data-i18n="shareBtn">공유하기</span>
       </button>
     </div>
+    <div class="share-url" id="share-url-box">
+      <label class="share-url-label" for="share-url-input" data-i18n="shareUrlLabel">공유 주소</label>
+      <div class="share-url-row">
+        <input type="text" readonly class="share-url-input" id="share-url-input" value="https://hamcch-source.github.io/hvac-efficiency-guide/" aria-label="공유 주소" data-i18n-aria="shareUrlLabel" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url">
+        <button type="button" class="share-url-copy" id="btn-copy-url" aria-label="공유 주소 복사" data-i18n-aria="copyUrlAria" data-i18n="copyUrlBtn">주소 복사</button>
+      </div>
+    </div>
     <p style="margin:2px 4px 0;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;" data-i18n-html="privacyNote">
       본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에만 공개 환율 숫자(KRW→USD)를 조회합니다.
     </p>
@@ -1218,6 +1303,9 @@
       copyBtn: '내 진단 결과 요약 복사하기',
       shareBtn: '공유하기',
       shareAria: '진단 결과 공유하기',
+      shareUrlLabel: '공유 주소',
+      copyUrlBtn: '주소 복사',
+      copyUrlAria: '공유 주소 복사',
       privacyNote: '본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에만 공개 환율 숫자(KRW→USD)를 조회합니다.',
       scrollAria: '화면 이동',
       scrollUpAria: '위로 스크롤',
@@ -1280,6 +1368,9 @@
       copyBtn: 'Copy My Diagnosis Summary',
       shareBtn: 'Share',
       shareAria: 'Share diagnosis results',
+      shareUrlLabel: 'Share link',
+      copyUrlBtn: 'Copy link',
+      copyUrlAria: 'Copy share link',
       privacyNote: 'This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Only public exchange-rate numbers (KRW→USD) are fetched for English currency estimates.',
       scrollAria: 'Page scroll',
       scrollUpAria: 'Scroll up',
@@ -2617,6 +2708,39 @@
 
 
   const SHARE_URL = 'https://hamcch-source.github.io/hvac-efficiency-guide/';
+
+  // Share URL field: tapping/changing focus selects the whole address
+  const urlInput = document.getElementById('share-url-input');
+  function selectShareUrl() {
+    try { urlInput.select(); } catch (e) {}
+  }
+  urlInput.addEventListener('focus', selectShareUrl);
+  urlInput.addEventListener('click', selectShareUrl);
+
+  document.getElementById('btn-copy-url').addEventListener('click', () => {
+    const okMsg = pick('주소를 복사했어요!', 'Link copied!');
+    const manualMsg = pick('주소를 길게 눌러 직접 복사해 주세요.', 'Press and hold the address to copy it manually.');
+    const fallbackCopy = () => {
+      let ok = false;
+      try {
+        urlInput.focus();
+        selectShareUrl();
+        ok = document.execCommand('copy');
+      } catch (e) { ok = false; }
+      if (ok) {
+        showToast(okMsg);
+      } else {
+        urlInput.focus();
+        selectShareUrl();
+        showToast(manualMsg);
+      }
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(SHARE_URL).then(() => showToast(okMsg), fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
 
   function buildSummaryText() {
     const en = isEn();
