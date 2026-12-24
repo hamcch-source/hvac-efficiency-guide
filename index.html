@@ -938,6 +938,7 @@
     min-width: 0;
   }
   .share-url-input {
+    display: block;
     flex: 1 1 auto;
     min-width: 0;
     width: 100%;
@@ -950,9 +951,13 @@
     font-family: inherit;
     font-size: 17px;
     font-weight: 800;
-    line-height: 1.4;
+    line-height: 1.45;
     letter-spacing: -0.01em;
-    text-overflow: ellipsis;
+    resize: none;
+    overflow: hidden;
+    white-space: pre-wrap;
+    word-break: normal;
+    overflow-wrap: anywhere;
   }
   .share-url-input:focus { outline: 3px solid #1F3D33; outline-offset: 2px; }
   @media (prefers-color-scheme: dark) {
@@ -1194,7 +1199,7 @@
     <div class="share-url" id="share-url-box">
       <label class="share-url-label" for="share-url-input" data-i18n="shareUrlLabel">공유 주소</label>
       <div class="share-url-row">
-        <input type="text" readonly class="share-url-input" id="share-url-input" value="https://hamcch-source.github.io/hvac-efficiency-guide/" aria-label="공유 주소" data-i18n-aria="shareUrlLabel" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url">
+        <textarea readonly class="share-url-input" id="share-url-input" rows="1" aria-label="공유 주소" data-i18n-aria="shareUrlLabel" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url">https://hamcch-source.github.io/hvac-efficiency-guide/</textarea>
         <button type="button" class="share-url-copy" id="btn-copy-url" aria-label="공유 주소 복사" data-i18n-aria="copyUrlAria" data-i18n="copyUrlBtn">주소 복사</button>
       </div>
     </div>
@@ -2716,6 +2721,14 @@
   }
   urlInput.addEventListener('focus', selectShareUrl);
   urlInput.addEventListener('click', selectShareUrl);
+  // Grow the readonly field to fit the whole address (1 line on desktop, wraps on phones)
+  function fitShareUrl() {
+    if (!urlInput || urlInput.tagName !== 'TEXTAREA') return;
+    urlInput.style.height = 'auto';
+    urlInput.style.height = Math.max(48, urlInput.scrollHeight + 4) + 'px';
+  }
+  window.addEventListener('resize', fitShareUrl);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitShareUrl).catch(() => {});
 
   document.getElementById('btn-copy-url').addEventListener('click', () => {
     const okMsg = pick('주소를 복사했어요!', 'Link copied!');
@@ -2867,6 +2880,7 @@
   render();
   initFx();
   alignScrollFab();
+  fitShareUrl();
 })();
 </script>
 </body>
