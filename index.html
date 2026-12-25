@@ -189,10 +189,10 @@
     background: transparent;
     color: var(--quiet);
     font-family: inherit;
-    font-size: 25px;
+    font-size: 21px;
     font-weight: 800;
-    padding: 12px 10px;
-    min-height: 58px;
+    padding: 8px 8px;
+    min-height: 48px;
     border-radius: 999px;
     cursor: pointer;
     transition: transform 120ms ease-out, opacity 120ms ease-out;
@@ -914,17 +914,19 @@
     flex-direction: column;
     /* Tight enough to stay close above/below the Reset button (~41px tall): 48px, capped at 12vh on short viewports */
     gap: min(48px, 12vh);
-    /* 34px buttons + 48px gap + 34px = 116px tall */
+    /* 30px buttons + 48px gap + 30px = 108px tall */
     z-index: 15;
-    transition: transform 180ms ease-out;
+    opacity: 0.55;
+    transition: transform 180ms ease-out, opacity 150ms ease;
   }
   /* Lift the buttons above the toast while it is visible */
   .scroll-fab.toast-open { transform: translateY(-92px); }
+  .scroll-fab:hover, .scroll-fab:focus-within, .scroll-fab:active { opacity: 1; }
   .scroll-fab button {
     appearance: none;
     -webkit-appearance: none;
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     border: 2px solid #111827;
     background: #FFFFFF;
@@ -1301,11 +1303,11 @@
         <button type="button" class="share-url-copy" id="btn-copy-url" aria-label="공유 주소 복사" data-i18n-aria="copyUrlAria" data-i18n="copyUrlBtn">주소 복사</button>
       </div>
     </div>
-    <p style="margin:2px 4px 0;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;" data-i18n-html="privacyNote">
+    <p style="margin:2px 4px 0;padding:0 16px;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;" data-i18n-html="privacyNote">
       본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. '실시간 기온 불러오기' 버튼을 눌렀을 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온과 최근 30일 평균 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press 'Use live temp' does it send your device's coordinates to Open-Meteo to fetch the current temperature and the recent 30-day average temperature; your location is not stored.
     </p>
-    <p id="fx-note" hidden style="margin:2px 4px 0;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;"></p>
-    <p id="disclaimer" style="margin:6px 4px 0;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;">
+    <p id="fx-note" hidden style="margin:2px 4px 0;padding:0 16px;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;"></p>
+    <p id="disclaimer" style="margin:6px 4px 0;padding:0 16px;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;">
       <span data-disclaimer="ko" style="display:block;">※ 이 진단 결과는 참고용 추정치이며, 실제 건물 구조·노후도·기후·사용 습관 등에 따라 달라질 수 있습니다.</span>
       <span data-disclaimer="en" style="display:block;">※ These results are estimates for reference only and may vary depending on actual building structure, age, local climate, and usage habits.</span>
     </p>
@@ -3141,7 +3143,7 @@
     const cyDoc = r.top + window.scrollY + r.height / 2; // document Y of Reset center (constant while scrolling)
     const fabH = scrollFab.offsetHeight || 116;
     const top = Math.max(12, Math.min(window.innerHeight - fabH - 12, Math.round(cyDoc - fabH / 2)));
-    scrollFab.style.right = '6px';
+    scrollFab.style.right = '4px';
     scrollFab.style.left = 'auto';
     scrollFab.style.top = top + 'px';
     scrollFab.style.bottom = 'auto';
