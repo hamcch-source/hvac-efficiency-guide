@@ -176,10 +176,8 @@
 
   .season-seg {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: var(--fill);
-    border-radius: 12px;
-    padding: 3px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
     width: 82%;
     max-width: 280px;
     margin-left: auto;
@@ -190,14 +188,15 @@
   .season-seg button {
     appearance: none;
     border: 1.5px solid #6B7280;
-    background: transparent;
+    background: var(--fill);
     color: var(--quiet);
     font-family: inherit;
     font-size: 21px;
     font-weight: 800;
-    padding: 8px 8px;
-    min-height: 48px;
-    border-radius: 9px;
+    line-height: 1.18;
+    padding: 12px 6px;
+    min-height: 56px;
+    border-radius: 12px;
     cursor: pointer;
     white-space: nowrap;
     transition: transform 120ms ease-out, opacity 120ms ease-out;
@@ -917,30 +916,30 @@
   /* Floating quick-scroll buttons (▲ / ▼) for phones */
   .scroll-fab {
     position: fixed;
-    right: 10px;
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    right: 4px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    /* 38px buttons + 8px gap + 38px = 84px tall, docked to the bottom-right corner */
+    gap: 6px;
+    /* 30px buttons + 6px gap + 30px = 66px tall, docked to the bottom-right corner */
     z-index: 15;
-    opacity: 0.72;
+    opacity: 0.62;
     transition: transform 180ms ease-out, opacity 150ms ease;
   }
   /* Lift the buttons above the toast while it is visible */
-  .scroll-fab.toast-open { transform: translateY(-92px); }
+  .scroll-fab.toast-open { transform: translateY(-84px); }
   .scroll-fab:hover, .scroll-fab:focus-within, .scroll-fab:active { opacity: 1; }
   .scroll-fab button {
     appearance: none;
     -webkit-appearance: none;
-    width: 38px;
-    height: 38px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     border: 2px solid #111827;
     background: #FFFFFF;
     color: #111827;
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 800;
     line-height: 1;
     padding: 0;
