@@ -364,6 +364,17 @@
     font-weight: 700;
     color: #FFFFFF;
   }
+  .hero-basis {
+    display: inline-block;
+    margin: 8px 0 0;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgb(0 0 0 / .22);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
 
   /* Controls */
   .field {
@@ -1243,6 +1254,7 @@
         </div>
         <span class="hero-badge" id="hero-pct">약 22% 절감</span>
       </div>
+      <p class="hero-basis" id="hero-basis">입력 기온 기준 월 환산 추정</p>
       <div class="hero-bar-wrap">
         <div class="hero-bar-track"><div class="hero-bar-fill" id="hero-bar" style="width:22%"></div></div>
         <div class="hero-bar-meta">
@@ -1288,7 +1300,7 @@
       </div>
     </div>
     <p style="margin:2px 4px 0;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;" data-i18n-html="privacyNote">
-      본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. '실시간 기온 불러오기' 버튼을 눌렀을 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press 'Use live temp' does it send your device's coordinates to Open-Meteo to fetch the current temperature; your location is not stored.
+      본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. '실시간 기온 불러오기' 버튼을 눌렀을 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온과 최근 30일 평균 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press 'Use live temp' does it send your device's coordinates to Open-Meteo to fetch the current temperature and the recent 30-day average temperature; your location is not stored.
     </p>
     <p id="fx-note" hidden style="margin:2px 4px 0;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;"></p>
     <p id="disclaimer" style="margin:6px 4px 0;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;">
@@ -1396,7 +1408,7 @@
       shareUrlLabel: '공유 주소',
       copyUrlBtn: '주소 복사',
       copyUrlAria: '공유 주소 복사',
-      privacyNote: '본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. \'실시간 기온 불러오기\' 버튼을 눌렀을 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press \'Use live temp\' does it send your device\'s coordinates to Open-Meteo to fetch the current temperature; your location is not stored.',
+      privacyNote: '본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. \'실시간 기온 불러오기\' 버튼을 눌렀을 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온과 최근 30일 평균 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press \'Use live temp\' does it send your device\'s coordinates to Open-Meteo to fetch the current temperature and the recent 30-day average temperature; your location is not stored.',
       scrollAria: '화면 이동',
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
@@ -1462,7 +1474,7 @@
       shareUrlLabel: 'Share link',
       copyUrlBtn: 'Copy link',
       copyUrlAria: 'Copy share link',
-      privacyNote: 'This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press \'Use live temp\' does it send your device\'s coordinates to Open-Meteo to fetch the current temperature; your location is not stored.',
+      privacyNote: 'This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press \'Use live temp\' does it send your device\'s coordinates to Open-Meteo to fetch the current temperature and the recent 30-day average temperature; your location is not stored.',
       scrollAria: 'Page scroll',
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
@@ -1591,11 +1603,32 @@
   state.setTempWOndol = Math.max(40, Math.min(75, state.setTempWOndol));
   state.setTempS = Math.max(18, Math.min(32, state.setTempS));
   // Live outdoor temperature: applied only when the user presses the button (session only).
+  //   liveTempStatus.temp = today's current temperature (drives the green band + tips)
+  //   liveTempStatus.avg  = recent 30-day mean temperature (drives the monthly savings estimate)
   let liveTempApplied = false;
-  let liveTempStatus = { kind: 'idle', temp: null, reason: '' };
+  let liveTempStatus = { kind: 'idle', temp: null, avg: null, reason: '' };
   let liveTempSeq = 0;
+  let monthlyAvgTemp = null; // ℃ (rounded), set only by the live-temp button; cleared on manual edits
   function curOutTemp() {
     return state.season === 'winter' ? state.outTempW : state.outTempS;
+  }
+  function clearLiveTemp() {
+    liveTempApplied = false;
+    monthlyAvgTemp = null;
+    liveTempStatus = { kind: 'idle', temp: null, avg: null, reason: '' };
+    liveTempSeq++;
+  }
+  // Monthly savings adjustment from the 30-day average vs today's outdoor temperature:
+  //   winter — a colder 30-day average than today means more room to save; a milder one means less
+  //   summer — a hotter 30-day average than today means more room to save; a cooler one means less
+  //   ±2% per ℃, clamped to ±15% so the estimate never jumps abruptly.
+  function monthlyTempFactor() {
+    if (monthlyAvgTemp === null) return 1;
+    const harsher = state.season === 'winter'
+      ? (curOutTemp() - monthlyAvgTemp)
+      : (monthlyAvgTemp - curOutTemp());
+    const f = 1 + harsher * 0.02;
+    return Math.max(0.85, Math.min(1.15, f));
   }
 
   const DEVICE_OPTIONS = {
@@ -2493,12 +2526,19 @@
     }
     let msg;
     if (kind === 'loading') {
-      msg = pick('현재 위치로 실시간 기온을 불러오는 중…', 'Getting the live temperature for your location…');
+      msg = pick('현재 위치로 실시간 기온과 최근 30일 평균 기온을 불러오는 중…', 'Getting the live temperature and 30-day average for your location…');
     } else if (kind === 'ok') {
-      msg = pick(
-        `실시간 기온 ${tempStr(liveTempStatus.temp)} 적용 완료 (수동 조절 가능)`,
-        `Live temp ${tempStr(liveTempStatus.temp)} applied (you can still adjust)`
-      );
+      if (liveTempStatus.avg !== null && liveTempStatus.avg !== undefined) {
+        msg = pick(
+          `현재 ${tempStr(liveTempStatus.temp)} · 최근 30일 평균 ${tempStr(liveTempStatus.avg)} 적용 완료 (월 절감액 반영)`,
+          `Live ${tempStr(liveTempStatus.temp)} · 30-day avg ${tempStr(liveTempStatus.avg)} applied (used for monthly estimate)`
+        );
+      } else {
+        msg = pick(
+          `현재 ${tempStr(liveTempStatus.temp)} 적용 완료 · 최근 30일 평균은 받지 못했어요 (수동 조절 가능)`,
+          `Live ${tempStr(liveTempStatus.temp)} applied · 30-day average unavailable (you can still adjust)`
+        );
+      }
     } else if (liveTempStatus.reason === 'denied') {
       msg = pick('위치 권한이 꺼져 있어요. 직접 슬라이더로 맞춰 주세요.', 'Location permission is off. Please adjust the slider directly.');
     } else {
@@ -2624,7 +2664,10 @@
     ).join('');
 
     // Items & savings (cap realistic max saving at 55% of bill; summer worst case ≈ 54%)
+    // When the 30-day average temperature is applied, scale the monthly amounts by a clamped factor.
     const items = buildItems();
+    const mFactor = monthlyTempFactor();
+    if (mFactor !== 1) items.forEach(it => { it.save = it.save * mFactor; });
     const rawSum = items.reduce((s, it) => s + it.save, 0);
     const maxCap = state.bill * 0.55;
     const estSave = Math.min(rawSum, maxCap);
@@ -2641,6 +2684,11 @@
     document.getElementById('hero-annual').textContent = en
       ? `≈ $${fxUsd(estSave * 6).toLocaleString('en-US')} saved over 6 months`
       : `6개월 기준 약 ${(estSave * 6).toFixed(0)}만 원 절약`;
+    document.getElementById('hero-basis').textContent = monthlyAvgTemp !== null
+      ? (en
+          ? `Monthly estimate based on 30-day avg ${tempStr(monthlyAvgTemp)}`
+          : `최근 30일 평균 ${tempStr(monthlyAvgTemp)} 기준 월 절감 추정`)
+      : (en ? 'Monthly estimate from entered temp' : '입력 기온 기준 월 환산 추정');
 
     const tOut = curOutTemp();
     const timeLabel = state.time === 'day' ? pick('낮', 'Day') : pick('밤', 'Night');
@@ -2727,11 +2775,7 @@
 
   // Bind season
   document.getElementById('btn-winter').addEventListener('click', () => {
-    if (state.season !== 'winter') {
-      liveTempApplied = false;
-      liveTempStatus = { kind: 'idle', temp: null, reason: '' };
-      liveTempSeq++;
-    }
+    if (state.season !== 'winter') clearLiveTemp();
     state.season = 'winter';
     lsSet('hvac_season', 'winter');
     ensureValidDevice();
@@ -2739,11 +2783,7 @@
     render();
   });
   document.getElementById('btn-summer').addEventListener('click', () => {
-    if (state.season !== 'summer') {
-      liveTempApplied = false;
-      liveTempStatus = { kind: 'idle', temp: null, reason: '' };
-      liveTempSeq++;
-    }
+    if (state.season !== 'summer') clearLiveTemp();
     state.season = 'summer';
     lsSet('hvac_season', 'summer');
     ensureValidDevice();
@@ -2782,9 +2822,7 @@
   document.getElementById('inp-outtemp').addEventListener('input', e => {
     const val = Number(e.target.value);
     // Manual slider change: the value is no longer the fetched live temperature.
-    liveTempApplied = false;
-    liveTempSeq++;
-    if (liveTempStatus.kind !== 'idle') liveTempStatus = { kind: 'idle', temp: null, reason: '' };
+    clearLiveTemp();
     if (state.season === 'winter') {
       state.outTempW = val;
       lsSet('hvac_outtemp_w', val);
@@ -2820,9 +2858,7 @@
 
   // Reset
   document.getElementById('btn-reset').addEventListener('click', () => {
-    liveTempApplied = false;
-    liveTempStatus = { kind: 'idle', temp: null, reason: '' };
-    liveTempSeq++;
+    clearLiveTemp();
     state = {
       season: DEFAULTS.season,
       time: DEFAULTS.time,
@@ -2858,14 +2894,14 @@
     const seq = ++liveTempSeq;
     const fail = (reason) => {
       if (seq !== liveTempSeq) return;
-      liveTempStatus = { kind: 'error', temp: null, reason };
+      liveTempStatus = { kind: 'error', temp: null, avg: null, reason };
       renderLiveTempStatus();
     };
     if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
       fail('unavailable');
       return;
     }
-    liveTempStatus = { kind: 'loading', temp: null, reason: '' };
+    liveTempStatus = { kind: 'loading', temp: null, avg: null, reason: '' };
     renderLiveTempStatus();
     navigator.geolocation.getCurrentPosition(
       pos => {
@@ -2878,7 +2914,8 @@
         }
         const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
         const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 8000) : null;
-        fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&timezone=auto`, ctrl ? { signal: ctrl.signal } : undefined)
+        // One request returns today's current temperature + the daily mean for the past 30 days.
+        fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&daily=temperature_2m_mean&past_days=30&forecast_days=1&timezone=auto`, ctrl ? { signal: ctrl.signal } : undefined)
           .then(res => {
             if (!res.ok) throw new Error('HTTP ' + res.status);
             return res.json();
@@ -2890,6 +2927,23 @@
             const raw = (tv === null || tv === undefined || tv === '') ? NaN : Number(tv);
             if (!isFinite(raw)) throw new Error('bad temperature');
             const t = Math.max(-20, Math.min(50, Math.round(raw)));
+            // Recent 30-day mean: drop today's still-incomplete row, average the 30 past days.
+            let avg = null;
+            const daily = data && data.daily ? data.daily : null;
+            const means = daily && Array.isArray(daily.temperature_2m_mean) ? daily.temperature_2m_mean : null;
+            if (means) {
+              let vals = means;
+              const dates = Array.isArray(daily.time) ? daily.time : null;
+              const curDate = data && data.current && typeof data.current.time === 'string' ? data.current.time.slice(0, 10) : '';
+              if (dates && dates.length === means.length && curDate && dates[dates.length - 1] === curDate) {
+                vals = means.slice(0, -1);
+              }
+              const nums = vals.map(v => (v === null || v === undefined || v === '') ? NaN : Number(v)).filter(v => isFinite(v));
+              if (nums.length) {
+                const mean = nums.reduce((s, v) => s + v, 0) / nums.length;
+                avg = Math.max(-20, Math.min(50, Math.round(mean)));
+              }
+            }
             if (state.season === 'winter') {
               state.outTempW = t;
               lsSet('hvac_outtemp_w', t);
@@ -2898,7 +2952,8 @@
               lsSet('hvac_outtemp_s', t);
             }
             liveTempApplied = true;
-            liveTempStatus = { kind: 'ok', temp: t, reason: '' };
+            monthlyAvgTemp = avg;
+            liveTempStatus = { kind: 'ok', temp: t, avg: avg, reason: '' };
             render();
           })
           .catch(() => {
@@ -2961,7 +3016,13 @@
   function buildSummaryText() {
     const en = isEn();
     const tOut = curOutTemp();
-    const liveTag = liveTempApplied ? (en ? ' (live)' : ' (실시간)') : '';
+    const hasMonthly = liveTempApplied && monthlyAvgTemp !== null;
+    const liveTag = (liveTempApplied && !hasMonthly) ? (en ? ' (live)' : ' (실시간)') : '';
+    const liveLine = hasMonthly
+      ? (en
+          ? `\n• Outdoor temp: live ${tempStr(tOut)} · 30-day avg ${tempStr(monthlyAvgTemp)}`
+          : `\n• 바깥 기온: 현재 ${tempStr(tOut)} · 최근 30일 평균 ${tempStr(monthlyAvgTemp)} (실시간)`)
+      : '';
     const sText = en
       ? (state.season === 'winter' ? 'Heating' : 'Cooling')
       : (state.season === 'winter' ? '겨울 난방' : '여름 냉방');
@@ -2997,8 +3058,8 @@
     }
     const saveTxt = document.getElementById('hero-save').textContent.replace(/\s+/g, ' ').trim();
     const text = en
-      ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}${liveTag}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Monthly bill (paid) ≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo${stLine}\n• Estimated savings: ${saveTxt}`
-      : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 바깥 기온 ${tempStr(tOut)}${liveTag}\n• 공간: ${spText} ${areaStr(state.pyeong)} · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비(사용한 요금) ${state.bill}만 원${stLine}\n• 예상 절감: ${saveTxt}`;
+      ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}${liveTag}${liveLine}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Monthly bill (paid) ≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo${stLine}\n• Estimated savings: ${saveTxt}`
+      : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 바깥 기온 ${tempStr(tOut)}${liveTag}${liveLine}\n• 공간: ${spText} ${areaStr(state.pyeong)} · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비(사용한 요금) ${state.bill}만 원${stLine}\n• 예상 절감: ${saveTxt}`;
     return text;
   }
 
