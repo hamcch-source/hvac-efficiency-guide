@@ -180,7 +180,10 @@
     background: var(--fill);
     border-radius: 999px;
     padding: 3px;
-    width: 100%;
+    width: 82%;
+    max-width: 280px;
+    margin-left: auto;
+    margin-right: auto;
     grid-column: 1 / -1;
     grid-row: 2;
   }
@@ -196,6 +199,7 @@
     min-height: 48px;
     border-radius: 999px;
     cursor: pointer;
+    white-space: nowrap;
     transition: transform 120ms ease-out, opacity 120ms ease-out;
   }
   .season-seg button#btn-winter.active {
@@ -224,6 +228,9 @@
     .season-seg {
       display: inline-flex;
       width: auto;
+      max-width: none;
+      margin-left: 0;
+      margin-right: 0;
       grid-column: 2;
       grid-row: 1;
       justify-self: end;
