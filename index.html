@@ -365,15 +365,17 @@
     color: #FFFFFF;
   }
   .hero-basis {
-    display: inline-block;
+    display: block;
     margin: 8px 0 0;
-    padding: 4px 11px;
-    border-radius: 999px;
-    background: rgb(0 0 0 / .22);
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: rgb(0 0 0 / .26);
+    border: 1.5px solid rgb(255 255 255 / .55);
     color: #FFFFFF;
-    font-size: 16px;
+    font-size: 16.5px;
     font-weight: 800;
-    line-height: 1.35;
+    line-height: 1.4;
+    text-wrap: balance;
   }
 
   /* Controls */
@@ -1254,7 +1256,7 @@
         </div>
         <span class="hero-badge" id="hero-pct">약 22% 절감</span>
       </div>
-      <p class="hero-basis" id="hero-basis">입력 기온 기준 월 환산 추정</p>
+      <p class="hero-basis" id="hero-basis">입력 기온 기준 참고용 추정치 (실제 절감액은 다를 수 있음)</p>
       <div class="hero-bar-wrap">
         <div class="hero-bar-track"><div class="hero-bar-fill" id="hero-bar" style="width:22%"></div></div>
         <div class="hero-bar-meta">
@@ -1618,17 +1620,19 @@
     liveTempStatus = { kind: 'idle', temp: null, avg: null, reason: '' };
     liveTempSeq++;
   }
-  // Monthly savings adjustment from the 30-day average vs today's outdoor temperature:
-  //   winter — a colder 30-day average than today means more room to save; a milder one means less
-  //   summer — a hotter 30-day average than today means more room to save; a cooler one means less
-  //   ±2% per ℃, clamped to ±15% so the estimate never jumps abruptly.
+  // Monthly savings adjustment from the 30-day average vs today's outdoor temperature.
+  //   Conservative by design: the factor is capped at 1, so the 30-day average can only lower
+  //   the estimate, never inflate it above what the entered/live current temperature gives.
+  //   winter — a milder 30-day average than today → slightly less room to save
+  //   summer — a cooler 30-day average than today → slightly less room to save
+  //   −2% per ℃, clamped to 0.85–1.0 (max −15%).
   function monthlyTempFactor() {
     if (monthlyAvgTemp === null) return 1;
-    const harsher = state.season === 'winter'
-      ? (curOutTemp() - monthlyAvgTemp)
-      : (monthlyAvgTemp - curOutTemp());
-    const f = 1 + harsher * 0.02;
-    return Math.max(0.85, Math.min(1.15, f));
+    const milder = state.season === 'winter'
+      ? (monthlyAvgTemp - curOutTemp())
+      : (curOutTemp() - monthlyAvgTemp);
+    const f = 1 - Math.max(0, milder) * 0.02;
+    return Math.max(0.85, Math.min(1, f));
   }
 
   const DEVICE_OPTIONS = {
@@ -2686,9 +2690,11 @@
       : `6개월 기준 약 ${(estSave * 6).toFixed(0)}만 원 절약`;
     document.getElementById('hero-basis').textContent = monthlyAvgTemp !== null
       ? (en
-          ? `Monthly estimate based on 30-day avg ${tempStr(monthlyAvgTemp)}`
-          : `최근 30일 평균 ${tempStr(monthlyAvgTemp)} 기준 월 절감 추정`)
-      : (en ? 'Monthly estimate from entered temp' : '입력 기온 기준 월 환산 추정');
+          ? `Estimate based on 30-day avg ${tempStr(monthlyAvgTemp)} (actual savings may vary)`
+          : `최근 30일 평균 ${tempStr(monthlyAvgTemp)} 기준 참고용 추정치 (실제 절감액은 다를 수 있음)`)
+      : (en
+          ? 'Estimate from entered temp (actual savings may vary)'
+          : '입력 기온 기준 참고용 추정치 (실제 절감액은 다를 수 있음)');
 
     const tOut = curOutTemp();
     const timeLabel = state.time === 'day' ? pick('낮', 'Day') : pick('밤', 'Night');
