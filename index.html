@@ -293,16 +293,18 @@
   }
   .card-title .card-sub, .card-title .pill-tag { margin-left: auto; }
 
-  /* Hero backdrop card */
+  /* Hero backdrop card: always eco green (both seasons, KO & EN) */
   .hero {
-    background: linear-gradient(135deg, #164E9E 0%, #1B64DA 55%, #0B6E4C 100%);
+    background: linear-gradient(135deg, #14532D 0%, #166534 52%, #15803D 100%);
     color: #FFFFFF;
     border-radius: 20px;
     padding: 20px;
     overflow: hidden;
   }
-  .hero.winter {
-    background: linear-gradient(135deg, #9A261A 0%, #C93B2B 58%, #B45309 100%);
+  @media (prefers-color-scheme: dark) {
+    .hero {
+      background: linear-gradient(135deg, #0E3B20 0%, #14532D 55%, #166534 100%);
+    }
   }
   .hero-top {
     display: grid;
@@ -1250,7 +1252,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 08:10 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 08:12 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1531,7 +1533,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 08:10 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 08:12 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1599,7 +1601,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 08:10 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 08:12 KST'
     }
   };
 
@@ -2851,7 +2853,6 @@
 
     // Hero
     const hero = document.getElementById('hero-card');
-    hero.classList.toggle('winter', state.season === 'winter');
     document.getElementById('hero-save').innerHTML = en
       ? `≈ $${fxUsdStr(estSave)}<span>/mo</span>`
       : `약 ${estSave.toFixed(1)}<span>만 원/월</span>`;
