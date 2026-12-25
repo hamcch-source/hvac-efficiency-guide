@@ -196,7 +196,7 @@
   .season-seg {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: 16px;
     width: 82%;
     max-width: 280px;
     margin-left: auto;
@@ -213,7 +213,7 @@
     font-size: 21px;
     font-weight: 800;
     line-height: 1.18;
-    padding: 12px 6px;
+    padding: 12px 12px;
     min-height: 56px;
     border-radius: 12px;
     cursor: pointer;
@@ -252,7 +252,9 @@
       grid-column: 2;
       grid-row: 1;
       justify-self: end;
+      gap: 18px;
     }
+    .season-seg button { padding: 12px 24px; min-width: 108px; }
     .lang-row { grid-column: 3; grid-row: 1; justify-self: end; flex-direction: column; align-items: flex-end; gap: 2px; }
     .last-updated { margin: 2px 14px 0 0; }
   }
@@ -1250,11 +1252,11 @@
       <p id="app-sub" data-i18n="appSub">무료 웹 버전 · 구조에 맞춰 돈 새는 곳을 찾아요</p>
     </div>
     <div class="season-seg" id="season-seg" role="group" aria-label="계절 선택" data-i18n-aria="seasonAria">
-      <button type="button" id="btn-winter" data-season="winter" data-i18n="seasonWinter">겨울 난방</button>
-      <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">여름 냉방</button>
+      <button type="button" id="btn-winter" data-season="winter" data-i18n="seasonWinter">난방</button>
+      <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 06:58 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 08:06 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1337,7 +1339,7 @@
 
       <div class="field" id="field-heat-temp">
         <div class="field-label st-label">
-          <span class="st-name"><span id="heattemp-label">보일러(난방기) 설정 온도</span><span class="st-hint winter" id="heattemp-hint" hidden>겨울 난방에 적용</span></span>
+          <span class="st-name"><span id="heattemp-label">보일러(난방기) 설정 온도</span><span class="st-hint winter" id="heattemp-hint" hidden>난방에 적용</span></span>
           <span class="field-val" id="val-heattemp">21℃</span>
         </div>
         <div class="rec-row">
@@ -1350,7 +1352,7 @@
 
       <div class="field" id="field-ac-temp">
         <div class="field-label st-label">
-          <span class="st-name"><span id="actemp-label">에어컨 설정 온도</span><span class="st-hint summer" id="actemp-hint" hidden>여름 냉방에 적용</span></span>
+          <span class="st-name"><span id="actemp-label">에어컨 설정 온도</span><span class="st-hint summer" id="actemp-hint" hidden>냉방에 적용</span></span>
           <span class="field-val" id="val-actemp">26℃</span>
         </div>
         <div class="rec-row">
@@ -1475,8 +1477,8 @@
       appSub: '무료 웹 버전 · 구조에 맞춰 돈 새는 곳을 찾아요',
       seasonAria: '계절 선택',
       langAria: '언어 선택',
-      seasonWinter: '겨울 난방',
-      seasonSummer: '여름 냉방',
+      seasonWinter: '난방',
+      seasonSummer: '냉방',
       conditionsAria: '건물 조건 입력',
       conditionsTitle: '우리 건물 조건',
       resetBtn: '초기화',
@@ -1515,8 +1517,8 @@
       setTempRoomLabel: '보일러(난방기) 설정 온도',
       setTempOndolLabel: '보일러 난방수 온도',
       setTempAcLabel: '에어컨 설정 온도',
-      heatHintSummer: '겨울 난방에 적용',
-      acHintWinter: '여름 냉방에 적용',
+      heatHintSummer: '난방에 적용',
+      acHintWinter: '냉방에 적용',
       heatHintElectric: '타이머·보조 난방 권장',
       billLabel: '월 평균 냉난방비 (사용한 요금 기준)',
       heroLabel: '이 조건에서 줄일 수 있는 돈',
@@ -1535,7 +1537,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 06:58 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 08:06 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1603,7 +1605,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 06:58 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 08:06 KST'
     }
   };
 
@@ -3230,7 +3232,7 @@
     const outPart = hasMonthly ? '' : ` · ${en ? 'Outdoor' : '외부 기온'} ${tempStr(tOut)}${liveTag}`;
     const sText = en
       ? (state.season === 'winter' ? 'Heating' : 'Cooling')
-      : (state.season === 'winter' ? '겨울 난방' : '여름 냉방');
+      : (state.season === 'winter' ? '난방' : '냉방');
     const tmText = state.time === 'day' ? pick('낮', 'Day') : pick('밤', 'Night');
     const spKey = { home: 'spaceHomePlain', studio: 'spaceStudio', shop: 'spaceShop', office: 'spaceOffice' }[state.space];
     const spText = I18N[lang][spKey] || '';
