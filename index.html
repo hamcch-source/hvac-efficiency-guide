@@ -857,6 +857,13 @@
     height: auto;
     display: block;
   }
+  /* Winter warm-air return arrow: vivid blue instead of green (lighter blue on dark) */
+  .diagram-box .air-warm-return { stroke: #2563EB; }
+  .diagram-box .air-warm-head { fill: #2563EB; }
+  @media (prefers-color-scheme: dark) {
+    .diagram-box .air-warm-return { stroke: #60A5FA; }
+    .diagram-box .air-warm-head { fill: #60A5FA; }
+  }
   .diagram-tip {
     margin: 0;
     font-size: 17px;
@@ -1262,7 +1269,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 08:31 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 08:34 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1543,7 +1550,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 08:31 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 08:34 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1611,7 +1618,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 08:31 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 08:34 KST'
     }
   };
 
@@ -2567,6 +2574,9 @@
         <marker id="arrFan" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
           <path d="M0,1 L7,4 L0,7 Z" fill="#0F8A5F" />
         </marker>
+        <marker id="arrWarm" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+          <path class="air-warm-head" d="M0,1 L7,4 L0,7 Z" fill="#2563EB" />
+        </marker>
       </defs>
       <!-- room floor & walls -->
       <rect x="20" y="18" width="320" height="136" rx="14" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="2"/>
@@ -2581,7 +2591,7 @@
       <!-- Main airflow curve -->
       ${isW ? `
         <path d="M92,76 C140,46 215,48 262,68" fill="none" stroke="${airColor}" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arrAir)"/>
-        <path d="M276,96 C230,132 140,134 94,104" fill="none" stroke="#0F8A5F" stroke-width="2.4" marker-end="url(#arrFan)"/>
+        <path class="air-warm-return" d="M276,96 C230,132 140,134 94,104" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrWarm)"/>
       ` : `
         <path d="M92,88 C140,126 215,126 262,102" fill="none" stroke="${airColor}" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arrAir)"/>
         <path d="M276,76 C228,48 152,50 96,70" fill="none" stroke="#0F8A5F" stroke-width="2.4" marker-end="url(#arrFan)"/>
