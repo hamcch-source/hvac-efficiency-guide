@@ -1408,8 +1408,8 @@
       appSub: 'Free web version · Find where your money leaks, based on how your place is built',
       seasonAria: 'Select season',
       langAria: 'Language',
-      seasonWinter: 'Winter heating',
-      seasonSummer: 'Summer cooling',
+      seasonWinter: 'Heating',
+      seasonSummer: 'Cooling',
       conditionsAria: 'Enter building conditions',
       conditionsTitle: 'Your Building',
       resetBtn: 'Reset',
@@ -2963,7 +2963,7 @@
     const tOut = curOutTemp();
     const liveTag = liveTempApplied ? (en ? ' (live)' : ' (실시간)') : '';
     const sText = en
-      ? (state.season === 'winter' ? 'Winter heating' : 'Summer cooling')
+      ? (state.season === 'winter' ? 'Heating' : 'Cooling')
       : (state.season === 'winter' ? '겨울 난방' : '여름 냉방');
     const tmText = state.time === 'day' ? pick('낮', 'Day') : pick('밤', 'Night');
     const spKey = { home: 'spaceHomePlain', studio: 'spaceStudio', shop: 'spaceShop', office: 'spaceOffice' }[state.space];
