@@ -432,6 +432,24 @@
     white-space: nowrap;
     color: var(--text);
   }
+  /* Outdoor temperature readout: sky-blue box with pure black bold digits (high visibility, light & dark) */
+  #val-outtemp {
+    display: inline-block;
+    background: #E0F2FE;
+    color: #000000;
+    border: 2px solid #0284C7;
+    border-radius: 8px;
+    padding: 3px 10px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  @media (prefers-color-scheme: dark) {
+    #val-outtemp {
+      background: #BAE6FD;
+      color: #000000;
+      border-color: #0284C7;
+    }
+  }
   .chips {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1134,32 +1152,6 @@
         <input type="range" id="inp-outtemp" min="-20" max="50" step="1" value="2" aria-label="외부 기온" data-i18n-aria="outTempLabel">
       </div>
 
-      <div class="field" id="field-heat-temp">
-        <div class="field-label st-label">
-          <span class="st-name"><span id="heattemp-label">보일러(난방기) 설정 온도</span><span class="st-hint winter" id="heattemp-hint" hidden>겨울 난방에 적용</span></span>
-          <span class="field-val" id="val-heattemp">21℃</span>
-        </div>
-        <div class="rec-row">
-          <span class="rec-badge" id="rec-heattemp">권장 55~60℃</span>
-          <span class="rec-note" id="rec-heattemp-note">가장 효율 좋은 구간</span>
-        </div>
-        <div class="range-ends" id="heattemp-ends"><span>16℃</span><span>22℃</span><span>28℃</span></div>
-        <input type="range" id="inp-heattemp" min="16" max="28" step="1" value="21" aria-label="보일러(난방기) 설정 온도">
-      </div>
-
-      <div class="field" id="field-ac-temp">
-        <div class="field-label st-label">
-          <span class="st-name"><span id="actemp-label">에어컨 설정 온도</span><span class="st-hint summer" id="actemp-hint" hidden>여름 냉방에 적용</span></span>
-          <span class="field-val" id="val-actemp">26℃</span>
-        </div>
-        <div class="rec-row">
-          <span class="rec-badge" id="rec-actemp">권장 26~28℃</span>
-          <span class="rec-note" id="rec-actemp-note">유지 운전</span>
-        </div>
-        <div class="range-ends" id="actemp-ends"><span>18℃</span><span>25℃</span><span>32℃</span></div>
-        <input type="range" id="inp-actemp" min="18" max="32" step="1" value="26" aria-label="에어컨 설정 온도">
-      </div>
-
       <div class="field">
         <div class="field-label" data-i18n="spaceLabel">공간 종류</div>
         <div class="chips" id="grp-space">
@@ -1206,6 +1198,32 @@
           <button type="button" class="chip" data-val="ondol" data-i18n="boilerOndol">온돌 모드</button>
           <button type="button" class="chip" data-val="room" data-i18n="boilerRoom">실내 모드</button>
         </div>
+      </div>
+
+      <div class="field" id="field-heat-temp">
+        <div class="field-label st-label">
+          <span class="st-name"><span id="heattemp-label">보일러(난방기) 설정 온도</span><span class="st-hint winter" id="heattemp-hint" hidden>겨울 난방에 적용</span></span>
+          <span class="field-val" id="val-heattemp">21℃</span>
+        </div>
+        <div class="rec-row">
+          <span class="rec-badge" id="rec-heattemp">권장 55~60℃</span>
+          <span class="rec-note" id="rec-heattemp-note">가장 효율 좋은 구간</span>
+        </div>
+        <div class="range-ends" id="heattemp-ends"><span>16℃</span><span>22℃</span><span>28℃</span></div>
+        <input type="range" id="inp-heattemp" min="16" max="28" step="1" value="21" aria-label="보일러(난방기) 설정 온도">
+      </div>
+
+      <div class="field" id="field-ac-temp">
+        <div class="field-label st-label">
+          <span class="st-name"><span id="actemp-label">에어컨 설정 온도</span><span class="st-hint summer" id="actemp-hint" hidden>여름 냉방에 적용</span></span>
+          <span class="field-val" id="val-actemp">26℃</span>
+        </div>
+        <div class="rec-row">
+          <span class="rec-badge" id="rec-actemp">권장 26~28℃</span>
+          <span class="rec-note" id="rec-actemp-note">유지 운전</span>
+        </div>
+        <div class="range-ends" id="actemp-ends"><span>18℃</span><span>25℃</span><span>32℃</span></div>
+        <input type="range" id="inp-actemp" min="18" max="32" step="1" value="26" aria-label="에어컨 설정 온도">
       </div>
 
       <div class="field">
