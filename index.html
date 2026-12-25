@@ -204,19 +204,28 @@
   }
   .season-seg button {
     appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border: 1.5px solid #6B7280;
     background: var(--fill);
     color: var(--quiet);
     font-family: inherit;
-    font-size: 21px;
-    font-weight: 800;
-    line-height: 1.18;
-    padding: 12px 20px;
-    min-height: 56px;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1;
+    padding: 15px 24px;
+    min-height: 60px;
     border-radius: 12px;
     cursor: pointer;
     white-space: nowrap;
     transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  /* English labels are longer: keep Heating / Cooling on one line at 360px */
+  html[lang="en"] .season-seg button {
+    font-size: 21px;
+    font-weight: 800;
+    padding: 15px 20px;
   }
   .season-seg button#btn-winter.active {
     background: var(--red-solid);
@@ -248,7 +257,8 @@
       justify-self: end;
       gap: 16px;
     }
-    .season-seg button { padding: 12px 22px; min-width: 108px; }
+    .season-seg button { padding: 15px 28px; min-width: 112px; }
+    html[lang="en"] .season-seg button { padding: 15px 24px; }
     .lang-row { grid-column: 3; grid-row: 1; justify-self: end; flex-direction: column; align-items: flex-end; gap: 2px; }
     .last-updated { margin: 2px 14px 0 0; }
   }
@@ -1252,7 +1262,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 08:12 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 08:31 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1533,7 +1543,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 08:12 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 08:31 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1601,7 +1611,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 08:12 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 08:31 KST'
     }
   };
 
