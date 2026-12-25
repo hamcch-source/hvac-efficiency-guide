@@ -194,13 +194,11 @@
   }
 
   .season-seg {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(104px, auto);
     gap: 16px;
-    width: 82%;
-    max-width: 280px;
-    margin-left: auto;
-    margin-right: auto;
+    justify-self: center;
     grid-column: 1 / -1;
     grid-row: 3;
   }
@@ -213,7 +211,7 @@
     font-size: 21px;
     font-weight: 800;
     line-height: 1.18;
-    padding: 12px 12px;
+    padding: 12px 20px;
     min-height: 56px;
     border-radius: 12px;
     cursor: pointer;
@@ -245,16 +243,12 @@
     }
     .season-seg {
       display: inline-flex;
-      width: auto;
-      max-width: none;
-      margin-left: 0;
-      margin-right: 0;
       grid-column: 2;
       grid-row: 1;
       justify-self: end;
-      gap: 18px;
+      gap: 16px;
     }
-    .season-seg button { padding: 12px 24px; min-width: 108px; }
+    .season-seg button { padding: 12px 22px; min-width: 108px; }
     .lang-row { grid-column: 3; grid-row: 1; justify-self: end; flex-direction: column; align-items: flex-end; gap: 2px; }
     .last-updated { margin: 2px 14px 0 0; }
   }
@@ -1256,7 +1250,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 08:06 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 08:10 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1537,7 +1531,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 08:06 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 08:10 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1605,7 +1599,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 08:06 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 08:10 KST'
     }
   };
 
