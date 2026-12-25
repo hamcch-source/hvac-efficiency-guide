@@ -917,11 +917,11 @@
   .scroll-fab {
     position: fixed;
     right: 4px;
-    bottom: calc(155px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(32px + env(safe-area-inset-bottom, 0px));
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    /* 30px buttons + 14px gap + 30px = 74px tall; ▲ sits right beside the live-temp button's lower edge */
+    gap: 137px;
+    /* ▲ 30px at the live-temp button's lower edge (top 571px), 137px gap, ▼ 30px with 32px bottom clearance: 30+137+30 = 197px tall */
     z-index: 15;
     opacity: 0.62;
     transition: transform 180ms ease-out, opacity 150ms ease;
