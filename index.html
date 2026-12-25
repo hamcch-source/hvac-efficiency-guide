@@ -936,6 +936,12 @@
     line-height: 1.55;
     color: var(--quiet);
   }
+  /* Narrow phones: let the saving badge drop under a long title instead of squeezing it */
+  @media (max-width: 480px) {
+    .check-head { flex-wrap: wrap; row-gap: 2px; }
+    .check-name { flex: 1 1 auto; }
+    .check-save { margin-left: auto; }
+  }
 
   /* Supply / Monetization demo */
   .supply-list {
@@ -1248,7 +1254,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">여름 냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 06:51 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 06:58 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1529,7 +1535,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 06:51 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 06:58 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1597,7 +1603,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 06:51 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 06:58 KST'
     }
   };
 
