@@ -908,15 +908,14 @@
   /* Floating quick-scroll buttons (▲ / ▼) for phones */
   .scroll-fab {
     position: fixed;
-    right: 12px;
-    bottom: calc(18px + env(safe-area-inset-bottom));
+    right: 10px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     display: flex;
     flex-direction: column;
-    /* Tight enough to stay close above/below the Reset button (~41px tall): 48px, capped at 12vh on short viewports */
-    gap: min(48px, 12vh);
-    /* 30px buttons + 48px gap + 30px = 108px tall */
+    gap: 8px;
+    /* 38px buttons + 8px gap + 38px = 84px tall, docked to the bottom-right corner */
     z-index: 15;
-    opacity: 0.55;
+    opacity: 0.72;
     transition: transform 180ms ease-out, opacity 150ms ease;
   }
   /* Lift the buttons above the toast while it is visible */
@@ -925,14 +924,14 @@
   .scroll-fab button {
     appearance: none;
     -webkit-appearance: none;
-    width: 30px;
-    height: 30px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     border: 2px solid #111827;
     background: #FFFFFF;
     color: #111827;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
     line-height: 1;
     padding: 0;
@@ -1311,7 +1310,7 @@
       <span data-disclaimer="ko" style="display:block;">※ 이 진단 결과는 참고용 추정치이며, 실제 건물 구조·노후도·기후·사용 습관 등에 따라 달라질 수 있습니다.</span>
       <span data-disclaimer="en" style="display:block;">※ These results are estimates for reference only and may vary depending on actual building structure, age, local climate, and usage habits.</span>
     </p>
-    <p id="copyright" style="margin:12px 4px 0;padding-bottom:calc(128px + env(safe-area-inset-bottom));font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;" data-i18n-html="copyright">모든 권리는 저작권자에게 있습니다.<br>© 2026 Goldenpig · All rights reserved.</p>
+    <p id="copyright" style="margin:12px 4px 0;padding-bottom:calc(132px + env(safe-area-inset-bottom, 0px));font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;" data-i18n-html="copyright">모든 권리는 저작권자에게 있습니다.<br>© 2026 Goldenpig · All rights reserved.</p>
   </div>
 </div>
 
@@ -2777,7 +2776,6 @@
       lsSet('hvac_lang', lang);
       applyStaticLang();
       render();
-      alignScrollFab();
     });
   });
 
@@ -3132,26 +3130,6 @@
   document.getElementById('btn-scroll-up').addEventListener('click', () => scrollByScreen(-1));
   document.getElementById('btn-scroll-down').addEventListener('click', () => scrollByScreen(1));
 
-  // Center the floating ▲ / ▼ column on the initial-screen (scrollY = 0) Reset button:
-  // ▲ above, ▼ below, vertically centered on the initial-screen Reset button and docked to the right edge.
-  function alignScrollFab() {
-    const resetBtn = document.getElementById('btn-reset');
-    const scrollFab = document.getElementById('scroll-fab');
-    if (!resetBtn || !scrollFab) return;
-    const r = resetBtn.getBoundingClientRect();
-    if (r.width <= 0) return;
-    const cyDoc = r.top + window.scrollY + r.height / 2; // document Y of Reset center (constant while scrolling)
-    const fabH = scrollFab.offsetHeight || 116;
-    const top = Math.max(12, Math.min(window.innerHeight - fabH - 12, Math.round(cyDoc - fabH / 2)));
-    scrollFab.style.right = '4px';
-    scrollFab.style.left = 'auto';
-    scrollFab.style.top = top + 'px';
-    scrollFab.style.bottom = 'auto';
-  }
-  window.addEventListener('DOMContentLoaded', alignScrollFab);
-  window.addEventListener('load', alignScrollFab);
-  window.addEventListener('resize', alignScrollFab);
-
   if (window.matchMedia) {
     const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
     if (darkMq.addEventListener) darkMq.addEventListener('change', render);
@@ -3160,7 +3138,6 @@
   applyStaticLang();
   render();
   initFx();
-  alignScrollFab();
   fitShareUrl();
 })();
 </script>
