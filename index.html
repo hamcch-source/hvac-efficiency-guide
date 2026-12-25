@@ -120,15 +120,34 @@
     grid-column: 1;
     grid-row: 1;
   }
+  /* Last-updated stamp (left) + language switch (right) share one row: same height as the switch alone (0px added) */
+  .lang-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .last-updated {
+    margin: 2px 0 0 2px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #374151;
+    text-align: left;
+  }
+  .last-updated .lu-br { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .last-updated { color: #D1D5DB; }
+  }
   .lang-seg {
     display: inline-flex;
     background: var(--fill);
     border-radius: 999px;
     padding: 3px;
     flex-shrink: 0;
-    justify-self: end;
-    grid-column: 2;
-    grid-row: 1;
     margin-right: 14px;
   }
   .lang-seg button {
@@ -183,7 +202,7 @@
     margin-left: auto;
     margin-right: auto;
     grid-column: 1 / -1;
-    grid-row: 2;
+    grid-row: 3;
   }
   .season-seg button {
     appearance: none;
@@ -234,15 +253,17 @@
       grid-row: 1;
       justify-self: end;
     }
-    .lang-seg { grid-column: 3; grid-row: 1; }
+    .lang-row { grid-column: 3; grid-row: 1; justify-self: end; flex-direction: column; align-items: flex-end; gap: 2px; }
+    .last-updated { margin: 2px 14px 0 0; }
   }
 
   /* Narrow phones: title on top, then language switch, then season switch */
   @media (max-width: 420px) {
     .header-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .title-block { grid-column: 1; grid-row: 1; }
-    .lang-seg { grid-column: 1; grid-row: 2; justify-self: end; }
+    .lang-row { grid-column: 1; grid-row: 2; }
     .season-seg { grid-column: 1; grid-row: 3; }
+    .last-updated .lu-br { display: inline; }
   }
   /* Phones: push the conditions card down so the ▲ scroll button clears the season switch */
   @media (max-width: 779px) {
@@ -705,6 +726,87 @@
   }
   .live-temp-status[hidden] { display: none; }
   .live-temp-status.is-error { color: var(--red); }
+  /* Location-permission hint (idle state) */
+  .live-temp-hint {
+    margin: -2px 0 6px;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--quiet);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .live-temp-hint[hidden] { display: none; }
+  /* Collapsible “how to allow location” button + panel */
+  .perm-help-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: fit-content;
+    margin: 0 auto 8px;
+    padding: 6px 14px;
+    min-height: 38px;
+    border: 1.5px solid #6B7280;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .perm-help-toggle:active { transform: scale(.97); }
+  .perm-help-toggle:focus-visible { outline: 3px solid #1F2937; outline-offset: 2px; }
+  .perm-chev { display: inline-block; transition: transform 150ms ease-out; }
+  .perm-help-toggle[aria-expanded="true"] .perm-chev { transform: rotate(180deg); }
+  .perm-help { margin: 0 0 10px; }
+  .perm-help[hidden] { display: none; }
+  .perm-help-card {
+    border: 2px solid #6B7280;
+    border-radius: 14px;
+    background: var(--fill);
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--text);
+  }
+  .perm-help-title { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+  .perm-dev-name { margin: 10px 0 2px; font-size: 16.5px; font-weight: 800; }
+  .perm-steps { margin: 0; padding-left: 22px; }
+  .perm-steps li { margin: 0 0 2px; }
+  .perm-retry {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin: 12px 0 8px;
+    padding: 8px 12px;
+    border: 2px solid #163E73;
+    border-radius: 12px;
+    background: #1E5AA8;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .perm-retry:active { transform: scale(.98); }
+  .perm-retry:focus-visible { outline: 3px solid #1F2937; outline-offset: 2px; }
+  .perm-help-note { margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.4; color: var(--quiet); }
+  @media (prefers-color-scheme: dark) {
+    .perm-help-toggle { border-color: #9CA3AF; }
+    .perm-help-card { border-color: #9CA3AF; }
+    .perm-retry { background: #2E6CC0; border-color: #FFFFFF; }
+  }
   @media (prefers-color-scheme: dark) {
     .live-temp-btn { background: #2E6CC0; border-color: #FFFFFF; }
     .live-temp-btn:hover { background: #3A7BD2; }
@@ -1149,9 +1251,12 @@
       <button type="button" id="btn-winter" data-season="winter" data-i18n="seasonWinter">겨울 난방</button>
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">여름 냉방</button>
     </div>
-    <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
-      <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
-      <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
+    <div class="lang-row">
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-25 16:37 KST</span>
+      <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
+        <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
 
@@ -1170,7 +1275,12 @@
       <div class="field" id="field-outtemp">
         <div class="field-label out-label"><span data-i18n="outTempLabel">외부 기온</span> <span class="field-val" id="val-outtemp">2℃</span></div>
         <button type="button" class="live-temp-btn" id="btn-live-temp" data-i18n="liveTempBtn">📍 실시간 기온 불러오기</button>
+        <p class="live-temp-hint" id="live-temp-hint" data-i18n="liveTempHint">위치 권한 허용 시 현재 기온·30일 평균 기온 자동 반영</p>
         <p class="live-temp-status" id="live-temp-status" role="status" aria-live="polite" hidden></p>
+        <button type="button" class="perm-help-toggle" id="btn-perm-help" aria-expanded="false" aria-controls="perm-help"><span data-i18n="permHelpBtn">위치 권한 켜는 법</span> <span class="perm-chev" aria-hidden="true">▾</span></button>
+        <div class="perm-help" id="perm-help" hidden>
+          <div class="perm-help-card" id="perm-help-card" data-i18n-html="permHelpHtml"><p class="perm-help-title">기기별 위치 권한 켜는 방법</p><p class="perm-dev-name">📱 안드로이드 Chrome</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠 (또는 ⓘ)</strong> 누르기</li><li><strong>권한 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">📱 삼성 인터넷</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠</strong> 누르기</li><li><strong>권한 → 위치 → 허용</strong> (메뉴에 없으면 <strong>설정 앱 → 앱 → 삼성 인터넷 → 권한 → 위치 → 허용</strong>)</li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">🍎 아이폰 Safari</p><ol class="perm-steps"><li><strong>설정 → 개인정보 보호 및 보안 → 위치 서비스</strong> 켜기 → <strong>Safari 웹사이트 → 허용</strong></li><li>Safari 주소창 <strong>aA → 웹사이트 설정 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">🍎 아이폰 Chrome</p><ol class="perm-steps"><li><strong>설정 → 개인정보 보호 및 보안 → 위치 서비스 → Chrome → 앱 사용 중에 허용</strong></li><li>Chrome 주소창 왼쪽 <strong>아이콘 → 설정 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">💻 PC Chrome · Edge</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠 (또는 ⓘ) → 사이트 설정</strong></li><li><strong>위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><button type="button" class="perm-retry" id="btn-perm-retry">다시 불러오기</button><p class="perm-help-note">※ 보안 정책상 웹페이지에서 휴대폰 설정 앱을 직접 열 수는 없어요. 위 경로로 직접 바꿔 주세요.</p></div>
+        </div>
         <div class="range-ends range-ticks" id="outtemp-ends"><span>-20℃</span><span>0℃</span><span>15℃</span><span>30℃</span><span>50℃</span></div>
         <input type="range" id="inp-outtemp" min="-20" max="50" step="1" value="2" aria-label="외부 기온" data-i18n-aria="outTempLabel">
       </div>
@@ -1312,7 +1422,7 @@
       </div>
     </div>
     <p style="margin:2px 4px 0;padding:0 16px;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;" data-i18n-html="privacyNote">
-      본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. '실시간 기온 불러오기' 버튼을 눌렀을 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온과 최근 30일 평균 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press 'Use live temp' does it send your device's coordinates to Open-Meteo to fetch the current temperature and the recent 30-day average temperature; your location is not stored.
+      본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. '실시간 기온 불러오기' 버튼을 누르거나 초기화할 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온과 최근 30일 평균 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press 'Use live temp' or reset does it send your device's coordinates to Open-Meteo to fetch the current temperature and the recent 30-day average temperature; your location is not stored.
     </p>
     <p id="fx-note" hidden style="margin:2px 4px 0;padding:0 16px;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;"></p>
     <p id="disclaimer" style="margin:6px 4px 0;padding:0 16px;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;">
@@ -1376,6 +1486,9 @@
       timeNight: '밤 (해 진 뒤)',
       outTempLabel: '외부 기온',
       liveTempBtn: '📍 실시간 기온 불러오기',
+      liveTempHint: '위치 권한 허용 시 현재 기온·30일 평균 기온 자동 반영',
+      permHelpBtn: '위치 권한 켜는 법',
+      permHelpHtml: '<p class="perm-help-title">기기별 위치 권한 켜는 방법</p><p class="perm-dev-name">📱 안드로이드 Chrome</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠 (또는 ⓘ)</strong> 누르기</li><li><strong>권한 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">📱 삼성 인터넷</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠</strong> 누르기</li><li><strong>권한 → 위치 → 허용</strong> (메뉴에 없으면 <strong>설정 앱 → 앱 → 삼성 인터넷 → 권한 → 위치 → 허용</strong>)</li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">🍎 아이폰 Safari</p><ol class="perm-steps"><li><strong>설정 → 개인정보 보호 및 보안 → 위치 서비스</strong> 켜기 → <strong>Safari 웹사이트 → 허용</strong></li><li>Safari 주소창 <strong>aA → 웹사이트 설정 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">🍎 아이폰 Chrome</p><ol class="perm-steps"><li><strong>설정 → 개인정보 보호 및 보안 → 위치 서비스 → Chrome → 앱 사용 중에 허용</strong></li><li>Chrome 주소창 왼쪽 <strong>아이콘 → 설정 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">💻 PC Chrome · Edge</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠 (또는 ⓘ) → 사이트 설정</strong></li><li><strong>위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><button type="button" class="perm-retry" id="btn-perm-retry">다시 불러오기</button><p class="perm-help-note">※ 보안 정책상 웹페이지에서 휴대폰 설정 앱을 직접 열 수는 없어요. 위 경로로 직접 바꿔 주세요.</p>',
       spaceLabel: '공간 종류',
       spaceHome: '가정집 <span class="nowrap">(아파트)</span>',
       spaceHomePlain: '가정집 (아파트)',
@@ -1420,11 +1533,12 @@
       shareUrlLabel: '공유 주소',
       copyUrlBtn: '주소 복사',
       copyUrlAria: '공유 주소 복사',
-      privacyNote: '본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. \'실시간 기온 불러오기\' 버튼을 눌렀을 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온과 최근 30일 평균 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press \'Use live temp\' does it send your device\'s coordinates to Open-Meteo to fetch the current temperature and the recent 30-day average temperature; your location is not stored.',
+      privacyNote: '본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. \'실시간 기온 불러오기\' 버튼을 누르거나 초기화할 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온과 최근 30일 평균 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press \'Use live temp\' or reset does it send your device\'s coordinates to Open-Meteo to fetch the current temperature and the recent 30-day average temperature; your location is not stored.',
       scrollAria: '화면 이동',
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
-      copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Goldenpig · All rights reserved.'
+      copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Goldenpig · All rights reserved.',
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-25 16:37 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1442,6 +1556,9 @@
       timeNight: 'Night (after dark)',
       outTempLabel: 'Outdoor temp',
       liveTempBtn: '📍 Use live temp',
+      liveTempHint: 'Allow location to auto-fill live & 30-day avg temperature',
+      permHelpBtn: 'How to allow location',
+      permHelpHtml: '<p class="perm-help-title">How to allow location on each device</p><p class="perm-dev-name">📱 Android Chrome</p><ol class="perm-steps"><li>Tap the <strong>lock (or ⓘ)</strong> left of the address bar</li><li><strong>Permissions → Location → Allow</strong></li><li>Tap <strong>Try again</strong> at the bottom</li></ol><p class="perm-dev-name">📱 Samsung Internet</p><ol class="perm-steps"><li>Tap the <strong>lock</strong> left of the address bar</li><li><strong>Permissions → Location → Allow</strong> (if not shown: <strong>Settings app → Apps → Samsung Internet → Permissions → Location → Allow</strong>)</li><li>Tap <strong>Try again</strong> at the bottom</li></ol><p class="perm-dev-name">🍎 iPhone Safari</p><ol class="perm-steps"><li><strong>Settings → Privacy & Security → Location Services</strong> on → <strong>Safari Websites → Allow</strong></li><li>Safari address bar <strong>aA → Website Settings → Location → Allow</strong></li><li>Tap <strong>Try again</strong> at the bottom</li></ol><p class="perm-dev-name">🍎 iPhone Chrome</p><ol class="perm-steps"><li><strong>Settings → Privacy & Security → Location Services → Chrome → While Using the App</strong></li><li>Chrome address bar <strong>icon → Settings → Location → Allow</strong></li><li>Tap <strong>Try again</strong> at the bottom</li></ol><p class="perm-dev-name">💻 PC Chrome · Edge</p><ol class="perm-steps"><li>Address bar <strong>lock (or ⓘ) → Site settings</strong></li><li><strong>Location → Allow</strong></li><li>Tap <strong>Try again</strong> at the bottom</li></ol><button type="button" class="perm-retry" id="btn-perm-retry">Try again</button><p class="perm-help-note">※ For security, a web page cannot open your phone settings app directly. Please change it with the steps above.</p>',
       spaceLabel: 'Space type',
       spaceHome: 'Home <span class="nowrap">(Apt)</span>',
       spaceHomePlain: 'Home (Apt)',
@@ -1486,11 +1603,12 @@
       shareUrlLabel: 'Share link',
       copyUrlBtn: 'Copy link',
       copyUrlAria: 'Copy share link',
-      privacyNote: 'This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press \'Use live temp\' does it send your device\'s coordinates to Open-Meteo to fetch the current temperature and the recent 30-day average temperature; your location is not stored.',
+      privacyNote: 'This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press \'Use live temp\' or reset does it send your device\'s coordinates to Open-Meteo to fetch the current temperature and the recent 30-day average temperature; your location is not stored.',
       scrollAria: 'Page scroll',
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
-      copyright: '© 2026 Goldenpig · All rights reserved.'
+      copyright: '© 2026 Goldenpig · All rights reserved.',
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-25 16:37 KST'
     }
   };
 
@@ -1618,7 +1736,7 @@
   //   liveTempStatus.temp = today's current temperature (drives the green band + tips)
   //   liveTempStatus.avg  = recent 30-day mean temperature (drives the monthly savings estimate)
   let liveTempApplied = false;
-  let liveTempStatus = { kind: 'idle', temp: null, avg: null, reason: '' };
+  let liveTempStatus = { kind: 'idle', temp: null, avg: null, reason: '', at: null };
   let liveTempSeq = 0;
   let monthlyAvgTemp = null; // ℃ (rounded), set only by the live-temp button; cleared on manual edits
   function curOutTemp() {
@@ -1627,7 +1745,7 @@
   function clearLiveTemp() {
     liveTempApplied = false;
     monthlyAvgTemp = null;
-    liveTempStatus = { kind: 'idle', temp: null, avg: null, reason: '' };
+    liveTempStatus = { kind: 'idle', temp: null, avg: null, reason: '', at: null };
     liveTempSeq++;
   }
   // Monthly savings adjustment from the 30-day average vs today's outdoor temperature.
@@ -2523,6 +2641,13 @@
     applyFx();
   }
 
+  // Local lookup timestamp: "YYYY-MM-DD HH:MM" (24-hour, zero-padded)
+  function stampStr(ts) {
+    const d = new Date(ts);
+    const p = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+
   function renderLiveTempStatus() {
     const el = document.getElementById('live-temp-status');
     const btn = document.getElementById('btn-live-temp');
@@ -2532,31 +2657,44 @@
       btn.setAttribute('aria-busy', kind === 'loading' ? 'true' : 'false');
     }
     if (!el) return;
+    const hintEl = document.getElementById('live-temp-hint');
     if (kind === 'idle') {
       el.hidden = true;
       el.textContent = '';
       el.classList.remove('is-error');
+      if (hintEl) hintEl.hidden = false;
       return;
     }
+    if (hintEl) hintEl.hidden = true;
+    const stamp = liveTempStatus.at ? stampStr(liveTempStatus.at) : '';
     let msg;
     if (kind === 'loading') {
-      msg = pick('현재 위치로 실시간 기온과 최근 30일 평균 기온을 불러오는 중…', 'Getting the live temperature and 30-day average for your location…');
+      msg = pick(
+        `${stamp ? stamp + ' 기준 · ' : ''}현재 위치로 실시간 기온과 최근 30일 평균 기온을 불러오는 중…`,
+        `${stamp ? 'as of ' + stamp + ' · ' : ''}Getting the live temperature and 30-day average for your location…`
+      );
     } else if (kind === 'ok') {
       if (liveTempStatus.avg !== null && liveTempStatus.avg !== undefined) {
         msg = pick(
-          `현재 ${tempStr(liveTempStatus.temp)} · 최근 30일 평균 ${tempStr(liveTempStatus.avg)} 적용 완료 (월 절감액 반영)`,
-          `Live ${tempStr(liveTempStatus.temp)} · 30-day avg ${tempStr(liveTempStatus.avg)} applied (used for monthly estimate)`
+          `실시간 기온 ${tempStr(liveTempStatus.temp)} · 30일 평균 ${tempStr(liveTempStatus.avg)} 적용 완료 (${stamp ? stamp + ' 기준 · ' : ''}수동 조절 가능)`,
+          `Live ${tempStr(liveTempStatus.temp)} · 30-day avg ${tempStr(liveTempStatus.avg)} applied (${stamp ? 'as of ' + stamp + ' · ' : ''}adjustable)`
         );
       } else {
         msg = pick(
-          `현재 ${tempStr(liveTempStatus.temp)} 적용 완료 · 최근 30일 평균은 받지 못했어요 (수동 조절 가능)`,
-          `Live ${tempStr(liveTempStatus.temp)} applied · 30-day average unavailable (you can still adjust)`
+          `실시간 기온 ${tempStr(liveTempStatus.temp)} 적용 완료 · 30일 평균은 받지 못했어요 (${stamp ? stamp + ' 기준 · ' : ''}수동 조절 가능)`,
+          `Live ${tempStr(liveTempStatus.temp)} applied · 30-day average unavailable (${stamp ? 'as of ' + stamp + ' · ' : ''}adjustable)`
         );
       }
     } else if (liveTempStatus.reason === 'denied') {
-      msg = pick('위치 권한이 꺼져 있어요. 직접 슬라이더로 맞춰 주세요.', 'Location permission is off. Please adjust the slider directly.');
+      msg = pick(
+        `${stamp ? stamp + ' 기준 · ' : ''}위치 권한이 꺼져 있어요. 직접 슬라이더로 맞춰 주세요.`,
+        `${stamp ? 'As of ' + stamp + ' · ' : ''}Location permission is off. Please adjust the slider directly.`
+      );
     } else {
-      msg = pick('실시간 기온을 불러오지 못했어요. 직접 슬라이더로 맞춰 주세요.', "Couldn't load the live temperature. Please adjust the slider directly.");
+      msg = pick(
+        `${stamp ? stamp + ' 기준 · ' : ''}실시간 기온을 불러오지 못했어요. 직접 슬라이더로 맞춰 주세요.`,
+        `${stamp ? 'As of ' + stamp + ' · ' : ''}Couldn't load the live temperature. Please adjust the slider directly.`
+      );
     }
     el.hidden = false;
     el.textContent = msg;
@@ -2899,24 +3037,33 @@
       setTempS: 'hvac_set_s'
     };
     Object.entries(DEFAULTS).forEach(([k, v]) => lsSet(keyMap[k] || `hvac_${k}`, v));
+    // Time of day follows the current local clock: 07:00–17:59 is day, otherwise night.
+    const hour = new Date().getHours();
+    state.time = (hour >= 7 && hour < 18) ? 'day' : 'night';
+    lsSet('hvac_time', state.time);
     showToast(pick('기본값으로 되돌렸어요.', 'Reset to defaults.'));
     render();
+    // Immediately re-fetch the live temperature + 30-day average with the current date/time.
+    // If location is denied or offline it falls back to the defaults (2℃) with a guidance message.
+    loadLiveTemperature();
   });
 
   // Live outdoor temperature: geolocation -> Open-Meteo, only when the button is pressed.
   function loadLiveTemperature() {
     if (liveTempStatus.kind === 'loading') return;
     const seq = ++liveTempSeq;
+    const startedAt = Date.now();
     const fail = (reason) => {
       if (seq !== liveTempSeq) return;
-      liveTempStatus = { kind: 'error', temp: null, avg: null, reason };
+      liveTempStatus = { kind: 'error', temp: null, avg: null, reason, at: startedAt };
       renderLiveTempStatus();
+      setPermHelpOpen(true);
     };
     if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
       fail('unavailable');
       return;
     }
-    liveTempStatus = { kind: 'loading', temp: null, avg: null, reason: '' };
+    liveTempStatus = { kind: 'loading', temp: null, avg: null, reason: '', at: startedAt };
     renderLiveTempStatus();
     navigator.geolocation.getCurrentPosition(
       pos => {
@@ -2968,7 +3115,8 @@
             }
             liveTempApplied = true;
             monthlyAvgTemp = avg;
-            liveTempStatus = { kind: 'ok', temp: t, avg: avg, reason: '' };
+            liveTempStatus = { kind: 'ok', temp: t, avg: avg, reason: '', at: Date.now() };
+            setPermHelpOpen(false);
             render();
           })
           .catch(() => {
@@ -2983,6 +3131,23 @@
     );
   }
   document.getElementById('btn-live-temp').addEventListener('click', loadLiveTemperature);
+
+  // Location-permission help: collapsible device guide (auto-opens when permission fails) + retry
+  function setPermHelpOpen(open) {
+    const panel = document.getElementById('perm-help');
+    const toggle = document.getElementById('btn-perm-help');
+    if (!panel) return;
+    panel.hidden = !open;
+    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  document.getElementById('btn-perm-help').addEventListener('click', () => {
+    const panel = document.getElementById('perm-help');
+    setPermHelpOpen(!!(panel && panel.hidden));
+  });
+  document.getElementById('perm-help').addEventListener('click', e => {
+    const t = e.target;
+    if (t && (t.id === 'btn-perm-retry' || (t.closest && t.closest('#btn-perm-retry')))) loadLiveTemperature();
+  });
 
 
   const SHARE_URL = 'https://hamcch-source.github.io/hvac-efficiency-guide/';
