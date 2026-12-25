@@ -1084,9 +1084,9 @@
       </div>
 
       <div class="field" id="field-outtemp">
-        <div class="field-label out-label"><span data-i18n="outTempLabel">현재 외부 기온</span> <span class="field-val" id="val-outtemp">2℃</span></div>
+        <div class="field-label out-label"><span data-i18n="outTempLabel">외부 기온 (직접 선택)</span> <span class="field-val" id="val-outtemp">2℃</span></div>
         <div class="range-ends range-ticks" id="outtemp-ends"><span>-20℃</span><span>0℃</span><span>15℃</span><span>30℃</span><span>50℃</span></div>
-        <input type="range" id="inp-outtemp" min="-20" max="50" step="1" value="2" aria-label="현재 외부 기온" data-i18n-aria="outTempLabel">
+        <input type="range" id="inp-outtemp" min="-20" max="50" step="1" value="2" aria-label="외부 기온 (직접 선택)" data-i18n-aria="outTempLabel">
       </div>
 
       <div class="field" id="field-heat-temp">
@@ -1287,7 +1287,7 @@
       timeLabel: '시간대',
       timeDay: '낮 (해 있을 때)',
       timeNight: '밤 (해 진 뒤)',
-      outTempLabel: '현재 외부 기온',
+      outTempLabel: '외부 기온 (직접 선택)',
       spaceLabel: '공간 종류',
       spaceHome: '가정집 <span class="nowrap">(아파트)</span>',
       spaceHomePlain: '가정집 (아파트)',
@@ -1352,7 +1352,7 @@
       timeLabel: 'Time of day',
       timeDay: 'Day (sun up)',
       timeNight: 'Night (after dark)',
-      outTempLabel: 'Current outdoor temp',
+      outTempLabel: 'Outdoor temp (manual)',
       spaceLabel: 'Space type',
       spaceHome: 'Home <span class="nowrap">(Apt)</span>',
       spaceHomePlain: 'Home (Apt)',
@@ -2799,15 +2799,23 @@
           : ` (${state.boilerMode === 'ondol' ? '온돌 모드' : '실내 모드'})`)
       : '';
     const stModeS = activeSetTempMode();
-    const stLine = stModeS
-      ? (en
-          ? `\n• Set temp: ${stModeS === 'ac' ? 'AC' : stModeS === 'ondol' ? 'Ondol water' : 'Room'} ${tempStr(state[SET_TEMP_CFG[stModeS].key])}`
-          : `\n• 설정 온도: ${stModeS === 'ac' ? '에어컨' : stModeS === 'ondol' ? '난방수' : '실내'} ${tempStr(state[SET_TEMP_CFG[stModeS].key])}`)
-      : '';
+    let stLine = '';
+    if (stModeS) {
+      const curVal = state[SET_TEMP_CFG[stModeS].key];
+      const band = stModeS === 'ac' ? acRecBand() : heatRecBand();
+      const bandStatus = curVal > band.hi
+        ? (en ? ` (above ${tempRangeStr(band.lo, band.hi)} rec.)` : ` (권장 ${band.lo}~${band.hi}℃보다 높음)`)
+        : curVal < band.lo
+          ? (en ? ` (below ${tempRangeStr(band.lo, band.hi)} rec.)` : ` (권장 ${band.lo}~${band.hi}℃보다 낮음)`)
+          : (en ? ` (within ${tempRangeStr(band.lo, band.hi)} rec.)` : ` (권장 ${band.lo}~${band.hi}℃ 안)`);
+      stLine = en
+        ? `\n• Set temp: ${stModeS === 'ac' ? 'AC' : stModeS === 'ondol' ? 'Ondol water' : 'Room'} ${tempStr(curVal)}${bandStatus}`
+        : `\n• 설정 온도: ${stModeS === 'ac' ? '에어컨' : stModeS === 'ondol' ? '난방수' : '실내'} ${tempStr(curVal)}${bandStatus}`;
+    }
     const saveTxt = document.getElementById('hero-save').textContent.replace(/\s+/g, ' ').trim();
     const text = en
       ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Monthly bill (paid) ≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo${stLine}\n• Estimated savings: ${saveTxt}`
-      : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 외기 ${tOut}℃\n• 공간: ${spText} ${areaStr(state.pyeong)} · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비(사용한 요금) ${state.bill}만 원${stLine}\n• 예상 절감: ${saveTxt}`;
+      : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 바깥 기온 ${tempStr(tOut)}\n• 공간: ${spText} ${areaStr(state.pyeong)} · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비(사용한 요금) ${state.bill}만 원${stLine}\n• 예상 절감: ${saveTxt}`;
     return text;
   }
 
