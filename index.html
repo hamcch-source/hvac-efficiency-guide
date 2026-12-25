@@ -1252,7 +1252,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">여름 냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-25 16:58 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-25 21:10 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1400,11 +1400,8 @@
     </section>
 
     <section class="card">
-      <h2 class="card-title"><span data-i18n="suppliesTitle">보강 자재 예시</span> <span class="card-sub" data-i18n="suppliesSub">무료 앱 수익 모델 체험</span></h2>
+      <h2 class="card-title"><span data-i18n="suppliesTitle">보강 자재 예시</span></h2>
       <div class="supply-list" id="supply-list"></div>
-      <p style="margin:12px 0 0;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;" data-i18n-html="suppliesNote">
-        실제 사업에서는 가이드를 <strong>무료</strong>로 주고, 여기서 필요한 저비용 자재 제휴 링크 수수료나 소형 상가 맞춤 진단으로 수익을 냅니다.
-      </p>
     </section>
 
     <div class="cta-row">
@@ -1422,14 +1419,14 @@
       </div>
     </div>
     <p style="margin:2px 4px 0;padding:0 16px;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;" data-i18n-html="privacyNote">
-      본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. '실시간 기온 불러오기' 버튼을 누르거나 초기화할 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온과 최근 30일 평균 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press 'Use live temp' or reset does it send your device's coordinates to Open-Meteo to fetch the current temperature and the recent 30-day average temperature; your location is not stored.
+      본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. '실시간 기온 불러오기' 버튼을 누르거나 초기화할 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온과 최근 30일 평균 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the details you enter only in your browser and never sends them to a server. The current KRW-to-USD exchange rate is fetched to convert amounts into dollars. Your coordinates are sent to Open-Meteo only when you tap "Use live temperature" or "Reset" — to fetch the current temperature and the average temperature over the past 30 days. This tool does not store your location.
     </p>
     <p id="fx-note" hidden style="margin:2px 4px 0;padding:0 16px;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;"></p>
     <p id="disclaimer" style="margin:6px 4px 0;padding:0 16px;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;">
       <span data-disclaimer="ko" style="display:block;">※ 이 진단 결과는 참고용 추정치이며, 실제 건물 구조·노후도·기후·사용 습관 등에 따라 달라질 수 있습니다.</span>
       <span data-disclaimer="en" style="display:block;">※ These results are estimates for reference only and may vary depending on actual building structure, age, local climate, and usage habits.</span>
     </p>
-    <p id="copyright" style="margin:12px 4px 0;padding-bottom:calc(132px + env(safe-area-inset-bottom, 0px));font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;" data-i18n-html="copyright">모든 권리는 저작권자에게 있습니다.<br>© 2026 Goldenpig · All rights reserved.</p>
+    <p id="copyright" style="margin:12px 4px 0;padding-bottom:calc(132px + env(safe-area-inset-bottom, 0px));font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;" data-i18n-html="copyright">모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.</p>
   </div>
 </div>
 
@@ -1525,20 +1522,18 @@
       airflowTitle: '바람길 · 서큘레이터 배치',
       guideTitle: '우선 실천 가이드',
       suppliesTitle: '보강 자재 예시',
-      suppliesSub: '무료 앱 수익 모델 체험',
-      suppliesNote: '실제 사업에서는 가이드를 <strong>무료</strong>로 주고, 여기서 필요한 저비용 자재 제휴 링크 수수료나 소형 상가 맞춤 진단으로 수익을 냅니다.',
       copyBtn: '내 진단 결과 요약 복사하기',
       shareBtn: '공유하기',
       shareAria: '진단 결과 공유하기',
       shareUrlLabel: '공유 주소',
       copyUrlBtn: '주소 복사',
       copyUrlAria: '공유 주소 복사',
-      privacyNote: '본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. \'실시간 기온 불러오기\' 버튼을 누르거나 초기화할 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온과 최근 30일 평균 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press \'Use live temp\' or reset does it send your device\'s coordinates to Open-Meteo to fetch the current temperature and the recent 30-day average temperature; your location is not stored.',
+      privacyNote: '본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. \'실시간 기온 불러오기\' 버튼을 누르거나 초기화할 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온과 최근 30일 평균 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the details you enter only in your browser and never sends them to a server. The current KRW-to-USD exchange rate is fetched to convert amounts into dollars. Your coordinates are sent to Open-Meteo only when you tap "Use live temperature" or "Reset" — to fetch the current temperature and the average temperature over the past 30 days. This tool does not store your location.',
       scrollAria: '화면 이동',
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
-      copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Goldenpig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-25 16:58 KST'
+      copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-25 21:10 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1555,18 +1550,18 @@
       timeDay: 'Day (sun up)',
       timeNight: 'Night (after dark)',
       outTempLabel: 'Outdoor temp',
-      liveTempBtn: '📍 Use live temp',
+      liveTempBtn: '📍 Use live temperature',
       liveTempHint: 'Allow location to auto-fill live & 30-day avg temperature',
-      permHelpBtn: 'How to allow location',
-      permHelpHtml: '<p class="perm-help-title">How to allow location on each device</p><p class="perm-dev-name">📱 Fastest way on Galaxy (Android)</p><ol class="perm-steps"><li>Swipe down from the top and tap <strong>⚙ (Settings)</strong></li><li>Tap <strong>\'Location\'</strong></li><li>Turn on the top switch → return and tap <strong>[Try again]</strong></li></ol><p class="perm-dev-name">🍎 iPhone (fastest in Settings)</p><ol class="perm-steps"><li>Open <strong>\'Settings\'</strong></li><li><strong>\'Privacy & Security\' → \'Location Services\'</strong> ON</li><li><strong>\'Safari Websites\' → \'While Using the App\'</strong> → <strong>[Try again]</strong></li></ol><p class="perm-dev-name">📱 Other Android phones</p><ol class="perm-steps"><li>Swipe down and turn on <strong>\'Location\'</strong> (or <strong>Settings → Location → ON</strong>)</li></ol><p class="perm-dev-name">📱 Android Chrome</p><ol class="perm-steps"><li>Tap the <strong>lock (or ⓘ)</strong> left of the address bar</li><li><strong>Permissions → Location → Allow</strong></li><li>Tap <strong>Try again</strong> at the bottom</li></ol><p class="perm-dev-name">📱 Samsung Internet</p><ol class="perm-steps"><li>Tap the <strong>lock</strong> left of the address bar</li><li><strong>Permissions → Location → Allow</strong> (if not shown: <strong>Settings app → Apps → Samsung Internet → Permissions → Location → Allow</strong>)</li><li>Tap <strong>Try again</strong> at the bottom</li></ol><p class="perm-dev-name">🍎 iPhone Safari</p><ol class="perm-steps"><li><strong>Settings → Privacy & Security → Location Services</strong> on → <strong>Safari Websites → Allow</strong></li><li>Safari address bar <strong>aA → Website Settings → Location → Allow</strong></li><li>Tap <strong>Try again</strong> at the bottom</li></ol><p class="perm-dev-name">🍎 iPhone Chrome</p><ol class="perm-steps"><li><strong>Settings → Privacy & Security → Location Services → Chrome → While Using the App</strong></li><li>Chrome address bar <strong>icon → Settings → Location → Allow</strong></li><li>Tap <strong>Try again</strong> at the bottom</li></ol><p class="perm-dev-name">💻 PC Chrome · Edge</p><ol class="perm-steps"><li>Address bar <strong>lock (or ⓘ) → Site settings</strong></li><li><strong>Location → Allow</strong></li><li>Tap <strong>Try again</strong> at the bottom</li></ol><button type="button" class="perm-retry" id="btn-perm-retry">Try again</button><p class="perm-help-note">※ For security, a web page cannot open your phone settings app directly. Please change it with the steps above.</p>',
+      permHelpBtn: 'How to allow location access',
+      permHelpHtml: '<p class="perm-help-title">How to allow location access, by device</p><p class="perm-dev-name">📱 Galaxy (Android): quickest way</p><ol class="perm-steps"><li>Swipe down from the top and tap <strong>⚙ (Settings)</strong></li><li>Tap <strong>\'Location\'</strong></li><li>Turn on the switch at the top, then come back and tap <strong>"Try again."</strong></li></ol><p class="perm-dev-name">🍎 iPhone: quickest way in Settings</p><ol class="perm-steps"><li>Open <strong>\'Settings\'</strong></li><li><strong>\'Privacy & Security\' → \'Location Services\'</strong> ON</li><li><strong>\'Safari Websites\' → \'While Using the App\'</strong> → tap <strong>"Try again"</strong></li></ol><p class="perm-dev-name">📱 Other Android phones</p><ol class="perm-steps"><li>Swipe down from the top and turn on <strong>\'Location\'</strong> (or <strong>Settings → Location → ON</strong>)</li></ol><p class="perm-dev-name">📱 Android Chrome</p><ol class="perm-steps"><li>Tap the <strong>lock icon</strong> to the left of the address bar</li><li><strong>Permissions → Location → Allow</strong></li><li>Tap <strong>"Try again"</strong> below</li></ol><p class="perm-dev-name">📱 Samsung Internet</p><ol class="perm-steps"><li>Tap the <strong>lock icon</strong> to the left of the address bar</li><li><strong>Permissions → Location → Allow</strong> (if not shown: <strong>Settings app → Apps → Samsung Internet → Permissions → Location → Allow</strong>)</li><li>Tap <strong>"Try again"</strong> below</li></ol><p class="perm-dev-name">🍎 iPhone Safari</p><ol class="perm-steps"><li><strong>Settings → Privacy & Security → Location Services</strong> on → <strong>Safari Websites → Allow</strong></li><li>Safari address bar <strong>aA → Website Settings → Location → Allow</strong></li><li>Tap <strong>"Try again"</strong> below</li></ol><p class="perm-dev-name">🍎 iPhone Chrome</p><ol class="perm-steps"><li><strong>Settings → Privacy & Security → Location Services → Chrome → While Using the App</strong></li><li>Chrome address bar <strong>icon → Settings → Location → Allow</strong></li><li>Tap <strong>"Try again"</strong> below</li></ol><p class="perm-dev-name">💻 Chrome / Edge on a computer</p><ol class="perm-steps"><li><strong>Click the lock icon</strong> in the address bar → <strong>Site settings</strong></li><li><strong>Location → Allow</strong></li><li>Click <strong>"Try again"</strong> below</li></ol><button type="button" class="perm-retry" id="btn-perm-retry">Try again</button><p class="perm-help-note">※ For security reasons, this page can\'t open Settings for you. Please follow the steps above to change the permission.</p>',
       spaceLabel: 'Space type',
       spaceHome: 'Home <span class="nowrap">(Apt)</span>',
       spaceHomePlain: 'Home (Apt)',
-      spaceStudio: 'Studio / officetel',
+      spaceStudio: 'Studio apartment',
       spaceShop: 'Shop / storefront',
       spaceOffice: 'Small office',
       areaLabel: 'Area',
-      dirLabel: 'Main window faces',
+      dirLabel: 'Main windows face',
       dirSouth: 'South',
       dirEast: 'East',
       dirWest: 'West',
@@ -1577,10 +1572,10 @@
       insulMid: 'Fair',
       insulMidSub: 'Older windows',
       insulPoor: 'Poor',
-      insulPoorSub: 'Single pane, drafty',
+      insulPoorSub: 'Single-pane, drafty',
       deviceLabel: 'Main equipment',
       boilerModeLabel: 'Boiler mode',
-      boilerModeHint: '(pick what you use now)',
+      boilerModeHint: '(select your current mode)',
       boilerOndol: 'Ondol mode',
       boilerRoom: 'Room mode',
       setTempRoomLabel: 'Heater / boiler target temp',
@@ -1589,26 +1584,24 @@
       heatHintSummer: 'Applies to winter heating',
       acHintWinter: 'Applies to summer cooling',
       heatHintElectric: 'Timer / backup heating recommended',
-      billLabel: 'Monthly bill (what you paid)',
-      heroLabel: 'Money you can save under these conditions',
-      heroNote: 'Rough estimate · {fx}. Actual savings vary with local temperatures, ceiling height, and usage time.',
+      billLabel: 'Your current monthly bill',
+      heroLabel: 'Estimated savings with these settings',
+      heroNote: 'Rough estimate · {fx}. Actual savings vary with local temperatures, ceiling height, and how long you run your heating or AC.',
       airflowTitle: 'Airflow · Circulator Placement',
       guideTitle: 'Priority Action Guide',
-      suppliesTitle: 'Extra Supplies (Examples)',
-      suppliesSub: 'Demo: free-app revenue model',
-      suppliesNote: 'In a real business, the guide is given away <strong>free</strong>, and revenue comes from affiliate commissions on the low-cost supplies listed here and from tailored audits for small shops.',
-      copyBtn: 'Copy My Diagnosis Summary',
+      suppliesTitle: 'Optional supplies (examples)',
+      copyBtn: 'Copy my diagnosis summary',
       shareBtn: 'Share',
       shareAria: 'Share diagnosis results',
       shareUrlLabel: 'Share link',
       copyUrlBtn: 'Copy link',
       copyUrlAria: 'Copy share link',
-      privacyNote: 'This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press \'Use live temp\' or reset does it send your device\'s coordinates to Open-Meteo to fetch the current temperature and the recent 30-day average temperature; your location is not stored.',
+      privacyNote: 'This free web tool stores the details you enter only in your browser and never sends them to a server. The current KRW-to-USD exchange rate is fetched to convert amounts into dollars. Your coordinates are sent to Open-Meteo only when you tap "Use live temperature" or "Reset" — to fetch the current temperature and the average temperature over the past 30 days. This tool does not store your location.',
       scrollAria: 'Page scroll',
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
-      copyright: '© 2026 Goldenpig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-25 16:58 KST'
+      copyright: '© 2026 Golden Pig · All rights reserved.',
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-25 21:10 KST'
     }
   };
 
@@ -1631,9 +1624,9 @@
   function fxUsd(manwon) { return Math.round(manwon * fx.usdPer10k); }
   function fxNoteText() {
     if (fx.live) {
-      return 'Live rate ≈ $' + fx.usdPer10k.toFixed(2) + ' per ₩10,000 (updated ' + fx.rateDate + ' · source: Frankfurter/ECB)';
+      return 'Exchange rate: ₩10,000 ≈ $' + fx.usdPer10k.toFixed(2) + ' (updated ' + fx.rateDate + ' · source: Frankfurter/ECB)';
     }
-    return 'Approx. rate: ₩10,000 ≈ $' + FX_FALLBACK_USD_PER_10K;
+    return 'Exchange rate: ₩10,000 ≈ $' + FX_FALLBACK_USD_PER_10K + ' (approx.)';
   }
   function applyFx() {
     const t = (I18N[lang] && I18N[lang].heroNote) || '';
@@ -1910,8 +1903,8 @@
       'nightElectric': '취침 시 타이머 필수 · 화재 주의'
     },
     en: {
-      'ondol-mild': 'Mild day · standard water temp',
-      'ondol-normal': 'Standard water temp',
+      'ondol-mild': 'Mild day · standard setting',
+      'ondol-normal': 'Standard setting',
       'ondol-cold': 'Cold day · a bit higher for margin',
       'ondol-severe': 'Bitter cold · watch for frozen pipes & overheating',
       'room-mild': 'Mild day · standard indoor temp',
@@ -1921,11 +1914,11 @@
       'electric': 'Backup heat · use a timer',
       'electric-severe': 'Bitter cold · backup heat & timer',
       'ac-cool': 'Mild day · ventilate with AC',
-      'ac-normal': 'Standard saving setting',
+      'ac-normal': 'Energy-saving setting',
       'ac-hot': 'Heatwave · smaller gap + fan',
       'ac-heatwave': 'Extreme heatwave · avoid cold shock + fan & curtains',
       'ac-fixed': 'Blast on high, then switch to a fan',
-      'nightOndol': ' · night +2°F',
+      'nightOndol': ' · +2°F at night',
       'nightRoom': ' · sleep -2°F',
       'nightAc': ' · sleep +2°F',
       'nightElectric': 'Bedtime timer required · fire safety'
@@ -2037,7 +2030,7 @@
         items.push({
           id: 'wt_night_mild',
           title: en
-            ? `Night (${tStr}): close curtains at sunset, lower sleep temp by 2–4°F`
+            ? `Night (${tStr}): close curtains at sunset, lower the nighttime temperature by 2–4°F`
             : `밤(${tStr}): 해 지자마자 커튼 닫고 취침 온도 1~2℃ 낮추기`,
           desc: pick(
             '유리창으로 빠져나가는 복사냉기를 막아 밤새 보일러 켜지는 횟수를 줄입니다.',
@@ -2107,17 +2100,17 @@
         desc: isW
           ? pick(
               '단창·외풍으로 열 손실이 커서 지금 조건에선 절감 효과가 낮아요. 문풍지·단열 뽁뽁이로 틈새부터 보강하면 효과가 확 올라갑니다.',
-              'With single glazing and drafts, heat loss is large, so the saving is low under these conditions. Start by sealing gaps with weatherstripping and insulating film to raise it fast.')
+              'Poor insulation. With single glazing and drafts, heat loss is large, so the saving is low under these conditions. Start by sealing gaps with weatherstripping and insulating film to raise it fast.')
           : pick(
               '단창·노후 창으로 열기가 쉽게 들어와 절감 효과가 낮아요. 열차단 필름·암막 커튼부터 보강하면 냉방 부담이 크게 줄어요.',
-              'Single glazing lets heat in easily, so the saving is low. Start with heat-blocking film and blackout curtains to cut the cooling load.'),
+              'Poor insulation. Single glazing lets heat in easily, so the saving is low. Start with heat-blocking film and blackout curtains to cut the cooling load.'),
         save: Math.max(0.05, b * rate)
       });
     } else if (state.insul === 'mid') {
       items.push({
         id: isW ? 'w_seal' : 's_blind',
         title: isW
-          ? pick('오래된 창문 틈새 실리콘·하단 패드 보강', 'Re-seal old window gaps with silicone and bottom pads')
+          ? pick('오래된 창문 틈새 실리콘·하단 패드 보강', 'Reseal old window gaps with silicone sealant and add draft stoppers')
           : pick('햇빛 드는 시간 블라인드 45° 차단', 'Tilt blinds to 45° during sunny hours'),
         desc: isW
           ? pick(
@@ -2137,10 +2130,10 @@
         desc: isW
           ? pick(
               '이중창·단열이 잘 돼 있어 열 손실(냉기 누수)이 적고 절감 효과가 가장 큽니다. 잦은 환기보다 한낮에 10분 이내로 짧게 열고 바로 닫는 게 열 손실이 가장 적어요.',
-              'Double-glazed and well insulated, so heat loss (cold-air leaks) is small and the saving is the largest. A short 10-minute mid-day airing, closed right away, loses the least heat.')
+              'Good insulation. Double-glazed and well insulated, so heat loss (cold-air leaks) is small and the saving is the largest. A short 10-minute mid-day airing, closed right away, loses the least heat.')
           : pick(
               '이중창·단열이 잘 돼 있어 열 손실(냉기 누수)이 적고 절감 효과가 가장 큽니다. 에어컨 켜기 전 5분만 짧게 맞통풍해 뜨거운 공기를 빼면 초기 전력 피크가 크게 줄어요.',
-              'Double-glazed and well insulated, so heat loss (cold-air leaks) is small and the saving is the largest. A short 5-minute cross-ventilation before turning on the AC cuts the initial power spike.'),
+              'Good insulation. Double-glazed and well insulated, so heat loss (cold-air leaks) is small and the saving is the largest. A short 5-minute cross-ventilation before turning on the AC cuts the initial power spike.'),
         save: Math.max(0.05, b * (isW ? 0.11 : 0.09))
       });
     }
@@ -2185,7 +2178,7 @@
         desc: isW
           ? pick(
               '습도가 10%만 올라가도 공기가 열을 더 잘 머금어 1~2℃ 낮게 틀어도 따뜻합니다.',
-              'Raising humidity by just 10% helps air hold heat, so you can set the heater 2–4°F lower and still feel warm.')
+              'Raising humidity by just 10% helps the air retain heat, so you can lower the heater setting by 2–4°F and still feel warm.')
           : pick(
               '바람이 피부에 닿으면 체감 온도가 2℃가량 내려가 설정 온도를 올릴 수 있어요.',
               'Air moving across your skin makes it feel about 4°F cooler, so you can raise the thermostat setting.'),
@@ -2197,7 +2190,7 @@
     items.push({
       id: isW ? 'w_circ' : 's_circ',
       title: isW
-        ? pick('서큘레이터를 천장(45~90°)으로 띄우기', 'Aim the circulator toward the ceiling (45–90°)')
+        ? pick('서큘레이터를 천장(45~90°)으로 띄우기', 'Aim the air circulator fan toward the ceiling (45–90°)')
         : pick('서큘레이터로 찬 공기 대각선 순환', 'Circulate cool air diagonally with a circulator'),
       desc: isW
         ? pick(
@@ -2249,7 +2242,7 @@
                   `With good insulation and few drafts, mount the thermostat on an interior wall away from drafts and sunlight, and hold ${rbRTxt}.`)
               : pick(
                   "단열이 약한 주택(특히 단독주택)은 실내 센서가 찬 바람을 읽어 보일러가 계속 돕니다. 위에서 '온돌 모드'를 눌러 비교해 보세요.",
-                  'In drafty/poorly insulated homes (especially detached houses), cold drafts trick the room sensor into running nonstop. Tap \'Ondol mode\' above to compare.'),
+                  'In drafty/poorly insulated homes (especially detached houses), cold drafts can make the boiler run nonstop. Tap \'Ondol mode\' above to compare.'),
             save: insulGood
               ? Math.max(0.4, b * 0.07)
               : Math.max(0.2, b * (state.insul === 'poor' ? 0.04 : 0.045))
@@ -2426,9 +2419,9 @@
       south: {
         rate: 0.05,
         titleKo: '남향 창문: 겨울 햇볕이 가장 잘 들어 난방비 절감 최고',
-        titleEn: 'South-facing window: winter sun pours in — biggest heating saving',
+        titleEn: 'South-facing window: winter sun pours in — your biggest opportunity to save on heating',
         descKo: '낮에는 커튼을 활짝 열어 햇볕을 들이고, 해가 지면 바로 닫아 밤 복사냉기를 막으세요.',
-        descEn: 'Open the curtains wide during the day to let the sun in, then close them at sunset to block overnight radiant chill.'
+        descEn: 'Open the curtains wide during the day to let the sun in, then close them at sunset to reduce heat loss through the windows overnight.'
       },
       east: {
         rate: 0.035,
@@ -2574,13 +2567,13 @@
     const isW = state.season === 'winter';
     const en = isEn();
     const items = isW ? [
-      en ? { icon: '🪟', name: 'Insulating film & weatherstripping', sub: '≈ $7–14 · Blocks window heat loss' }
+      en ? { icon: '🪟', name: 'Insulating film & weatherstripping', sub: '≈ $7–14 · Reduces heat loss through windows' }
          : { icon: '🪟', name: '단열 뽁뽁이·문풍지', sub: '약 1~2만 원 · 창틀 열손실 차단' },
-      en ? { icon: '🌀', name: 'Quiet circulator fan', sub: '≈ $21–42 · Circulates air up and down' }
+      en ? { icon: '🌀', name: 'Quiet circulator fan', sub: '≈ $21–42 · Circulates air between the floor and ceiling' }
          : { icon: '🌀', name: '저소음 서큘레이터', sub: '약 3~6만 원 · 상하 공기 순환' },
-      en ? { icon: '🌡️', name: 'Digital thermo-hygrometer', sub: '≈ $7–13 · Check indoor humidity' }
+      en ? { icon: '🌡️', name: 'Digital thermometer-hygrometer', sub: '≈ $7–13 · Monitors indoor temperature and humidity' }
          : { icon: '🌡️', name: '디지털 온습도계', sub: '약 1만 원대 · 적정 습도 확인' },
-      en ? { icon: '⏱️', name: 'Energy timer plug', sub: '≈ $7–14 · Cuts standby power' }
+      en ? { icon: '⏱️', name: 'Timer plug', sub: '≈ $7–14 · Reduces standby power use' }
          : { icon: '⏱️', name: '에너지 타이머 플러그', sub: '약 1~2만 원 · 대기전력 차단' }
     ] : [
       en ? { icon: '🪟', name: 'Heat-blocking window film', sub: '≈ $7–21 · Blocks direct sunlight' }
@@ -2607,8 +2600,8 @@
     wrap.querySelectorAll('.supply-item').forEach(btn => {
       btn.addEventListener('click', () => {
         showToast(en
-          ? `Coming soon: an affiliate link for '${btn.dataset.supply}' can go here.`
-          : `준비 중: '${btn.dataset.supply}' 제휴 링크를 이 자리에 연결할 수 있어요.`);
+          ? `Example item only — no purchase link for '${btn.dataset.supply}'.`
+          : `예시로 든 품목이에요. '${btn.dataset.supply}' 구매 링크는 없어요.`);
       });
     });
   }
@@ -2636,6 +2629,7 @@
     koBtn.setAttribute('aria-pressed', String(lang === 'ko'));
     enBtn.setAttribute('aria-pressed', String(lang === 'en'));
     document.querySelectorAll('#disclaimer [data-disclaimer]').forEach(el => {
+      el.style.display = (lang === 'en' && el.dataset.disclaimer !== 'en') ? 'none' : 'block';
       el.style.opacity = '1';
     });
     applyFx();
@@ -2831,17 +2825,17 @@
     document.getElementById('hero-save').innerHTML = en
       ? `≈ $${fxUsd(estSave).toLocaleString('en-US')}<span>/mo</span>`
       : `약 ${estSave.toFixed(1)}<span>만 원/월</span>`;
-    document.getElementById('hero-pct').textContent = en ? `≈ ${pct}% saved` : `약 ${pct}% 절감`;
+    document.getElementById('hero-pct').textContent = en ? `Save about ${pct}%` : `약 ${pct}% 절감`;
     document.getElementById('hero-bar').style.width = `${Math.min(100, pct * 2)}%`;
     document.getElementById('hero-annual').textContent = en
       ? `≈ $${fxUsd(estSave * 6).toLocaleString('en-US')} saved over 6 months`
       : `6개월 기준 약 ${(estSave * 6).toFixed(0)}만 원 절약`;
     document.getElementById('hero-basis').textContent = monthlyAvgTemp !== null
       ? (en
-          ? `Estimate based on 30-day avg ${tempStr(monthlyAvgTemp)} (actual savings may vary)`
+          ? `Based on the past 30-day average of ${tempStr(monthlyAvgTemp)} (actual savings may vary)`
           : `최근 30일 평균 ${tempStr(monthlyAvgTemp)} 기준 참고용 추정치 (실제 절감액은 다를 수 있음)`)
       : (en
-          ? 'Estimate from entered temp (actual savings may vary)'
+          ? 'Based on the temperatures you entered (actual savings may vary)'
           : '입력 기온 기준 참고용 추정치 (실제 절감액은 다를 수 있음)');
 
     const tOut = curOutTemp();
@@ -2903,7 +2897,7 @@
 
     const cappedDoneSave = Math.min(doneSave, maxCap);
     document.getElementById('hero-checked').textContent = en
-      ? `Checked ${doneCount}/${items.length}`
+      ? `${doneCount} of ${items.length} checked`
       : `체크 완료 ${doneCount}/${items.length}건`;
     document.getElementById('chk-sum').textContent = doneCount > 0
       ? (en
@@ -3238,7 +3232,7 @@
     }
     const saveTxt = document.getElementById('hero-save').textContent.replace(/\s+/g, ' ').trim();
     const text = en
-      ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}${liveTag}${liveLine}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Monthly bill (paid) ≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo${stLine}\n• Estimated savings: ${saveTxt}`
+      ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}${liveTag}${liveLine}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Current monthly bill ≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo${stLine}\n• Estimated savings: ${saveTxt}`
       : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 바깥 기온 ${tempStr(tOut)}${liveTag}${liveLine}\n• 공간: ${spText} ${areaStr(state.pyeong)} · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비(사용한 요금) ${state.bill}만 원${stLine}\n• 예상 절감: ${saveTxt}`;
     return text;
   }
