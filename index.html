@@ -628,6 +628,49 @@
   .range-ends.range-ticks span:nth-child(3) { left: 50%; }
   .range-ends.range-ticks span:nth-child(4) { left: calc(71.4286% - 7.2857px); }
   .range-ends.range-ticks span:nth-child(5) { left: calc(100% - 17px); }
+  /* Live outdoor temperature button: manual, on-demand fetch only (high contrast, large touch target) */
+  .live-temp-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    margin: 0 0 8px;
+    padding: 10px 14px;
+    border: 2px solid #163E73;
+    border-radius: 14px;
+    background: #1E5AA8;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.25;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 120ms ease-out, background-color 120ms ease-out;
+  }
+  .live-temp-btn:hover { background: #184D8E; }
+  .live-temp-btn:active { transform: scale(.98); }
+  .live-temp-btn:focus-visible { outline: 3px solid #1F2937; outline-offset: 2px; }
+  .live-temp-btn[disabled] { opacity: .72; cursor: progress; }
+  .live-temp-status {
+    margin: -2px 0 8px;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: var(--text);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .live-temp-status[hidden] { display: none; }
+  .live-temp-status.is-error { color: var(--red); }
+  @media (prefers-color-scheme: dark) {
+    .live-temp-btn { background: #2E6CC0; border-color: #FFFFFF; }
+    .live-temp-btn:hover { background: #3A7BD2; }
+    .live-temp-btn:focus-visible { outline-color: #FFFFFF; }
+  }
   /* Recommended setpoint band: green badge + one-line note above the slider */
   .rec-row {
     display: flex;
@@ -1084,9 +1127,11 @@
       </div>
 
       <div class="field" id="field-outtemp">
-        <div class="field-label out-label"><span data-i18n="outTempLabel">외부 기온 (직접 선택)</span> <span class="field-val" id="val-outtemp">2℃</span></div>
+        <div class="field-label out-label"><span data-i18n="outTempLabel">외부 기온</span> <span class="field-val" id="val-outtemp">2℃</span></div>
+        <button type="button" class="live-temp-btn" id="btn-live-temp" data-i18n="liveTempBtn">📍 실시간 기온 불러오기</button>
+        <p class="live-temp-status" id="live-temp-status" role="status" aria-live="polite" hidden></p>
         <div class="range-ends range-ticks" id="outtemp-ends"><span>-20℃</span><span>0℃</span><span>15℃</span><span>30℃</span><span>50℃</span></div>
-        <input type="range" id="inp-outtemp" min="-20" max="50" step="1" value="2" aria-label="외부 기온 (직접 선택)" data-i18n-aria="outTempLabel">
+        <input type="range" id="inp-outtemp" min="-20" max="50" step="1" value="2" aria-label="외부 기온" data-i18n-aria="outTempLabel">
       </div>
 
       <div class="field" id="field-heat-temp">
@@ -1225,7 +1270,7 @@
       </div>
     </div>
     <p style="margin:2px 4px 0;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;" data-i18n-html="privacyNote">
-      본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에만 공개 환율 숫자(KRW→USD)를 조회합니다.<br>This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Only public exchange-rate numbers (KRW→USD) are fetched for English currency estimates.
+      본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에만 공개 환율 숫자(KRW→USD)를 조회합니다. '실시간 기온 불러오기' 버튼을 눌렀을 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Only public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press 'Use live temp' does it send your device's coordinates to Open-Meteo to fetch the current temperature; your location is not stored.
     </p>
     <p id="fx-note" hidden style="margin:2px 4px 0;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;"></p>
     <p id="disclaimer" style="margin:6px 4px 0;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;">
@@ -1287,7 +1332,8 @@
       timeLabel: '시간대',
       timeDay: '낮 (해 있을 때)',
       timeNight: '밤 (해 진 뒤)',
-      outTempLabel: '외부 기온 (직접 선택)',
+      outTempLabel: '외부 기온',
+      liveTempBtn: '📍 실시간 기온 불러오기',
       spaceLabel: '공간 종류',
       spaceHome: '가정집 <span class="nowrap">(아파트)</span>',
       spaceHomePlain: '가정집 (아파트)',
@@ -1332,7 +1378,7 @@
       shareUrlLabel: '공유 주소',
       copyUrlBtn: '주소 복사',
       copyUrlAria: '공유 주소 복사',
-      privacyNote: '본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에만 공개 환율 숫자(KRW→USD)를 조회합니다.<br>This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Only public exchange-rate numbers (KRW→USD) are fetched for English currency estimates.',
+      privacyNote: '본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에만 공개 환율 숫자(KRW→USD)를 조회합니다. \'실시간 기온 불러오기\' 버튼을 눌렀을 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Only public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press \'Use live temp\' does it send your device\'s coordinates to Open-Meteo to fetch the current temperature; your location is not stored.',
       scrollAria: '화면 이동',
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
@@ -1352,7 +1398,8 @@
       timeLabel: 'Time of day',
       timeDay: 'Day (sun up)',
       timeNight: 'Night (after dark)',
-      outTempLabel: 'Outdoor temp (manual)',
+      outTempLabel: 'Outdoor temp',
+      liveTempBtn: '📍 Use live temp',
       spaceLabel: 'Space type',
       spaceHome: 'Home <span class="nowrap">(Apt)</span>',
       spaceHomePlain: 'Home (Apt)',
@@ -1397,7 +1444,7 @@
       shareUrlLabel: 'Share link',
       copyUrlBtn: 'Copy link',
       copyUrlAria: 'Copy share link',
-      privacyNote: 'This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Only public exchange-rate numbers (KRW→USD) are fetched for English currency estimates.',
+      privacyNote: 'This free web tool stores the building conditions you enter only inside your browser (on this device) and never sends them outside. Only public exchange-rate numbers (KRW→USD) are fetched for English currency estimates. Only when you press \'Use live temp\' does it send your device\'s coordinates to Open-Meteo to fetch the current temperature; your location is not stored.',
       scrollAria: 'Page scroll',
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
@@ -1525,6 +1572,10 @@
   state.setTempWRoom = Math.max(16, Math.min(28, state.setTempWRoom));
   state.setTempWOndol = Math.max(40, Math.min(75, state.setTempWOndol));
   state.setTempS = Math.max(18, Math.min(32, state.setTempS));
+  // Live outdoor temperature: applied only when the user presses the button (session only).
+  let liveTempApplied = false;
+  let liveTempStatus = { kind: 'idle', temp: null, reason: '' };
+  let liveTempSeq = 0;
   function curOutTemp() {
     return state.season === 'winter' ? state.outTempW : state.outTempS;
   }
@@ -2407,6 +2458,39 @@
     applyFx();
   }
 
+  function renderLiveTempStatus() {
+    const el = document.getElementById('live-temp-status');
+    const btn = document.getElementById('btn-live-temp');
+    const kind = liveTempStatus.kind;
+    if (btn) {
+      btn.disabled = kind === 'loading';
+      btn.setAttribute('aria-busy', kind === 'loading' ? 'true' : 'false');
+    }
+    if (!el) return;
+    if (kind === 'idle') {
+      el.hidden = true;
+      el.textContent = '';
+      el.classList.remove('is-error');
+      return;
+    }
+    let msg;
+    if (kind === 'loading') {
+      msg = pick('현재 위치로 실시간 기온을 불러오는 중…', 'Getting the live temperature for your location…');
+    } else if (kind === 'ok') {
+      msg = pick(
+        `실시간 기온 ${tempStr(liveTempStatus.temp)} 적용 완료 (수동 조절 가능)`,
+        `Live temp ${tempStr(liveTempStatus.temp)} applied (you can still adjust)`
+      );
+    } else if (liveTempStatus.reason === 'denied') {
+      msg = pick('위치 권한이 꺼져 있어요. 직접 슬라이더로 맞춰 주세요.', 'Location permission is off. Please adjust the slider directly.');
+    } else {
+      msg = pick('실시간 기온을 불러오지 못했어요. 직접 슬라이더로 맞춰 주세요.', "Couldn't load the live temperature. Please adjust the slider directly.");
+    }
+    el.hidden = false;
+    el.textContent = msg;
+    el.classList.toggle('is-error', kind === 'error');
+  }
+
   function render() {
     ensureValidDevice();
     const en = isEn();
@@ -2507,6 +2591,7 @@
     else if (curT >= 38) tTag = pick(' (극폭염)', ' (extreme heatwave)');
     else if (curT >= 33) tTag = pick(' (폭염)', ' (heatwave)');
     document.getElementById('val-outtemp').textContent = `${tempStr(curT)}${tTag}`;
+    renderLiveTempStatus();
 
     // Ranges
     document.getElementById('inp-pyeong').value = state.pyeong;
@@ -2624,6 +2709,11 @@
 
   // Bind season
   document.getElementById('btn-winter').addEventListener('click', () => {
+    if (state.season !== 'winter') {
+      liveTempApplied = false;
+      liveTempStatus = { kind: 'idle', temp: null, reason: '' };
+      liveTempSeq++;
+    }
     state.season = 'winter';
     lsSet('hvac_season', 'winter');
     ensureValidDevice();
@@ -2631,6 +2721,11 @@
     render();
   });
   document.getElementById('btn-summer').addEventListener('click', () => {
+    if (state.season !== 'summer') {
+      liveTempApplied = false;
+      liveTempStatus = { kind: 'idle', temp: null, reason: '' };
+      liveTempSeq++;
+    }
     state.season = 'summer';
     lsSet('hvac_season', 'summer');
     ensureValidDevice();
@@ -2668,6 +2763,10 @@
   });
   document.getElementById('inp-outtemp').addEventListener('input', e => {
     const val = Number(e.target.value);
+    // Manual slider change: the value is no longer the fetched live temperature.
+    liveTempApplied = false;
+    liveTempSeq++;
+    if (liveTempStatus.kind !== 'idle') liveTempStatus = { kind: 'idle', temp: null, reason: '' };
     if (state.season === 'winter') {
       state.outTempW = val;
       lsSet('hvac_outtemp_w', val);
@@ -2703,6 +2802,9 @@
 
   // Reset
   document.getElementById('btn-reset').addEventListener('click', () => {
+    liveTempApplied = false;
+    liveTempStatus = { kind: 'idle', temp: null, reason: '' };
+    liveTempSeq++;
     state = {
       season: DEFAULTS.season,
       time: DEFAULTS.time,
@@ -2731,6 +2833,68 @@
     showToast(pick('기본값으로 되돌렸어요.', 'Reset to defaults.'));
     render();
   });
+
+  // Live outdoor temperature: geolocation -> Open-Meteo, only when the button is pressed.
+  function loadLiveTemperature() {
+    if (liveTempStatus.kind === 'loading') return;
+    const seq = ++liveTempSeq;
+    const fail = (reason) => {
+      if (seq !== liveTempSeq) return;
+      liveTempStatus = { kind: 'error', temp: null, reason };
+      renderLiveTempStatus();
+    };
+    if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
+      fail('unavailable');
+      return;
+    }
+    liveTempStatus = { kind: 'loading', temp: null, reason: '' };
+    renderLiveTempStatus();
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        if (seq !== liveTempSeq) return;
+        const lat = pos && pos.coords ? pos.coords.latitude : NaN;
+        const lon = pos && pos.coords ? pos.coords.longitude : NaN;
+        if (!isFinite(lat) || !isFinite(lon) || typeof fetch !== 'function') {
+          fail('unavailable');
+          return;
+        }
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 8000) : null;
+        fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&timezone=auto`, ctrl ? { signal: ctrl.signal } : undefined)
+          .then(res => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(data => {
+            if (timer) clearTimeout(timer);
+            if (seq !== liveTempSeq) return;
+            const tv = data && data.current ? data.current.temperature_2m : null;
+            const raw = (tv === null || tv === undefined || tv === '') ? NaN : Number(tv);
+            if (!isFinite(raw)) throw new Error('bad temperature');
+            const t = Math.max(-20, Math.min(50, Math.round(raw)));
+            if (state.season === 'winter') {
+              state.outTempW = t;
+              lsSet('hvac_outtemp_w', t);
+            } else {
+              state.outTempS = t;
+              lsSet('hvac_outtemp_s', t);
+            }
+            liveTempApplied = true;
+            liveTempStatus = { kind: 'ok', temp: t, reason: '' };
+            render();
+          })
+          .catch(() => {
+            if (timer) clearTimeout(timer);
+            fail('unavailable');
+          });
+      },
+      err => {
+        fail(err && err.code === 1 ? 'denied' : 'unavailable');
+      },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+    );
+  }
+  document.getElementById('btn-live-temp').addEventListener('click', loadLiveTemperature);
 
 
   const SHARE_URL = 'https://hamcch-source.github.io/hvac-efficiency-guide/';
@@ -2779,6 +2943,7 @@
   function buildSummaryText() {
     const en = isEn();
     const tOut = curOutTemp();
+    const liveTag = liveTempApplied ? (en ? ' (live)' : ' (실시간)') : '';
     const sText = en
       ? (state.season === 'winter' ? 'Winter heating' : 'Summer cooling')
       : (state.season === 'winter' ? '겨울 난방' : '여름 냉방');
@@ -2814,8 +2979,8 @@
     }
     const saveTxt = document.getElementById('hero-save').textContent.replace(/\s+/g, ' ').trim();
     const text = en
-      ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Monthly bill (paid) ≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo${stLine}\n• Estimated savings: ${saveTxt}`
-      : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 바깥 기온 ${tempStr(tOut)}\n• 공간: ${spText} ${areaStr(state.pyeong)} · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비(사용한 요금) ${state.bill}만 원${stLine}\n• 예상 절감: ${saveTxt}`;
+      ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}${liveTag}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Monthly bill (paid) ≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo${stLine}\n• Estimated savings: ${saveTxt}`
+      : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 바깥 기온 ${tempStr(tOut)}${liveTag}\n• 공간: ${spText} ${areaStr(state.pyeong)} · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비(사용한 요금) ${state.bill}만 원${stLine}\n• 예상 절감: ${saveTxt}`;
     return text;
   }
 
