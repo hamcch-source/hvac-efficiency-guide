@@ -948,9 +948,10 @@
     justify-content: center;
     cursor: pointer;
     box-shadow: 0 3px 10px rgb(0 0 0 / .22);
-    touch-action: manipulation;
+    touch-action: none;
     -webkit-user-select: none;
     user-select: none;
+    -webkit-touch-callout: none;
   }
   .scroll-fab button:active { transform: scale(.95); }
   @media (prefers-color-scheme: dark) {
@@ -3126,17 +3127,94 @@
     }
   });
 
-  // Floating ▲ / ▼ buttons: scroll about 70% of a screen smoothly
-  function scrollByScreen(dir) {
-    const delta = Math.round(window.innerHeight * 0.7) * dir;
-    try {
-      window.scrollBy({ top: delta, behavior: 'smooth' });
-    } catch (e) {
-      window.scrollBy(0, delta);
+  // Floating ▲ / ▼ buttons: a quick tap glides a little (28% of the screen);
+  // holding the button scrolls smoothly every frame until released or an edge is reached.
+  (function initQuickScroll() {
+    const HOLD_DELAY = 180;   // ms to wait before a press becomes hold-to-scroll
+    const SPEED = 7;          // px per 16ms (~437px/s)
+    const TAP_RATIO = 0.28;   // one tap = 28% of the visible height
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const atEdge = (dir) => dir > 0 ? window.scrollY >= maxScroll() - 0.5 : window.scrollY <= 0.5;
+
+    function glide(dir) {
+      if (atEdge(dir)) return;
+      const delta = dir * Math.round(window.innerHeight * TAP_RATIO);
+      try {
+        window.scrollBy({ top: delta, behavior: reduce ? 'auto' : 'smooth' });
+      } catch (e) {
+        window.scrollBy(0, delta);
+      }
     }
-  }
-  document.getElementById('btn-scroll-up').addEventListener('click', () => scrollByScreen(-1));
-  document.getElementById('btn-scroll-down').addEventListener('click', () => scrollByScreen(1));
+
+    [['btn-scroll-up', -1], ['btn-scroll-down', 1]].forEach(([id, dir]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      let pointerId = null, holdTimer = null, rafId = null, lastTs = 0, acc = 0, holding = false, lastPointerAt = 0;
+
+      function stop() {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+        holding = false;
+        lastTs = 0;
+        acc = 0;
+      }
+      function tick(ts) {
+        rafId = null;
+        if (!holding) return;
+        if (atEdge(dir)) { stop(); pointerId = null; return; }
+        if (lastTs) {
+          const dt = Math.min(ts - lastTs, 48);
+          acc += dir * SPEED * (dt / 16);
+          const move = acc > 0 ? Math.floor(acc) : Math.ceil(acc);
+          if (move !== 0) {
+            window.scrollBy(0, move);
+            acc -= move;
+          }
+        }
+        lastTs = ts;
+        if (holding && !atEdge(dir)) rafId = requestAnimationFrame(tick);
+        else if (holding) { stop(); pointerId = null; }
+      }
+      function beginHold() {
+        holdTimer = null;
+        if (atEdge(dir)) return;
+        holding = true;
+        lastTs = 0;
+        acc = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+      function endPointer(e) {
+        if (pointerId === null) return;
+        if (e && e.pointerId !== undefined && e.pointerId !== pointerId) return;
+        const wasHolding = holding;
+        const hadTimer = holdTimer !== null;
+        lastPointerAt = Date.now();
+        stop();
+        pointerId = null;
+        if (!wasHolding && hadTimer && (!e || e.type === 'pointerup')) glide(dir);
+      }
+      el.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (pointerId !== null) return;
+        lastPointerAt = Date.now();
+        if (e.cancelable) e.preventDefault();
+        stop();
+        pointerId = e.pointerId;
+        holdTimer = setTimeout(beginHold, HOLD_DELAY);
+      });
+      el.addEventListener('pointerleave', endPointer);
+      window.addEventListener('pointerup', endPointer);
+      window.addEventListener('pointercancel', endPointer);
+      window.addEventListener('blur', () => { stop(); pointerId = null; });
+      el.addEventListener('contextmenu', (e) => e.preventDefault());
+      // Pointer taps are handled on pointerup; this covers keyboard activation.
+      el.addEventListener('click', (e) => {
+        if (e.detail !== 0 && Date.now() - lastPointerAt < 700) return;
+        glide(dir);
+      });
+    });
+  })();
 
   if (window.matchMedia) {
     const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
