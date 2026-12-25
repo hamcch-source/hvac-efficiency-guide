@@ -1269,7 +1269,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 08:34 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 08:36 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1550,7 +1550,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 08:34 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 08:36 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1618,7 +1618,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 08:34 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 08:36 KST'
     }
   };
 
@@ -2580,9 +2580,19 @@
       </defs>
       <!-- room floor & walls -->
       <rect x="20" y="18" width="320" height="136" rx="14" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="2"/>
-      <!-- window on top wall -->
-      <rect x="112" y="14" width="136" height="9" rx="4" fill="${winColor}"/>
-      <text x="180" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${winLabel}</text>
+      <!-- window on top wall: architectural plan symbol (sliding double-sash) -->
+      <g class="plan-window">
+        <rect x="72" y="11" width="216" height="14" rx="1.5" fill="${winColor}" opacity="0.13"/>
+        <line x1="72" y1="11" x2="288" y2="11" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.6"/>
+        <line x1="72" y1="25" x2="288" y2="25" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.6"/>
+        <line x1="72" y1="8.5" x2="72" y2="27.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="288" y1="8.5" x2="288" y2="27.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="78" y1="15.6" x2="188" y2="15.6" stroke="${winColor}" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="172" y1="20.4" x2="282" y2="20.4" stroke="${winColor}" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="188" y1="12.6" x2="188" y2="18.4" stroke="${winColor}" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="172" y1="17.6" x2="172" y2="23.4" stroke="${winColor}" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <text x="180" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${winLabel}</text>
 
       <!-- HVAC unit left -->
       <rect x="36" y="66" width="54" height="32" rx="8" fill="${airColor}" opacity="0.16" stroke="${airColor}" stroke-width="1.8"/>
