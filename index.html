@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>냉난방 효율 진단기 (HVAC Efficiency Checker)</title>
-<meta name="description" content="건물 구조·단열·바깥 기온에 맞춰 난방비·냉방비 절약 방법을 무료로 진단하는 한/영 웹 도구입니다. Free bilingual energy-saving checker." />
+<meta name="description" content="건물 구조·단열·외부 기온에 맞춰 난방비·냉방비 절약 방법을 무료로 진단하는 한/영 웹 도구입니다. Free bilingual energy-saving checker." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://hamcch-source.github.io/hvac-efficiency-guide/" />
 <meta property="og:title" content="냉난방 효율 진단기 (HVAC Efficiency Checker)" />
@@ -667,9 +667,9 @@
     color: var(--text);
     margin: 2px 0 2px;
   }
-  /* Outdoor temperature scale: each label sits on the real slider value (centre of the 34px thumb).
-     Range -20..50℃ (span 70℃); thumb centre travels 17px..width-17px,
-     so x = 17px + f × (100% - 34px): 0℃ = 28.5714% + 7.2857px, 30℃ = 71.4286% - 7.2857px. */
+  /* Slider scale: every label sits on the real slider value (centre of the 34px thumb).
+     The thumb centre travels 17px..width-17px, so render() sets each label's left to
+     calc(f × 100% + (17 - f × 34)px) → x = 17px + f × (100% - 34px). */
   .range-ends.range-ticks {
     position: relative;
     display: block;
@@ -683,11 +683,6 @@
     transform: translateX(-50%);
     white-space: nowrap;
   }
-  .range-ends.range-ticks span:nth-child(1) { left: 17px; }
-  .range-ends.range-ticks span:nth-child(2) { left: calc(28.5714% + 7.2857px); }
-  .range-ends.range-ticks span:nth-child(3) { left: 50%; }
-  .range-ends.range-ticks span:nth-child(4) { left: calc(71.4286% - 7.2857px); }
-  .range-ends.range-ticks span:nth-child(5) { left: calc(100% - 17px); }
   /* Live outdoor temperature button: manual, on-demand fetch only (high contrast, large touch target) */
   .live-temp-btn {
     appearance: none;
@@ -1252,7 +1247,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">여름 냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-25 21:10 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-25 22:46 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1275,13 +1270,13 @@
       <div class="field" id="field-outtemp">
         <div class="field-label out-label"><span data-i18n="outTempLabel">외부 기온</span> <span class="field-val" id="val-outtemp">2℃</span></div>
         <button type="button" class="live-temp-btn" id="btn-live-temp" data-i18n="liveTempBtn">📍 실시간 기온 불러오기</button>
-        <p class="live-temp-hint" id="live-temp-hint" data-i18n="liveTempHint">위치 권한 허용 시 현재 기온·30일 평균 기온 자동 반영</p>
+        <p class="live-temp-hint" id="live-temp-hint" data-i18n="liveTempHint">버튼을 누르면 위치 권한 확인 후 현재·30일 평균 기온을 반영해요</p>
         <p class="live-temp-status" id="live-temp-status" role="status" aria-live="polite" hidden></p>
         <button type="button" class="perm-help-toggle" id="btn-perm-help" aria-expanded="false" aria-controls="perm-help"><span data-i18n="permHelpBtn">위치 권한 켜는 법</span> <span class="perm-chev" aria-hidden="true">▾</span></button>
         <div class="perm-help" id="perm-help" hidden>
-          <div class="perm-help-card" id="perm-help-card" data-i18n-html="permHelpHtml"><p class="perm-help-title">기기별 위치 권한 켜는 방법</p><p class="perm-dev-name">📱 갤럭시(안드로이드) 가장 빠른 방법</p><ol class="perm-steps"><li>화면 맨 위를 아래로 쓸어내려 오른쪽 위 <strong>⚙(설정)</strong> 누르기</li><li><strong>'위치'</strong> 누르기</li><li>맨 위 <strong>'사용 중'</strong> 스위치 켜기 → 돌아와서 <strong>[다시 불러오기]</strong></li></ol><p class="perm-dev-name">🍎 아이폰 (기기 자체 가장 빠른 방법)</p><ol class="perm-steps"><li><strong>'설정'</strong> 앱 열기</li><li><strong>'개인정보 보호 및 보안' → '위치 서비스'</strong> 켜기</li><li>아래 <strong>'Safari 웹사이트' → '앱을 사용하는 동안'</strong> 선택 → <strong>[다시 불러오기]</strong></li></ol><p class="perm-dev-name">📱 기타 안드로이드 폰</p><ol class="perm-steps"><li>화면 맨 위를 쓸어내려 <strong>'위치'</strong> 아이콘 켜기 (또는 <strong>설정 → 위치 → 켜기</strong>)</li></ol><p class="perm-dev-name">📱 안드로이드 Chrome</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠 (또는 ⓘ)</strong> 누르기</li><li><strong>권한 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">📱 삼성 인터넷</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠</strong> 누르기</li><li><strong>권한 → 위치 → 허용</strong> (메뉴에 없으면 <strong>설정 앱 → 앱 → 삼성 인터넷 → 권한 → 위치 → 허용</strong>)</li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">🍎 아이폰 Safari</p><ol class="perm-steps"><li><strong>설정 → 개인정보 보호 및 보안 → 위치 서비스</strong> 켜기 → <strong>Safari 웹사이트 → 허용</strong></li><li>Safari 주소창 <strong>aA → 웹사이트 설정 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">🍎 아이폰 Chrome</p><ol class="perm-steps"><li><strong>설정 → 개인정보 보호 및 보안 → 위치 서비스 → Chrome → 앱 사용 중에 허용</strong></li><li>Chrome 주소창 왼쪽 <strong>아이콘 → 설정 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">💻 PC Chrome · Edge</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠 (또는 ⓘ) → 사이트 설정</strong></li><li><strong>위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><button type="button" class="perm-retry" id="btn-perm-retry">다시 불러오기</button><p class="perm-help-note">※ 보안 정책상 웹페이지에서 휴대폰 설정 앱을 직접 열 수는 없어요. 위 경로로 직접 바꿔 주세요.</p></div>
+          <div class="perm-help-card" id="perm-help-card" data-i18n-html="permHelpHtml"><p class="perm-help-title">기기별 위치 권한 켜는 방법</p><p class="perm-dev-name">📱 갤럭시(안드로이드)에서 가장 빠른 방법</p><ol class="perm-steps"><li>화면 맨 위를 아래로 쓸어내려 오른쪽 위 <strong>⚙(설정)</strong> 누르기</li><li><strong>'위치'</strong> 누르기</li><li>맨 위 <strong>'사용 중'</strong> 스위치 켜기 → 돌아와서 <strong>[다시 불러오기]</strong></li></ol><p class="perm-dev-name">🍎 아이폰 (기기 자체에서 가장 빠른 방법)</p><ol class="perm-steps"><li><strong>'설정'</strong> 앱 열기</li><li><strong>'개인정보 보호 및 보안' → '위치 서비스'</strong> 켜기</li><li>아래 <strong>'Safari 웹사이트' → '앱을 사용하는 동안'</strong> 선택 → <strong>[다시 불러오기]</strong></li></ol><p class="perm-dev-name">📱 기타 안드로이드 폰</p><ol class="perm-steps"><li>화면 맨 위를 쓸어내려 <strong>'위치'</strong> 아이콘 켜기 (또는 <strong>설정 → 위치 → 켜기</strong>)</li></ol><p class="perm-dev-name">📱 안드로이드 Chrome</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠 (또는 ⓘ)</strong> 누르기</li><li><strong>권한 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">📱 삼성 인터넷</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠</strong> 누르기</li><li><strong>권한 → 위치 → 허용</strong> (메뉴에 없으면 <strong>설정 앱 → 앱 → 삼성 인터넷 → 권한 → 위치 → 허용</strong>)</li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">🍎 아이폰 Safari</p><ol class="perm-steps"><li><strong>설정 → 개인정보 보호 및 보안 → 위치 서비스</strong> 켜기 → <strong>Safari 웹사이트 → 허용</strong></li><li>Safari 주소창 <strong>aA → 웹사이트 설정 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">🍎 아이폰 Chrome</p><ol class="perm-steps"><li><strong>설정 → 개인정보 보호 및 보안 → 위치 서비스 → Chrome → 앱 사용 중에 허용</strong></li><li>Chrome 주소창 왼쪽 <strong>아이콘 → 설정 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">💻 PC Chrome · Edge</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠 (또는 ⓘ) → 사이트 설정</strong></li><li><strong>위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><button type="button" class="perm-retry" id="btn-perm-retry">다시 불러오기</button><p class="perm-help-note">※ 보안 정책상 웹페이지에서 휴대폰 설정 앱을 직접 열 수는 없어요. 위 경로로 직접 바꿔 주세요.</p></div>
         </div>
-        <div class="range-ends range-ticks" id="outtemp-ends"><span>-20℃</span><span>0℃</span><span>15℃</span><span>30℃</span><span>50℃</span></div>
+        <div class="range-ends range-ticks" id="outtemp-ends"><span style="left:calc(0.0000% + 17.000px)">-20℃</span><span style="left:calc(28.5714% + 7.286px)">0℃</span><span style="left:calc(50.0000% + 0.000px)">15℃</span><span style="left:calc(71.4286% - 7.286px)">30℃</span><span style="left:calc(100.0000% - 17.000px)">50℃</span></div>
         <input type="range" id="inp-outtemp" min="-20" max="50" step="1" value="2" aria-label="외부 기온" data-i18n-aria="outTempLabel">
       </div>
 
@@ -1297,7 +1292,7 @@
 
       <div class="field">
         <div class="field-label"><span data-i18n="areaLabel">면적</span> <span class="field-val" id="val-pyeong">83㎡ (25평)</span></div>
-        <div class="range-ends" id="pyeong-ends"><span>20㎡ (6평)</span><span>165㎡ (50평)</span><span>331㎡ (100평)</span></div>
+        <div class="range-ends range-ticks" id="pyeong-ends"><span style="left:calc(0.0000% + 17.000px)">20㎡ (6평)</span><span style="left:calc(46.8085% + 1.085px)">165㎡ (50평)</span><span style="left:calc(100.0000% - 17.000px)">331㎡ (100평)</span></div>
         <input type="range" id="inp-pyeong" min="6" max="100" step="1" value="25" aria-label="면적" data-i18n-aria="areaLabel">
       </div>
 
@@ -1339,10 +1334,10 @@
           <span class="field-val" id="val-heattemp">21℃</span>
         </div>
         <div class="rec-row">
-          <span class="rec-badge" id="rec-heattemp">권장 55~60℃</span>
-          <span class="rec-note" id="rec-heattemp-note">가장 효율 좋은 구간</span>
+          <span class="rec-badge" id="rec-heattemp">권장 20~22℃</span>
+          <span class="rec-note" id="rec-heattemp-note">적정 실내 온도</span>
         </div>
-        <div class="range-ends" id="heattemp-ends"><span>16℃</span><span>22℃</span><span>28℃</span></div>
+        <div class="range-ends range-ticks" id="heattemp-ends"><span style="left:calc(0.0000% + 17.000px)">16℃</span><span style="left:calc(50.0000% + 0.000px)">22℃</span><span style="left:calc(100.0000% - 17.000px)">28℃</span></div>
         <input type="range" id="inp-heattemp" min="16" max="28" step="1" value="21" aria-label="보일러(난방기) 설정 온도">
       </div>
 
@@ -1353,15 +1348,15 @@
         </div>
         <div class="rec-row">
           <span class="rec-badge" id="rec-actemp">권장 26~28℃</span>
-          <span class="rec-note" id="rec-actemp-note">유지 운전</span>
+          <span class="rec-note" id="rec-actemp-note">표준 절약 설정</span>
         </div>
-        <div class="range-ends" id="actemp-ends"><span>18℃</span><span>25℃</span><span>32℃</span></div>
+        <div class="range-ends range-ticks" id="actemp-ends"><span style="left:calc(0.0000% + 17.000px)">18℃</span><span style="left:calc(50.0000% + 0.000px)">25℃</span><span style="left:calc(100.0000% - 17.000px)">32℃</span></div>
         <input type="range" id="inp-actemp" min="18" max="32" step="1" value="26" aria-label="에어컨 설정 온도">
       </div>
 
       <div class="field">
         <div class="field-label bill-label"><span data-i18n="billLabel">월 평균 냉난방비 (사용한 요금 기준)</span> <span class="field-val" id="val-bill">18만 원</span></div>
-        <div class="range-ends" id="bill-ends"><span>5만 원</span><span>50만 원</span><span>150만 원</span></div>
+        <div class="range-ends range-ticks" id="bill-ends"><span style="left:calc(0.0000% + 17.000px)">5만 원</span><span style="left:calc(31.0345% + 6.448px)">50만 원</span><span style="left:calc(100.0000% - 17.000px)">150만 원</span></div>
         <input type="range" id="inp-bill" min="5" max="150" step="1" value="18" aria-label="월 평균 냉난방비" data-i18n-aria="billLabel">
       </div>
     </section>
@@ -1372,15 +1367,15 @@
       <div class="hero-top">
         <div>
           <p class="hero-label" data-i18n="heroLabel">이 조건에서 줄일 수 있는 돈</p>
-          <p class="hero-num" id="hero-save">약 3.9<span>만 원/월</span></p>
+          <p class="hero-num" id="hero-save">약 6.7<span>만 원/월</span></p>
         </div>
-        <span class="hero-badge" id="hero-pct">약 22% 절감</span>
+        <span class="hero-badge" id="hero-pct">약 37% 절감</span>
       </div>
       <p class="hero-basis" id="hero-basis">입력 기온 기준 참고용 추정치 (실제 절감액은 다를 수 있음)</p>
       <div class="hero-bar-wrap">
-        <div class="hero-bar-track"><div class="hero-bar-fill" id="hero-bar" style="width:22%"></div></div>
+        <div class="hero-bar-track"><div class="hero-bar-fill" id="hero-bar" style="width:74%"></div></div>
         <div class="hero-bar-meta">
-          <span id="hero-annual">연간 약 23만 원 절약 (6개월 기준)</span>
+          <span id="hero-annual">6개월 기준 약 40만 원 절약</span>
           <span id="hero-checked">체크 완료 0건</span>
         </div>
       </div>
@@ -1419,7 +1414,7 @@
       </div>
     </div>
     <p style="margin:2px 4px 0;padding:0 16px;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;" data-i18n-html="privacyNote">
-      본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. '실시간 기온 불러오기' 버튼을 누르거나 초기화할 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온과 최근 30일 평균 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the details you enter only in your browser and never sends them to a server. The current KRW-to-USD exchange rate is fetched to convert amounts into dollars. Your coordinates are sent to Open-Meteo only when you tap "Use live temperature" or "Reset" — to fetch the current temperature and the average temperature over the past 30 days. This tool does not store your location.
+      본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. '실시간 기온 불러오기' 버튼을 누르거나 초기화할 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온과 최근 30일 평균 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the details you enter only in your browser and never sends them to a server. The current KRW-to-USD exchange rate is fetched to convert amounts into dollars. Your coordinates are sent to Open-Meteo only when you tap "Use live temperature" or "Reset" — to fetch the current temperature and the average temperature over the past 30 days. This tool does not store your location.
     </p>
     <p id="fx-note" hidden style="margin:2px 4px 0;padding:0 16px;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;"></p>
     <p id="disclaimer" style="margin:6px 4px 0;padding:0 16px;font-size:16px;font-weight:700;color:var(--text);line-height:1.6;text-align:center;">
@@ -1483,9 +1478,9 @@
       timeNight: '밤 (해 진 뒤)',
       outTempLabel: '외부 기온',
       liveTempBtn: '📍 실시간 기온 불러오기',
-      liveTempHint: '위치 권한 허용 시 현재 기온·30일 평균 기온 자동 반영',
+      liveTempHint: '버튼을 누르면 위치 권한 확인 후 현재·30일 평균 기온을 반영해요',
       permHelpBtn: '위치 권한 켜는 법',
-      permHelpHtml: '<p class="perm-help-title">기기별 위치 권한 켜는 방법</p><p class="perm-dev-name">📱 갤럭시(안드로이드) 가장 빠른 방법</p><ol class="perm-steps"><li>화면 맨 위를 아래로 쓸어내려 오른쪽 위 <strong>⚙(설정)</strong> 누르기</li><li><strong>\'위치\'</strong> 누르기</li><li>맨 위 <strong>\'사용 중\'</strong> 스위치 켜기 → 돌아와서 <strong>[다시 불러오기]</strong></li></ol><p class="perm-dev-name">🍎 아이폰 (기기 자체 가장 빠른 방법)</p><ol class="perm-steps"><li><strong>\'설정\'</strong> 앱 열기</li><li><strong>\'개인정보 보호 및 보안\' → \'위치 서비스\'</strong> 켜기</li><li>아래 <strong>\'Safari 웹사이트\' → \'앱을 사용하는 동안\'</strong> 선택 → <strong>[다시 불러오기]</strong></li></ol><p class="perm-dev-name">📱 기타 안드로이드 폰</p><ol class="perm-steps"><li>화면 맨 위를 쓸어내려 <strong>\'위치\'</strong> 아이콘 켜기 (또는 <strong>설정 → 위치 → 켜기</strong>)</li></ol><p class="perm-dev-name">📱 안드로이드 Chrome</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠 (또는 ⓘ)</strong> 누르기</li><li><strong>권한 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">📱 삼성 인터넷</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠</strong> 누르기</li><li><strong>권한 → 위치 → 허용</strong> (메뉴에 없으면 <strong>설정 앱 → 앱 → 삼성 인터넷 → 권한 → 위치 → 허용</strong>)</li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">🍎 아이폰 Safari</p><ol class="perm-steps"><li><strong>설정 → 개인정보 보호 및 보안 → 위치 서비스</strong> 켜기 → <strong>Safari 웹사이트 → 허용</strong></li><li>Safari 주소창 <strong>aA → 웹사이트 설정 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">🍎 아이폰 Chrome</p><ol class="perm-steps"><li><strong>설정 → 개인정보 보호 및 보안 → 위치 서비스 → Chrome → 앱 사용 중에 허용</strong></li><li>Chrome 주소창 왼쪽 <strong>아이콘 → 설정 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">💻 PC Chrome · Edge</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠 (또는 ⓘ) → 사이트 설정</strong></li><li><strong>위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><button type="button" class="perm-retry" id="btn-perm-retry">다시 불러오기</button><p class="perm-help-note">※ 보안 정책상 웹페이지에서 휴대폰 설정 앱을 직접 열 수는 없어요. 위 경로로 직접 바꿔 주세요.</p>',
+      permHelpHtml: '<p class="perm-help-title">기기별 위치 권한 켜는 방법</p><p class="perm-dev-name">📱 갤럭시(안드로이드)에서 가장 빠른 방법</p><ol class="perm-steps"><li>화면 맨 위를 아래로 쓸어내려 오른쪽 위 <strong>⚙(설정)</strong> 누르기</li><li><strong>\'위치\'</strong> 누르기</li><li>맨 위 <strong>\'사용 중\'</strong> 스위치 켜기 → 돌아와서 <strong>[다시 불러오기]</strong></li></ol><p class="perm-dev-name">🍎 아이폰 (기기 자체에서 가장 빠른 방법)</p><ol class="perm-steps"><li><strong>\'설정\'</strong> 앱 열기</li><li><strong>\'개인정보 보호 및 보안\' → \'위치 서비스\'</strong> 켜기</li><li>아래 <strong>\'Safari 웹사이트\' → \'앱을 사용하는 동안\'</strong> 선택 → <strong>[다시 불러오기]</strong></li></ol><p class="perm-dev-name">📱 기타 안드로이드 폰</p><ol class="perm-steps"><li>화면 맨 위를 쓸어내려 <strong>\'위치\'</strong> 아이콘 켜기 (또는 <strong>설정 → 위치 → 켜기</strong>)</li></ol><p class="perm-dev-name">📱 안드로이드 Chrome</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠 (또는 ⓘ)</strong> 누르기</li><li><strong>권한 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">📱 삼성 인터넷</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠</strong> 누르기</li><li><strong>권한 → 위치 → 허용</strong> (메뉴에 없으면 <strong>설정 앱 → 앱 → 삼성 인터넷 → 권한 → 위치 → 허용</strong>)</li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">🍎 아이폰 Safari</p><ol class="perm-steps"><li><strong>설정 → 개인정보 보호 및 보안 → 위치 서비스</strong> 켜기 → <strong>Safari 웹사이트 → 허용</strong></li><li>Safari 주소창 <strong>aA → 웹사이트 설정 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">🍎 아이폰 Chrome</p><ol class="perm-steps"><li><strong>설정 → 개인정보 보호 및 보안 → 위치 서비스 → Chrome → 앱 사용 중에 허용</strong></li><li>Chrome 주소창 왼쪽 <strong>아이콘 → 설정 → 위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><p class="perm-dev-name">💻 PC Chrome · Edge</p><ol class="perm-steps"><li>주소창 왼쪽 <strong>자물쇠 (또는 ⓘ) → 사이트 설정</strong></li><li><strong>위치 → 허용</strong></li><li>맨 아래 <strong>다시 불러오기</strong> 누르기</li></ol><button type="button" class="perm-retry" id="btn-perm-retry">다시 불러오기</button><p class="perm-help-note">※ 보안 정책상 웹페이지에서 휴대폰 설정 앱을 직접 열 수는 없어요. 위 경로로 직접 바꿔 주세요.</p>',
       spaceLabel: '공간 종류',
       spaceHome: '가정집 <span class="nowrap">(아파트)</span>',
       spaceHomePlain: '가정집 (아파트)',
@@ -1528,12 +1523,12 @@
       shareUrlLabel: '공유 주소',
       copyUrlBtn: '주소 복사',
       copyUrlAria: '공유 주소 복사',
-      privacyNote: '본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 영문 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. \'실시간 기온 불러오기\' 버튼을 누르거나 초기화할 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온과 최근 30일 평균 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the details you enter only in your browser and never sends them to a server. The current KRW-to-USD exchange rate is fetched to convert amounts into dollars. Your coordinates are sent to Open-Meteo only when you tap "Use live temperature" or "Reset" — to fetch the current temperature and the average temperature over the past 30 days. This tool does not store your location.',
+      privacyNote: '본 무료 웹 도구는 입력하신 건물 조건을 브라우저(기기) 안에만 저장하며 외부로 전송하지 않습니다. 환율 계산에는 공개 환율 숫자(KRW→USD)를 조회합니다. \'실시간 기온 불러오기\' 버튼을 누르거나 초기화할 때만 기기의 위치 좌표를 Open-Meteo에 보내 현재 기온과 최근 30일 평균 기온을 조회하며, 위치 정보는 따로 저장하지 않습니다.<br>This free web tool stores the details you enter only in your browser and never sends them to a server. The current KRW-to-USD exchange rate is fetched to convert amounts into dollars. Your coordinates are sent to Open-Meteo only when you tap "Use live temperature" or "Reset" — to fetch the current temperature and the average temperature over the past 30 days. This tool does not store your location.',
       scrollAria: '화면 이동',
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-25 21:10 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-25 22:46 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1544,16 +1539,16 @@
       seasonWinter: 'Heating',
       seasonSummer: 'Cooling',
       conditionsAria: 'Enter building conditions',
-      conditionsTitle: 'Your Building',
+      conditionsTitle: 'Your building',
       resetBtn: 'Reset',
       timeLabel: 'Time of day',
       timeDay: 'Day (sun up)',
       timeNight: 'Night (after dark)',
       outTempLabel: 'Outdoor temp',
       liveTempBtn: '📍 Use live temperature',
-      liveTempHint: 'Allow location to auto-fill live & 30-day avg temperature',
+      liveTempHint: 'Tap the button to confirm location access, then live & 30-day avg temperatures are applied',
       permHelpBtn: 'How to allow location access',
-      permHelpHtml: '<p class="perm-help-title">How to allow location access, by device</p><p class="perm-dev-name">📱 Galaxy (Android): quickest way</p><ol class="perm-steps"><li>Swipe down from the top and tap <strong>⚙ (Settings)</strong></li><li>Tap <strong>\'Location\'</strong></li><li>Turn on the switch at the top, then come back and tap <strong>"Try again."</strong></li></ol><p class="perm-dev-name">🍎 iPhone: quickest way in Settings</p><ol class="perm-steps"><li>Open <strong>\'Settings\'</strong></li><li><strong>\'Privacy & Security\' → \'Location Services\'</strong> ON</li><li><strong>\'Safari Websites\' → \'While Using the App\'</strong> → tap <strong>"Try again"</strong></li></ol><p class="perm-dev-name">📱 Other Android phones</p><ol class="perm-steps"><li>Swipe down from the top and turn on <strong>\'Location\'</strong> (or <strong>Settings → Location → ON</strong>)</li></ol><p class="perm-dev-name">📱 Android Chrome</p><ol class="perm-steps"><li>Tap the <strong>lock icon</strong> to the left of the address bar</li><li><strong>Permissions → Location → Allow</strong></li><li>Tap <strong>"Try again"</strong> below</li></ol><p class="perm-dev-name">📱 Samsung Internet</p><ol class="perm-steps"><li>Tap the <strong>lock icon</strong> to the left of the address bar</li><li><strong>Permissions → Location → Allow</strong> (if not shown: <strong>Settings app → Apps → Samsung Internet → Permissions → Location → Allow</strong>)</li><li>Tap <strong>"Try again"</strong> below</li></ol><p class="perm-dev-name">🍎 iPhone Safari</p><ol class="perm-steps"><li><strong>Settings → Privacy & Security → Location Services</strong> on → <strong>Safari Websites → Allow</strong></li><li>Safari address bar <strong>aA → Website Settings → Location → Allow</strong></li><li>Tap <strong>"Try again"</strong> below</li></ol><p class="perm-dev-name">🍎 iPhone Chrome</p><ol class="perm-steps"><li><strong>Settings → Privacy & Security → Location Services → Chrome → While Using the App</strong></li><li>Chrome address bar <strong>icon → Settings → Location → Allow</strong></li><li>Tap <strong>"Try again"</strong> below</li></ol><p class="perm-dev-name">💻 Chrome / Edge on a computer</p><ol class="perm-steps"><li><strong>Click the lock icon</strong> in the address bar → <strong>Site settings</strong></li><li><strong>Location → Allow</strong></li><li>Click <strong>"Try again"</strong> below</li></ol><button type="button" class="perm-retry" id="btn-perm-retry">Try again</button><p class="perm-help-note">※ For security reasons, this page can\'t open Settings for you. Please follow the steps above to change the permission.</p>',
+      permHelpHtml: '<p class="perm-help-title">How to allow location access, by device</p><p class="perm-dev-name">📱 Galaxy (Android): quickest way</p><ol class="perm-steps"><li>Swipe down from the top and tap <strong>⚙ (Settings)</strong></li><li>Tap <strong>\'Location\'</strong></li><li>Turn on the switch at the top, then come back and tap <strong>"Try again"</strong></li></ol><p class="perm-dev-name">🍎 iPhone: quickest way in Settings</p><ol class="perm-steps"><li>Open <strong>\'Settings\'</strong></li><li><strong>\'Privacy & Security\' → \'Location Services\'</strong> ON</li><li><strong>\'Safari Websites\' → \'While Using the App\'</strong> → tap <strong>"Try again"</strong></li></ol><p class="perm-dev-name">📱 Other Android phones</p><ol class="perm-steps"><li>Swipe down from the top and turn on <strong>\'Location\'</strong> (or <strong>Settings → Location → ON</strong>)</li></ol><p class="perm-dev-name">📱 Android Chrome</p><ol class="perm-steps"><li>Tap the <strong>lock icon</strong> to the left of the address bar</li><li><strong>Permissions → Location → Allow</strong></li><li>Tap <strong>"Try again"</strong> below</li></ol><p class="perm-dev-name">📱 Samsung Internet</p><ol class="perm-steps"><li>Tap the <strong>lock icon</strong> to the left of the address bar</li><li><strong>Permissions → Location → Allow</strong> (if not shown: <strong>Settings app → Apps → Samsung Internet → Permissions → Location → Allow</strong>)</li><li>Tap <strong>"Try again"</strong> below</li></ol><p class="perm-dev-name">🍎 iPhone Safari</p><ol class="perm-steps"><li><strong>Settings → Privacy & Security → Location Services</strong> on → <strong>Safari Websites → Allow</strong></li><li>Safari address bar <strong>aA → Website Settings → Location → Allow</strong></li><li>Tap <strong>"Try again"</strong> below</li></ol><p class="perm-dev-name">🍎 iPhone Chrome</p><ol class="perm-steps"><li><strong>Settings → Privacy & Security → Location Services → Chrome → While Using the App</strong></li><li>Chrome address bar <strong>icon → Settings → Location → Allow</strong></li><li>Tap <strong>"Try again"</strong> below</li></ol><p class="perm-dev-name">💻 Chrome / Edge on a computer</p><ol class="perm-steps"><li><strong>Click the lock icon</strong> in the address bar → <strong>Site settings</strong></li><li><strong>Location → Allow</strong></li><li>Click <strong>"Try again"</strong> below</li></ol><button type="button" class="perm-retry" id="btn-perm-retry">Try again</button><p class="perm-help-note">※ For security reasons, this page can\'t open Settings for you. Please follow the steps above to change the permission.</p>',
       spaceLabel: 'Space type',
       spaceHome: 'Home <span class="nowrap">(Apt)</span>',
       spaceHomePlain: 'Home (Apt)',
@@ -1587,8 +1582,8 @@
       billLabel: 'Your current monthly bill',
       heroLabel: 'Estimated savings with these settings',
       heroNote: 'Rough estimate · {fx}. Actual savings vary with local temperatures, ceiling height, and how long you run your heating or AC.',
-      airflowTitle: 'Airflow · Circulator Placement',
-      guideTitle: 'Priority Action Guide',
+      airflowTitle: 'Airflow · circulator placement',
+      guideTitle: 'Priority action guide',
       suppliesTitle: 'Optional supplies (examples)',
       copyBtn: 'Copy my diagnosis summary',
       shareBtn: 'Share',
@@ -1601,7 +1596,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-25 21:10 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-25 22:46 KST'
     }
   };
 
@@ -1622,6 +1617,14 @@
   const FX_FALLBACK_USD_PER_10K = 7.0;
   let fx = { usdPer10k: FX_FALLBACK_USD_PER_10K, rateDate: null, live: false };
   function fxUsd(manwon) { return Math.round(manwon * fx.usdPer10k); }
+  // USD text for display: a positive amount that would round to $0 shows one decimal (0.05만 원 ≈ $0.4), not "+$0".
+  function fxUsdStr(manwon) {
+    const usd = manwon * fx.usdPer10k;
+    if (manwon > 0 && Math.round(usd) === 0) return (Math.round(usd * 10) / 10).toFixed(1);
+    return Math.round(usd).toLocaleString('en-US');
+  }
+  // 만 원 text for the checklist badge: below 0.1만 keep two decimals so 0.05만 is not rounded up to 0.1만.
+  function koSaveStr(manwon) { return manwon < 0.1 ? manwon.toFixed(2) : manwon.toFixed(1); }
   function fxNoteText() {
     if (fx.live) {
       return 'Exchange rate: ₩10,000 ≈ $' + fx.usdPer10k.toFixed(2) + ' (updated ' + fx.rateDate + ' · source: Frankfurter/ECB)';
@@ -1693,7 +1696,14 @@
     return lang === 'en' ? `${sqm(p)} m²` : `${sqm(p)}㎡ (${p}평)`;
   }
   function billStr(won) {
-    return lang === 'en' ? `$${fxUsd(won).toLocaleString('en-US')}` : `${won}만 원`;
+    return lang === 'en' ? `$${fxUsdStr(won)}` : `${won}만 원`;
+  }
+  // Slider tick label position: centre the label on the thumb centre for value v.
+  function tickLeft(v, min, max) {
+    const f = Math.max(0, Math.min(1, (v - min) / (max - min)));
+    const px = 17 - f * 34;
+    const term = px < 0 ? `- ${Math.abs(px).toFixed(3)}px` : `+ ${px.toFixed(3)}px`;
+    return `calc(${(f * 100).toFixed(4)}% ${term})`;
   }
   // Temperature band text: "55~60℃" (ko) / "131–140°F" (en)
   function tempRangeStr(lo, hi) {
@@ -1878,7 +1888,17 @@
   function acRecBand() {
     // The AC slider only applies in summer; in winter keep the neutral default band.
     if (state.season !== 'summer') return acRecBandFor('normal', state.device);
-    return acRecBandFor(acLevel(curOutTemp()), state.device, state.time === 'night');
+    const t = curOutTemp();
+    const night = state.time === 'night';
+    const b = acRecBandFor(acLevel(t), state.device, night);
+    // Tropical night (above 25℃ after dark): never recommend a setting at or above the outdoor
+    // temperature — cap the upper end at t - 1℃ and keep the band valid (lo ≤ hi).
+    if (night && t > 25) {
+      const hi = Math.min(b.hi, Math.max(SET_TEMP_CFG.ac.min, t - 1));
+      b.hi = hi;
+      b.lo = Math.min(b.lo, hi);
+    }
+    return b;
   }
   const REC_NOTES = {
     ko: {
@@ -1893,10 +1913,10 @@
       'electric': '보조 난방·타이머 권장',
       'electric-severe': '강추위 · 보조 난방·타이머 권장',
       'ac-cool': '선선한 날 · 자연 환기 병행',
-      'ac-normal': '표준 절약 권장',
+      'ac-normal': '표준 절약 설정',
       'ac-hot': '폭염 · 온도 차 줄이고 선풍기 병행',
-      'ac-heatwave': '극폭염 · 냉방병 예방·선풍기·커튼 필수',
-      'ac-fixed': '강풍 후 선풍기 전환',
+      'ac-heatwave': '극폭염 · 냉방병 예방 + 선풍기·커튼 필수',
+      'ac-fixed': '강하게 짧게 틀고 선풍기로 전환',
       'nightOndol': ' · 밤 +1℃',
       'nightRoom': ' · 밤 수면 -1℃',
       'nightAc': ' · 밤 수면 +1℃',
@@ -1925,6 +1945,7 @@
     }
   };
   function bandText(band) {
+    if (band.lo === band.hi) return isEn() ? `Recommended ${tempStr(band.lo)}` : `권장 ${band.lo}℃`;
     return isEn() ? `Recommended ${tempRangeStr(band.lo, band.hi)}` : `권장 ${band.lo}~${band.hi}℃`;
   }
   function isDarkScheme() {
@@ -1994,7 +2015,7 @@
           id: 'wt_day_mild',
           title: en
             ? `Mild daytime (${tStr}): open curtains for sun, air out in under 10 min`
-            : `낮 영상 ${tStr}: 커튼 열어 햇볕 들이고 환기는 10분 이내`,
+            : `낮 ${tOut > 0 ? '영상 ' : ''}${tStr}: 커튼 열어 햇볕 들이고 환기는 10분 이내`,
           desc: (state.dir === 'south' || state.dir === 'west'
             ? pick(
                 '햇볕 잘 드는 방향이라 난방기 출력을 한 단계 낮춰도 실내 온도가 잘 유지됩니다.',
@@ -2020,7 +2041,7 @@
           id: 'wt_night_freeze',
           title: en
             ? `Freezing night (${tStr}): never fully power OFF · watch for frozen pipes`
-            : `밤 강추위(${tStr}): 완전 전원 OFF 금지 · 동파 주의`,
+            : `밤 강추위(${tStr}): 전원 끄기 금지 · 동파 주의`,
           desc: pick(
             '영하 5℃ 이하에선 보일러를 끄지 말고 외출·저온 유지로 두세요. 배관이 얼면 수리비가 훨씬 큽니다.',
             'At 23°F or below, do not turn the boiler off — use Away or Low-Temp mode. Frozen pipes cost far more to repair.'),
@@ -2126,14 +2147,14 @@
         id: isW ? 'w_vent' : 's_night',
         title: isW
           ? pick('단열 양호: 오전 11시~오후 3시, 10분 이내 환기', 'Good insulation: air out 11 a.m.–3 p.m. for under 10 min')
-          : pick('단열 양호: 새벽·저녁 짧은 맞통풍으로 열기 배출', 'Good insulation: short cross-ventilation at dawn and dusk'),
+          : pick('단열 양호: 에어컨 켜기 전 5분 짧은 맞통풍으로 열기 배출', 'Good insulation: 5-minute cross-ventilation before turning on the AC'),
         desc: isW
           ? pick(
-              '이중창·단열이 잘 돼 있어 열 손실(냉기 누수)이 적고 절감 효과가 가장 큽니다. 잦은 환기보다 한낮에 10분 이내로 짧게 열고 바로 닫는 게 열 손실이 가장 적어요.',
+              '이중창·단열이 잘 돼 있어 열 손실(냉기 유출)이 적고 절감 효과가 가장 큽니다. 잦은 환기보다 한낮에 10분 이내로 짧게 열고 바로 닫는 게 열 손실이 가장 적어요.',
               'Good insulation. Double-glazed and well insulated, so heat loss (cold-air leaks) is small and the saving is the largest. A short 10-minute mid-day airing, closed right away, loses the least heat.')
           : pick(
-              '이중창·단열이 잘 돼 있어 열 손실(냉기 누수)이 적고 절감 효과가 가장 큽니다. 에어컨 켜기 전 5분만 짧게 맞통풍해 뜨거운 공기를 빼면 초기 전력 피크가 크게 줄어요.',
-              'Good insulation. Double-glazed and well insulated, so heat loss (cold-air leaks) is small and the saving is the largest. A short 5-minute cross-ventilation before turning on the AC cuts the initial power spike.'),
+              '이중창·단열이 잘 돼 있어 열기 유입(뜨거운 공기)이 적고 절감 효과가 가장 큽니다. 에어컨 켜기 전 5분만 짧게 맞통풍해 뜨거운 공기를 빼면 초기 전력 피크가 크게 줄어요.',
+              'Good insulation. Double-glazed and well insulated, so heat gain is small and the saving is the largest. A short 5-minute cross-ventilation before turning on the AC cuts the initial power spike.'),
         save: Math.max(0.05, b * (isW ? 0.11 : 0.09))
       });
     }
@@ -2190,7 +2211,7 @@
     items.push({
       id: isW ? 'w_circ' : 's_circ',
       title: isW
-        ? pick('서큘레이터를 천장(45~90°)으로 띄우기', 'Aim the air circulator fan toward the ceiling (45–90°)')
+        ? pick('서큘레이터를 천장(45~90°) 방향으로 향하게 하기', 'Aim the air circulator fan toward the ceiling (45–90°)')
         : pick('서큘레이터로 찬 공기 대각선 순환', 'Circulate cool air diagonally with a circulator'),
       desc: isW
         ? pick(
@@ -2222,7 +2243,7 @@
                   `단열이 좋은 곳은 온돌·실내 모드 모두 괜찮지만, 온돌 난방수 ${obKo}·실내 ${rbMKo} 고정으로 과열을 막으면 더 효율적입니다.`,
                   `With good insulation, Ondol mode and Room mode both work — holding water at ${obEn} or the room at ${rbMKo} prevents overheating and saves even more.`)
               : pick(
-                  '단열이 약한 곳(특히 단독주택)은 외풍 때문에 실내 센서가 오작동하기 쉬워 온돌 모드로 바닥 열기를 지켜야 절감됩니다.',
+                  '단열이 보통이거나 약한 곳(특히 단독주택)은 외풍 때문에 실내 센서가 오작동하기 쉬워 온돌 모드로 바닥 열기를 지켜야 절감됩니다.',
                   'In drafty or poorly insulated homes (especially detached houses), room sensors misread cold air — Ondol mode saves more by keeping the floor evenly warm.'),
             save: insulGood
               ? Math.max(0.4, b * 0.055)
@@ -2241,7 +2262,7 @@
                   `단열이 좋아 외풍이 적으니 조절기를 외풍·햇빛 없는 안쪽 벽에 두고 ${rbRTxt}로 고정하면 효율적입니다.`,
                   `With good insulation and few drafts, mount the thermostat on an interior wall away from drafts and sunlight, and hold ${rbRTxt}.`)
               : pick(
-                  "단열이 약한 주택(특히 단독주택)은 실내 센서가 찬 바람을 읽어 보일러가 계속 돕니다. 위에서 '온돌 모드'를 눌러 비교해 보세요.",
+                  "단열이 보통이거나 약한 주택(특히 단독주택)은 실내 센서가 찬 바람을 읽어 보일러가 계속 돕니다. 위에서 '온돌 모드'를 눌러 비교해 보세요.",
                   'In drafty/poorly insulated homes (especially detached houses), cold drafts can make the boiler run nonstop. Tap \'Ondol mode\' above to compare.'),
             save: insulGood
               ? Math.max(0.4, b * 0.07)
@@ -2315,12 +2336,18 @@
         const lo = ab.lo, hi = ab.hi;
         const loT = tempStr(lo);
         const recRange = tempRangeStr(lo - 1, lo);
-        if (stC >= lo) {
+        if (stC >= lo && stC <= hi) {
           rate = 0.075;
           tKo = `에어컨 설정 ${stT}: 권장 절약 온도`;
           tEn = `AC setpoint ${stT}: recommended saving temperature`;
           dKo = '권장 절약 온도입니다! 선풍기를 같이 틀면 체감 온도가 2℃ 더 내려가요.';
           dEn = 'This is the recommended saving temperature! Adding a fan makes it feel about 4°F cooler.';
+        } else if (stC > hi) {
+          rate = 0.075;
+          tKo = `에어컨 설정 ${stT}: 권장 상한 초과 — 더 높을수록 절약은 커져요`;
+          tEn = `AC setpoint ${stT}: above the recommended band — even higher savings`;
+          dKo = `권장 상한(${hi}℃)을 넘는 설정입니다. 설정이 높을수록 절약은 커지지만, 선풍기·서큘레이터를 함께 틀어 체감 온도를 채워 보세요.`;
+          dEn = `You are above the recommended band (${tempRangeStr(lo, hi)}). Higher settings save more — run a fan alongside to stay comfortable.`;
         } else if (stC >= lo - 2) {
           rate = 0.045;
           tKo = `에어컨 설정 ${stT}: ${lo}℃로 1~2℃만 올려 보세요`;
@@ -2434,13 +2461,13 @@
         rate: 0.02,
         titleKo: '서향 창문: 오후 짧은 일사 — 해 진 뒤 긴 커튼 보강',
         titleEn: 'West-facing window: brief afternoon sun — add long curtains after sunset',
-        descKo: '오후 햇볕은 짧아요. 해 진 뒤 바닥에 닿는 긴 커튼을 닫아 공기층을 만들면 창가 찬기를 크게 줄일 수 있어요.',
+        descKo: '오후 햇볕은 짧아요. 해 진 뒤 바닥에 닿는 긴 커튼을 닫아 공기층을 만들면 창가 찬 공기를 크게 줄일 수 있어요.',
         descEn: 'Afternoon sun is brief. Close floor-length curtains after sunset to create an insulating air layer and cut the chill by the window.'
       },
       north: {
         rate: 0.005,
-        titleKo: '북향 창문: 직사광이 거의 없어 찬기 손실 큼 — 긴 커튼·단열 보강 필요',
-        titleEn: 'North-facing window: little direct sun, big chill loss — long curtains & insulation needed',
+        titleKo: '북향 창문: 직사광이 거의 없고 찬 공기 유입이 커서 긴 커튼·단열 보강 필요',
+        titleEn: 'North-facing window: little direct sun, cold drafts are strong — long curtains & insulation needed',
         descKo: '해가 없는 시간대 복사 냉기가 심하니 바닥에 닿는 긴 커튼과 단열 뽁뽁이로 공기층을 만들어 주세요.',
         descEn: 'With no direct sun, radiant chill is strong — use floor-length curtains and insulating film to create an air layer.'
       }
@@ -2448,7 +2475,7 @@
       north: {
         rate: 0.05,
         titleKo: '북향 창문: 직사광이 적어 냉방비 절감에 가장 유리',
-        titleEn: 'North-facing window: least direct sun — best cooling saving',
+        titleEn: 'North-facing window: least direct sun — best for cooling savings',
         descKo: '직사광이 거의 없어 낮에도 시원해요. 밤에는 맞통풍으로 쌓인 열기를 빼 주세요.',
         descEn: 'With almost no direct sun, it stays cool even at midday; use cross-ventilation at night to flush out heat.'
       },
@@ -2506,7 +2533,7 @@
     const unitLabel = en ? (isW ? 'Heater' : 'AC') : (isW ? '난방기' : '에어컨');
     const winLabel = en
       ? `${dirName} window (${isW ? 'cold & drafts in' : 'heat & sun in'})`
-      : `${dirName} 큰 창문 (${isW ? '찬기·외풍 유입' : '열기·햇볕 유입'})`;
+      : `${dirName} 큰 창문 (${isW ? '찬 공기·외풍 유입' : '열기·햇볕 유입'})`;
     const fanName = en ? 'Fan' : '서큘';
     const fanTipLines = en
       ? (isW ? ['Aim 45–90° up'] : ['Opposite the AC,', 'aim diagonally up'])
@@ -2557,7 +2584,7 @@
     document.getElementById('diagram-tip').innerHTML = en
       ? (isW
           ? `<strong>Winter key:</strong> Cold air sinks along the <strong>${dirName}</strong> window, so aim the circulator diagonally up toward the ceiling to push the warm air back down to the floor.`
-          : `<strong>Summer key:</strong> So cool air does not pool on the floor, place the circulator opposite the AC and aim it diagonally up at the ceiling so the whole <strong>${areaStr(state.pyeong)}</strong> cools evenly.`)
+          : `<strong>Summer key:</strong> To keep cool air from pooling on the floor, place the circulator opposite the AC and aim it diagonally up at the ceiling so the whole <strong>${areaStr(state.pyeong)}</strong> cools evenly.`)
       : (isW
           ? `<strong>겨울 핵심:</strong> <strong>${dirName}</strong> 창가 쪽으로 찬 공기가 내려오므로, 서큘레이터는 천장 방향으로 비스듬히 쏴서 뜬 온기를 바닥으로 돌려 주세요.`
           : `<strong>여름 핵심:</strong> 찬 공기가 바닥에만 고이지 않게 서큘레이터를 에어컨 맞은편에 두고 천장 대각선으로 올려 쏘면 <strong>${areaStr(state.pyeong)}</strong> 전체가 고르게 식습니다.`);
@@ -2741,7 +2768,7 @@
     hInp.max = hCfg.max;
     hInp.value = state[hCfg.key];
     document.getElementById('val-heattemp').textContent = tempStr(state[hCfg.key]);
-    document.getElementById('heattemp-ends').innerHTML = hCfg.ends.map(v => `<span>${tempStr(v)}</span>`).join('');
+    document.getElementById('heattemp-ends').innerHTML = hCfg.ends.map(v => `<span style="left:${tickLeft(v, hCfg.min, hCfg.max)}">${tempStr(v)}</span>`).join('');
     applyRecBand('heattemp', hInp, hCfg.min, hCfg.max, heatRecBand());
     const hHint = document.getElementById('heattemp-hint');
     if (state.season === 'summer') {
@@ -2766,7 +2793,7 @@
     aInp.max = SET_TEMP_CFG.ac.max;
     aInp.value = state.setTempS;
     document.getElementById('val-actemp').textContent = tempStr(state.setTempS);
-    document.getElementById('actemp-ends').innerHTML = SET_TEMP_CFG.ac.ends.map(v => `<span>${tempStr(v)}</span>`).join('');
+    document.getElementById('actemp-ends').innerHTML = SET_TEMP_CFG.ac.ends.map(v => `<span style="left:${tickLeft(v, SET_TEMP_CFG.ac.min, SET_TEMP_CFG.ac.max)}">${tempStr(v)}</span>`).join('');
     applyRecBand('actemp', aInp, SET_TEMP_CFG.ac.min, SET_TEMP_CFG.ac.max, acRecBand());
     const aHint = document.getElementById('actemp-hint');
     if (state.season === 'winter') {
@@ -2786,7 +2813,7 @@
     const outEnds = document.getElementById('outtemp-ends');
     outInp.min = -20;
     outInp.max = 50;
-    outEnds.innerHTML = [-20, 0, 15, 30, 50].map(v => `<span>${tempStr(v)}</span>`).join('');
+    outEnds.innerHTML = [-20, 0, 15, 30, 50].map(v => `<span style="left:${tickLeft(v, -20, 50)}">${tempStr(v)}</span>`).join('');
     const curT = curOutTemp();
     outInp.value = Math.max(-20, Math.min(50, curT));
     let tTag = '';
@@ -2800,13 +2827,13 @@
     // Ranges
     document.getElementById('inp-pyeong').value = state.pyeong;
     document.getElementById('val-pyeong').textContent = areaStr(state.pyeong);
-    document.getElementById('pyeong-ends').innerHTML = [6, 50, 100].map(v => `<span>${areaStr(v)}</span>`).join('');
+    document.getElementById('pyeong-ends').innerHTML = [6, 50, 100].map(v => `<span style="left:${tickLeft(v, 6, 100)}">${areaStr(v)}</span>`).join('');
     document.getElementById('inp-bill').value = state.bill;
     document.getElementById('val-bill').textContent = en
-      ? `≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo`
+      ? `≈ $${fxUsdStr(state.bill)}/mo`
       : `${state.bill}만 원`;
     document.getElementById('bill-ends').innerHTML = [5, 50, 150].map(v =>
-      `<span>${billStr(v)}</span>`
+      `<span style="left:${tickLeft(v, 5, 150)}">${billStr(v)}</span>`
     ).join('');
 
     // Items & savings (cap realistic max saving at 55% of bill; summer worst case ≈ 54%)
@@ -2823,12 +2850,12 @@
     const hero = document.getElementById('hero-card');
     hero.classList.toggle('winter', state.season === 'winter');
     document.getElementById('hero-save').innerHTML = en
-      ? `≈ $${fxUsd(estSave).toLocaleString('en-US')}<span>/mo</span>`
+      ? `≈ $${fxUsdStr(estSave)}<span>/mo</span>`
       : `약 ${estSave.toFixed(1)}<span>만 원/월</span>`;
     document.getElementById('hero-pct').textContent = en ? `Save about ${pct}%` : `약 ${pct}% 절감`;
     document.getElementById('hero-bar').style.width = `${Math.min(100, pct * 2)}%`;
     document.getElementById('hero-annual').textContent = en
-      ? `≈ $${fxUsd(estSave * 6).toLocaleString('en-US')} saved over 6 months`
+      ? `≈ $${fxUsdStr(estSave * 6)} saved over 6 months`
       : `6개월 기준 약 ${(estSave * 6).toFixed(0)}만 원 절약`;
     document.getElementById('hero-basis').textContent = monthlyAvgTemp !== null
       ? (en
@@ -2852,12 +2879,8 @@
       : (stMode === 'ac' ? `에어컨 ${tempStr(stC)}` : stMode === 'ondol' ? `온돌 난방수 ${tempStr(stC)}` : `실내 ${tempStr(stC)}`));
     const stPart = stShort ? ` · ${stShort}` : '';
     document.getElementById('hero-summary').textContent = en
-      ? (state.season === 'winter'
-          ? `${timeLabel} · outdoor ${tempStr(tOut)} / ${dirText}-facing · ${insulText} · ${areaStr(state.pyeong)}${stPart} — best place to start: ${items[0].title}.`
-          : `${timeLabel} · outdoor ${tempStr(tOut)} / ${dirText}-facing · ${insulText} · ${areaStr(state.pyeong)}${stPart} — good place to start: ${items[0].title}.`)
-      : (state.season === 'winter'
-          ? `${timeLabel} · 바깥 기온 ${tempStr(tOut)} / ${dirText}·${insulText} ${areaStr(state.pyeong)}${stPart} 기준: ${items[0].title}부터 챙기시면 효과적입니다.`
-          : `${timeLabel} · 바깥 기온 ${tempStr(tOut)} / ${dirText}·${insulText} ${areaStr(state.pyeong)}${stPart} 기준: ${items[0].title}부터 적용해 보세요.`);
+      ? `${timeLabel} · outdoor ${tempStr(tOut)} / ${dirText}-facing · ${insulText} · ${areaStr(state.pyeong)}${stPart} — best place to start: ${items[0].title}.`
+      : `${timeLabel} · 외부 기온 ${tempStr(tOut)} / ${dirText}·${insulText} ${areaStr(state.pyeong)}${stPart} 기준 — 가장 먼저 할 일: ${items[0].title}.`;
 
     // Checklist
     let doneCount = 0;
@@ -2867,7 +2890,7 @@
       const done = lsGet(`chk_${it.id}`, '0') === '1';
       if (done) { doneCount++; doneSave += it.save; }
       const doneTag = pick('적용 중', 'Applied');
-      const saveTag = en ? `+$${fxUsd(it.save)}` : `+${it.save.toFixed(1)}만`;
+      const saveTag = en ? `+$${fxUsdStr(it.save)}` : `+${koSaveStr(it.save)}만`;
       return `
         <div class="check-item ${done ? 'done' : ''}" role="checkbox" aria-checked="${done}" tabindex="0" data-id="${it.id}">
           <span class="check-box">${done ? '✓' : ''}</span>
@@ -2901,7 +2924,7 @@
       : `체크 완료 ${doneCount}/${items.length}건`;
     document.getElementById('chk-sum').textContent = doneCount > 0
       ? (en
-          ? `Saving ≈ $${fxUsd(cappedDoneSave).toLocaleString('en-US')}/mo`
+          ? `Saving ≈ $${fxUsdStr(cappedDoneSave)}/mo`
           : `실천 중 약 ${cappedDoneSave.toFixed(1)}만 원/월`)
       : pick('눌러서 체크하세요', 'Tap to check off');
 
@@ -3194,9 +3217,10 @@
     const liveTag = (liveTempApplied && !hasMonthly) ? (en ? ' (live)' : ' (실시간)') : '';
     const liveLine = hasMonthly
       ? (en
-          ? `\n• Outdoor temp: live ${tempStr(tOut)} · 30-day avg ${tempStr(monthlyAvgTemp)}`
-          : `\n• 바깥 기온: 현재 ${tempStr(tOut)} · 최근 30일 평균 ${tempStr(monthlyAvgTemp)} (실시간)`)
+          ? `\n• Outdoor temp: live ${tempStr(tOut)} · 30-day avg ${tempStr(monthlyAvgTemp)} (live)`
+          : `\n• 외부 기온: 현재 ${tempStr(tOut)} · 최근 30일 평균 ${tempStr(monthlyAvgTemp)} (실시간)`)
       : '';
+    const outPart = hasMonthly ? '' : ` · ${en ? 'Outdoor' : '외부 기온'} ${tempStr(tOut)}${liveTag}`;
     const sText = en
       ? (state.season === 'winter' ? 'Heating' : 'Cooling')
       : (state.season === 'winter' ? '겨울 난방' : '여름 냉방');
@@ -3232,8 +3256,8 @@
     }
     const saveTxt = document.getElementById('hero-save').textContent.replace(/\s+/g, ' ').trim();
     const text = en
-      ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText} · Outdoor ${tempStr(tOut)}${liveTag}${liveLine}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Current monthly bill ≈ $${fxUsd(state.bill).toLocaleString('en-US')}/mo${stLine}\n• Estimated savings: ${saveTxt}`
-      : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText} · 바깥 기온 ${tempStr(tOut)}${liveTag}${liveLine}\n• 공간: ${spText} ${areaStr(state.pyeong)} · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비(사용한 요금) ${state.bill}만 원${stLine}\n• 예상 절감: ${saveTxt}`;
+      ? `[HVAC Efficiency Check — Results]\n• Season/Time: ${sText} · ${tmText}${outPart}${liveLine}\n• Space: ${spText}, ${areaStr(state.pyeong)} · ${dirText} · Insulation: ${inText}\n• Equipment: ${devText}${bmText} · Current monthly bill ≈ $${fxUsdStr(state.bill)}/mo${stLine}\n• Estimated savings: ${saveTxt}`
+      : `[냉난방 효율 진단 결과]\n• 계절/시간: ${sText} · ${tmText}${outPart}${liveLine}\n• 공간: ${spText} ${areaStr(state.pyeong)} · ${dirText} · 단열 ${inText}\n• 기기: ${devText}${bmText} · 월 냉난방비(사용한 요금) ${state.bill}만 원${stLine}\n• 예상 절감: ${saveTxt}`;
     return text;
   }
 
