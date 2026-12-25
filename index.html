@@ -607,6 +607,27 @@
     color: var(--text);
     margin: 2px 0 2px;
   }
+  /* Outdoor temperature scale: each label sits on the real slider value (centre of the 34px thumb).
+     Range -20..50℃ (span 70℃); thumb centre travels 17px..width-17px,
+     so x = 17px + f × (100% - 34px): 0℃ = 28.5714% + 7.2857px, 30℃ = 71.4286% - 7.2857px. */
+  .range-ends.range-ticks {
+    position: relative;
+    display: block;
+    height: 20px;
+    margin: 2px 0 2px;
+  }
+  .range-ends.range-ticks span {
+    position: absolute;
+    top: 0;
+    line-height: 20px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .range-ends.range-ticks span:nth-child(1) { left: 17px; }
+  .range-ends.range-ticks span:nth-child(2) { left: calc(28.5714% + 7.2857px); }
+  .range-ends.range-ticks span:nth-child(3) { left: 50%; }
+  .range-ends.range-ticks span:nth-child(4) { left: calc(71.4286% - 7.2857px); }
+  .range-ends.range-ticks span:nth-child(5) { left: calc(100% - 17px); }
   /* Recommended setpoint band: green badge + one-line note above the slider */
   .rec-row {
     display: flex;
@@ -1064,7 +1085,7 @@
 
       <div class="field" id="field-outtemp">
         <div class="field-label out-label"><span data-i18n="outTempLabel">현재 외부 기온</span> <span class="field-val" id="val-outtemp">2℃</span></div>
-        <div class="range-ends" id="outtemp-ends"><span>-20℃</span><span>0℃</span><span>15℃</span><span>30℃</span><span>50℃</span></div>
+        <div class="range-ends range-ticks" id="outtemp-ends"><span>-20℃</span><span>0℃</span><span>15℃</span><span>30℃</span><span>50℃</span></div>
         <input type="range" id="inp-outtemp" min="-20" max="50" step="1" value="2" aria-label="현재 외부 기온" data-i18n-aria="outTempLabel">
       </div>
 
