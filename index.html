@@ -1291,7 +1291,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 13:40 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 13:42 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1572,7 +1572,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 13:40 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 13:42 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1640,7 +1640,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 13:40 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 13:42 KST'
     }
   };
 
@@ -2344,7 +2344,7 @@
           id: 's_inv',
           title: pick(`인버터는 효율 1위 / ${invT}로 켜 둔 채 껐다 켰다 하지 않기`, `Inverter AC is the most efficient / hold ${invT} and do not switch it on and off`),
           desc: pick(
-            `인버터는 설정 온도가 되면 실외기가 저속으로 돌며 전력이 절감돼 셋 중 효율이 가장 좋습니다. ${invT}로 켜 둔 채 유지하고, 30~60분 잠깐 외출할 땐 끄지 않고 1~2℃만 올리는 편이 재가동할 때보다 전력이 더 절감돼요.`,
+            `인버터는 설정 온도가 되면 실외기가 저속으로 돌며 전력이 절감돼 셋 중 효율이 가장 좋습니다. ${invT}로 켜 둔 채 유지하고, 30~60분 잠깐 외출할 땐 끄지 않고 1~2℃만 올리는 편이 재가동할 때보다 전력이 좀 더 절감돼요.`,
             `Once it reaches the set temperature, an inverter runs its outdoor unit at low speed to save power — the most efficient of the three. Hold ${invT}, and for a 30–60 minute errand raise the setting by 2–4°F instead of switching off — a full restart uses more.`),
           save: Math.max(0.05, b * 0.095)
         });
