@@ -526,7 +526,8 @@
   #grp-time .chip { border-radius: 999px; }
   .chip .nowrap { white-space: nowrap; }
   .chip .chip-sub { font-size: 18px; font-weight: 700; }
-  .chip .paren { position: relative; top: -1.5px; }
+  /* Korean parentheses sit a little low beside Hangul — raise only ( ) slightly, scaled to the font size */
+  .paren { position: relative; top: -0.09em; }
   .chip.active {
     background: var(--green-solid);
     color: #FFFFFF;
@@ -1290,7 +1291,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 12:48 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 12:58 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1571,7 +1572,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 12:48 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 12:58 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1639,7 +1640,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 12:48 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 12:58 KST'
     }
   };
 
@@ -2032,6 +2033,7 @@
     const el = document.getElementById('toast');
     const fab = document.getElementById('scroll-fab');
     el.textContent = msg;
+    applyParenLift(el);
     el.classList.add('show');
     if (fab) fab.classList.add('toast-open');
     clearTimeout(toastTimer);
@@ -2747,6 +2749,49 @@
       el.style.opacity = '1';
     });
     applyFx();
+    applyParenLift(document.body);
+  }
+
+  // Korean parentheses sit a little low beside Hangul. Wrap every ( ) in rendered Korean
+  // text with a span.paren so only the parentheses rise slightly. This walks DOM
+  // text nodes, never source strings, so JS syntax, URLs and attributes stay untouched;
+  // SVG labels use their own tspan dy, and form fields / existing .paren spans are skipped.
+  const PAREN_BLOCK_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, INPUT: 1, OPTION: 1 };
+  function canLiftParens(parent) {
+    for (let el = parent; el && el !== document.documentElement; el = el.parentElement) {
+      if (el.namespaceURI === 'http://www.w3.org/2000/svg') return false;
+      if (PAREN_BLOCK_TAGS[el.tagName]) return false;
+      if (el.classList && (el.classList.contains('paren') || el.classList.contains('no-paren'))) return false;
+    }
+    return true;
+  }
+  function applyParenLift(root) {
+    if (lang !== 'ko' || !root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      const v = n.nodeValue;
+      if (v && (v.indexOf('(') !== -1 || v.indexOf(')') !== -1) && canLiftParens(n.parentElement)) nodes.push(n);
+    }
+    nodes.forEach(node => {
+      const text = node.nodeValue;
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (ch === '(' || ch === ')') {
+          if (i > last) frag.appendChild(document.createTextNode(text.slice(last, i)));
+          const sp = document.createElement('span');
+          sp.className = 'paren';
+          sp.textContent = ch;
+          frag.appendChild(sp);
+          last = i + 1;
+        }
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
   }
 
   // Local lookup timestamp: "YYYY-MM-DD HH:MM" (24-hour, zero-padded)
@@ -2807,6 +2852,7 @@
     el.hidden = false;
     el.textContent = msg;
     el.classList.toggle('is-error', kind === 'error');
+    applyParenLift(el);
   }
 
   function render() {
@@ -3016,6 +3062,7 @@
 
     renderDiagram();
     renderSupplies();
+    applyParenLift(document.body);
   }
 
   // Bind language toggle
