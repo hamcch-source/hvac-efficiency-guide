@@ -1289,7 +1289,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 12:30 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 12:34 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1570,7 +1570,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 12:30 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 12:34 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1638,7 +1638,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 12:30 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 12:34 KST'
     }
   };
 
@@ -2669,7 +2669,7 @@
           ? `<strong>Winter key:</strong> Cold air sinks along the <strong>${dirName}</strong> window, so aim the circulator diagonally up toward the ceiling to push the warm air back down to the floor.`
           : `<strong>Summer key:</strong> To keep cool air from pooling on the floor, place the circulator opposite the AC and aim it diagonally up at the ceiling so the whole <strong>${areaStr(state.pyeong)}</strong> cools evenly.`)
       : (isW
-          ? `<strong>겨울 핵심:</strong> <strong>${dirName}</strong> 창가 쪽으로 찬 공기가 내려오므로, 서큘레이터는 천장 방향으로 비스듬히 쏴서 뜬 온기를 바닥으로 돌려 주세요.`
+          ? `<strong>겨울 핵심:</strong> <strong>${dirName}</strong> 창가 쪽으로 찬 공기가 내려오므로, 서큘레이터는 천장 방향으로 비스듬히 쏴서 위쪽 온기를 바닥으로 돌려 주세요.`
           : `<strong>여름 핵심:</strong> 찬 공기가 바닥에만 고이지 않게 서큘레이터를 에어컨 맞은편에 두고 천장 대각선으로 올려 쏘면 <strong>${areaStr(state.pyeong)}</strong> 전체가 고르게 식습니다.`);
   }
 
