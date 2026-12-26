@@ -525,6 +525,7 @@
   }
   #grp-time .chip { border-radius: 999px; }
   .chip .nowrap { white-space: nowrap; }
+  .chip .chip-sub { font-size: 18px; font-weight: 700; }
   .chip.active {
     background: var(--green-solid);
     color: #FFFFFF;
@@ -1288,7 +1289,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 11:47 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 11:49 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1303,8 +1304,8 @@
       <div class="field">
         <div class="field-label" data-i18n="timeLabel">시간대</div>
         <div class="chips" id="grp-time">
-          <button type="button" class="chip" data-val="day" data-i18n-html="timeDay">낮 <span class="nowrap">(해가 있을 때)</span></button>
-          <button type="button" class="chip" data-val="night" data-i18n-html="timeNight">밤 <span class="nowrap">(해가 졌을 때)</span></button>
+          <button type="button" class="chip" data-val="day" data-i18n-html="timeDay">낮 <span class="nowrap chip-sub">(해가 있을 때)</span></button>
+          <button type="button" class="chip" data-val="night" data-i18n-html="timeNight">밤 <span class="nowrap chip-sub">(해가 졌을 때)</span></button>
         </div>
       </div>
 
@@ -1515,8 +1516,8 @@
       conditionsTitle: '우리 건물 조건',
       resetBtn: '초기화',
       timeLabel: '시간대',
-      timeDay: '낮 <span class="nowrap">(해가 있을 때)</span>',
-      timeNight: '밤 <span class="nowrap">(해가 졌을 때)</span>',
+      timeDay: '낮 <span class="nowrap chip-sub">(해가 있을 때)</span>',
+      timeNight: '밤 <span class="nowrap chip-sub">(해가 졌을 때)</span>',
       outTempLabel: '외부 기온',
       liveTempBtn: '📍 실시간 기온 불러오기',
       liveTempHint: '버튼을 누르면 위치 권한 확인 후 현재·30일 평균 기온을 반영해요',
@@ -1569,7 +1570,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 11:47 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 11:49 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1637,7 +1638,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 11:47 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 11:49 KST'
     }
   };
 
