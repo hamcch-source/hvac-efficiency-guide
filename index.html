@@ -1291,7 +1291,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 13:16 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 13:22 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1572,7 +1572,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 13:16 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 13:22 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1640,7 +1640,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 13:16 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 13:22 KST'
     }
   };
 
@@ -2307,8 +2307,8 @@
                   `단열이 좋아 외풍이 적으니 조절기를 외풍·햇빛 없는 안쪽 벽에 두고 ${rbRTxt}로 고정하면 효율적입니다.`,
                   `With good insulation and few drafts, mount the thermostat on an interior wall away from drafts and sunlight, and hold ${rbRTxt}.`)
               : pick(
-                  "단열이 보통이거나 약한 주택(특히 단독주택)은 실내 센서가 찬 바람을 읽어 보일러가 계속 돕니다. 위에서 '온돌 모드'를 눌러 비교해 보세요.",
-                  'In drafty/poorly insulated homes (especially detached houses), cold drafts can make the boiler run nonstop. Tap \'Ondol mode\' above to compare.'),
+                  "단열이 보통이거나 약한 주택(특히 단독주택)은 실내 센서가 찬 바람을 읽어 보일러가 계속 돕니다. 그래서 온돌 모드로 해야 합니다.",
+                  'In drafty/poorly insulated homes (especially detached houses), cold drafts can make the boiler run nonstop. That is why you should use Ondol mode.'),
             save: insulGood
               ? Math.max(0.4, b * 0.07)
               : Math.max(0.2, b * (state.insul === 'poor' ? 0.04 : 0.045))
