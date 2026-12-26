@@ -1289,7 +1289,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 11:50 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 12:25 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1570,7 +1570,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 11:50 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 12:25 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1638,7 +1638,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 11:50 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 12:25 KST'
     }
   };
 
@@ -2568,13 +2568,11 @@
 
     const winColor = isW ? '#60A5FA' : '#F59E0B';
     const airColor = isW ? '#EF4444' : '#2563EB';
-    const airLabel = en
-      ? (isW ? 'Warm air (rises)' : 'Cool air (sinks low)')
-      : (isW ? '따뜻한 공기 (위로 뜸)' : '찬 공기 (아래로 가라앉음)');
-    // Bottom label colors: winter — the warm-air words are red, the parenthetical is blue; summer — all blue
+    // Bottom label colors: winter — warm-air words are red, the direction word (상승 / rises) is blue; summer — all blue
+    // Wording: '따뜻한 공기 상승' / '찬 공기 하강' (warm air rises / cool air sinks) — no parentheses to misalign
     const airLabelSvg = isW
-      ? `<tspan class="d-warm">${en ? 'Warm air' : '따뜻한 공기'}</tspan><tspan class="d-cool">&#160;${en ? '(rises)' : '(위로 뜸)'}</tspan>`
-      : `<tspan class="d-cool">${airLabel}</tspan>`;
+      ? `<tspan class="d-warm">${en ? 'Warm air' : '따뜻한 공기'}</tspan><tspan class="d-cool">&#160;${en ? 'rises' : '상승'}</tspan>`
+      : `<tspan class="d-cool">${en ? 'Cool air sinks' : '찬 공기 하강'}</tspan>`;
     const unitLabel = en ? (isW ? 'Heater' : 'AC') : (isW ? '난방기' : '에어컨');
     const winLabel = en
       ? `${dirName} window (${isW ? 'cold & drafts in' : 'heat & sun in'})`
