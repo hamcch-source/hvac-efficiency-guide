@@ -1289,7 +1289,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 11:49 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 11:50 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1570,7 +1570,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 11:49 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 11:50 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1638,7 +1638,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 11:49 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 11:50 KST'
     }
   };
 
@@ -2158,11 +2158,11 @@
       items.push({
         id: isW ? 'w_draft' : 's_film',
         title: isW
-          ? pick('창틀 문풍지 + 단열 뽁뽁이 시공', 'Weatherstripping + insulating film on window frames')
+          ? pick('창틀 문풍지 + 단열 에어캡 시공', 'Weatherstripping + insulating film on window frames')
           : pick('서·남향 창문 열차단 필름·암막 커튼', 'Heat-blocking film or blackout curtains on west/south windows'),
         desc: isW
           ? pick(
-              '단창·외풍으로 열 손실이 커서 지금 조건에선 절감 효과가 낮아요. 문풍지·단열 뽁뽁이로 틈새부터 보강하면 효과가 확 올라갑니다.',
+              '단창·외풍으로 열 손실이 커서 지금 조건에선 절감 효과가 낮아요. 문풍지·단열 에어캡으로 틈새부터 보강하면 효과가 확 올라갑니다.',
               'Poor insulation. With single glazing and drafts, heat loss is large, so the saving is low under these conditions. Start by sealing gaps with weatherstripping and insulating film to raise it fast.')
           : pick(
               '단창·노후 창으로 열기가 쉽게 들어와 절감 효과가 낮아요. 열차단 필름·암막 커튼부터 보강하면 냉방 부담이 크게 줄어요.',
@@ -2510,7 +2510,7 @@
         rate: 0.005,
         titleKo: '북향 창문: 직사광이 거의 없고 찬 공기 유입이 커서 긴 커튼·단열 보강 필요',
         titleEn: 'North-facing window: little direct sun, cold drafts are strong — long curtains & insulation needed',
-        descKo: '해가 없는 시간대 복사 냉기가 심하니 바닥에 닿는 긴 커튼과 단열 뽁뽁이로 공기층을 만들어 주세요.',
+        descKo: '해가 없는 시간대 복사 냉기가 심하니 바닥에 닿는 긴 커튼과 단열 에어캡으로 공기층을 만들어 주세요.',
         descEn: 'With no direct sun, radiant chill is strong — use floor-length curtains and insulating film to create an air layer.'
       }
     } : {
@@ -2682,7 +2682,7 @@
     const en = isEn();
     const items = isW ? [
       en ? { icon: '🪟', name: 'Insulating film & weatherstripping', sub: '≈ $7–14 · Reduces heat loss through windows' }
-         : { icon: '🪟', name: '단열 뽁뽁이·문풍지', sub: '약 1~2만 원 · 창틀 열손실 차단' },
+         : { icon: '🪟', name: '단열 에어캡·문풍지', sub: '약 1~2만 원 · 창틀 열손실 차단' },
       en ? { icon: '🌀', name: 'Quiet circulator fan', sub: '≈ $21–42 · Circulates air between the floor and ceiling' }
          : { icon: '🌀', name: '저소음 서큘레이터', sub: '약 3~6만 원 · 상하 공기 순환' },
       en ? { icon: '🌡️', name: 'Digital thermometer-hygrometer', sub: '≈ $7–13 · Monitors indoor temperature and humidity' }
