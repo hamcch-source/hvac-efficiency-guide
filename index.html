@@ -526,6 +526,7 @@
   #grp-time .chip { border-radius: 999px; }
   .chip .nowrap { white-space: nowrap; }
   .chip .chip-sub { font-size: 18px; font-weight: 700; }
+  .chip .paren { position: relative; top: -1.5px; }
   .chip.active {
     background: var(--green-solid);
     color: #FFFFFF;
@@ -1289,7 +1290,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 12:34 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 12:48 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1304,8 +1305,8 @@
       <div class="field">
         <div class="field-label" data-i18n="timeLabel">시간대</div>
         <div class="chips" id="grp-time">
-          <button type="button" class="chip" data-val="day" data-i18n-html="timeDay">낮 <span class="nowrap chip-sub">(해가 있을 때)</span></button>
-          <button type="button" class="chip" data-val="night" data-i18n-html="timeNight">밤 <span class="nowrap chip-sub">(해가 졌을 때)</span></button>
+          <button type="button" class="chip" data-val="day" data-i18n-html="timeDay">낮 <span class="nowrap chip-sub"><span class="paren">(</span>해가 있을 때<span class="paren">)</span></span></button>
+          <button type="button" class="chip" data-val="night" data-i18n-html="timeNight">밤 <span class="nowrap chip-sub"><span class="paren">(</span>해가 졌을 때<span class="paren">)</span></span></button>
         </div>
       </div>
 
@@ -1516,8 +1517,8 @@
       conditionsTitle: '우리 건물 조건',
       resetBtn: '초기화',
       timeLabel: '시간대',
-      timeDay: '낮 <span class="nowrap chip-sub">(해가 있을 때)</span>',
-      timeNight: '밤 <span class="nowrap chip-sub">(해가 졌을 때)</span>',
+      timeDay: '낮 <span class="nowrap chip-sub"><span class="paren">(</span>해가 있을 때<span class="paren">)</span></span>',
+      timeNight: '밤 <span class="nowrap chip-sub"><span class="paren">(</span>해가 졌을 때<span class="paren">)</span></span>',
       outTempLabel: '외부 기온',
       liveTempBtn: '📍 실시간 기온 불러오기',
       liveTempHint: '버튼을 누르면 위치 권한 확인 후 현재·30일 평균 기온을 반영해요',
@@ -1570,7 +1571,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 12:34 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 12:48 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1638,7 +1639,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 12:34 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 12:48 KST'
     }
   };
 
@@ -1956,7 +1957,7 @@
       'electric-severe': '강추위 · 보조 난방·타이머 권장',
       'ac-cool': '선선한 날 · 자연 환기 병행',
       'ac-normal': '표준 절약 설정',
-      'ac-hot': '폭염 · 온도 차 줄이고 선풍기 병행',
+      'ac-hot': '폭염 · 온도 차 줄이고 선풍기 동시 가동',
       'ac-heatwave': '극폭염 · 냉방병 예방 + 선풍기·커튼 필수',
       'ac-fixed': '강하게 짧게 틀고 선풍기로 전환',
       'nightOndol': ' · 밤 +1℃',
@@ -2110,7 +2111,7 @@
             : pick(`낮 무더위(${tStr})`, `Hot day (${tStr})`);
         items.push({
           id: 'st_day_hot',
-          title: `${hotDayLabel}: ${pick('창문 완전 차단 + 에어컨·서큘레이터 병행', 'block windows completely + run AC with a circulator')}`,
+          title: `${hotDayLabel}: ${pick('창문 완전 차단 + 에어컨·서큘레이터 동시 가동', 'block windows completely + run AC with a circulator')}`,
           desc: pick(
             '외부 열기가 강할 땐 창문을 열지 말고, 커튼을 쳐 직사광선부터 막는 게 가장 먼저입니다.',
             'When outside heat is intense, do not open the windows — first close the curtains to block direct sun.'),
@@ -2298,7 +2299,7 @@
             id: 'w_boiler_room',
             title: insulGood
               ? pick(`실내 모드: 조절기 위치 확인 + ${rbRTxt} 설정`, `Room mode: check thermostat placement + set ${rbRTxt}`)
-              : pick('실내 모드 주의: 온돌 모드로 바꾸면 더 아껴요', 'Room mode: switch to Ondol mode to save more'),
+              : pick('실내 모드 주의: 온돌 모드로 바꾸면 더 절감돼요', 'Room mode: switch to Ondol mode to save more'),
             desc: insulGood
               ? pick(
                   `단열이 좋아 외풍이 적으니 조절기를 외풍·햇빛 없는 안쪽 벽에 두고 ${rbRTxt}로 고정하면 효율적입니다.`,
@@ -2341,7 +2342,7 @@
           id: 's_inv',
           title: pick(`인버터는 효율 1위 — ${invT}로 켜 둔 채 껐다 켰다 하지 않기`, `Inverter AC is the most efficient — hold ${invT} and do not switch it on and off`),
           desc: pick(
-            `인버터는 설정 온도에 닿으면 실외기가 저속으로 돌며 전력을 아껴 셋 중 효율이 가장 좋습니다. ${invT}로 켜 둔 채 유지하고, 30~60분 잠깐 외출할 땐 끄지 않고 1~2℃만 올리는 편이 재가동 전력보다 아낍니다.`,
+            `인버터는 설정 온도에 닿으면 실외기가 저속으로 돌며 전력이 절감돼 셋 중 효율이 가장 좋습니다. ${invT}로 켜 둔 채 유지하고, 30~60분 잠깐 외출할 땐 끄지 않고 1~2℃만 올리는 편이 재가동할 때보다 전력이 더 절감돼요.`,
             `Once it reaches the set temperature, an inverter runs its outdoor unit at low speed to save power — the most efficient of the three. Hold ${invT}, and for a 30–60 minute errand raise the setting by 2–4°F instead of switching off — a full restart uses more.`),
           save: Math.max(0.05, b * 0.095)
         });
@@ -2382,13 +2383,13 @@
           rate = 0.075;
           tKo = `에어컨 설정 ${stT}: 권장 절약 온도`;
           tEn = `AC setpoint ${stT}: recommended saving temperature`;
-          dKo = '권장 절약 온도입니다! 선풍기를 같이 틀면 체감 온도가 2℃ 더 내려가요.';
+          dKo = '권장 절약 온도입니다! 에어컨과 선풍기를 동시 가동하면 체감 온도가 2℃ 더 내려가요.';
           dEn = 'This is the recommended saving temperature! Adding a fan makes it feel about 4°F cooler.';
         } else if (stC > hi) {
           rate = 0.075;
           tKo = `에어컨 설정 ${stT}: 권장 상한 초과 — 더 높을수록 절약은 커져요`;
           tEn = `AC setpoint ${stT}: above the recommended band — even higher savings`;
-          dKo = `권장 상한(${hi}℃)을 넘는 설정입니다. 설정이 높을수록 절약은 커지지만, 선풍기·서큘레이터를 함께 틀어 체감 온도를 채워 보세요.`;
+          dKo = `권장 상한(${hi}℃)을 넘는 설정입니다. 설정이 높을수록 절약은 커지지만, 선풍기·서큘레이터를 동시 가동해 체감 온도를 채워 보세요.`;
           dEn = `You are above the recommended band (${tempRangeStr(lo, hi)}). Higher settings save more — run a fan alongside to stay comfortable.`;
         } else if (stC >= lo - 2) {
           rate = 0.045;
@@ -2436,7 +2437,7 @@
           rate = 0.035;
           tKo = `온돌 난방수 ${stT}: 조금 높음 — ${bandKo}로 낮춰 보세요`;
           tEn = `Ondol water ${stT}: a bit high — lower it to ${bandEn}`;
-          dKo = `조금 높습니다. ${bandKo}로 낮춰 쓰면 가스비를 더 아껴요.`;
+          dKo = `조금 높습니다. ${bandKo}로 낮춰 쓰면 가스비가 더 절감돼요.`;
           dEn = `A little high. Lowering it to ${bandEn} saves more on gas.`;
         } else {
           rate = 0.005;
@@ -2452,7 +2453,7 @@
           rate = 0.075;
           tKo = `실내 설정 ${stT}: 아주 알뜰한 설정`;
           tEn = `Room setpoint ${stT}: very frugal setting`;
-          dKo = '아주 알뜰한 설정입니다! 1℃ 낮출 때마다 약 5~7%씩 아껴요.';
+          dKo = '아주 알뜰한 설정입니다! 1℃ 낮출 때마다 약 5~7%씩 절감돼요.';
           dEn = 'Very frugal setting! Every 1°C (about 2°F) lower saves roughly 5–7%.';
         } else if (stC <= hi) {
           rate = 0.055;
@@ -2462,9 +2463,9 @@
           dEn = 'This is the recommended range. Hold this line.';
         } else if (stC <= hi + 2) {
           rate = 0.03;
-          tKo = `실내 설정 ${stT}: 조금 높음 — 1~2℃만 낮추면 확 아껴요`;
+          tKo = `실내 설정 ${stT}: 조금 높음 — 1~2℃만 낮추면 확 절감돼요`;
           tEn = `Room setpoint ${stT}: a bit high — drop 2–4°F to save more`;
-          dKo = '조금 높습니다. 내복·양말 챙겨 1~2℃만 낮추면 확 아껴요.';
+          dKo = '조금 높습니다. 내복·양말 챙겨 1~2℃만 낮추면 확 절감돼요.';
           dEn = 'A bit high. Put on long underwear and socks, and lower it just 2–4°F to save a lot more.';
         } else {
           rate = 0.005;
@@ -2572,9 +2573,12 @@
     // Wording: '따뜻한 공기 상승' / '찬 공기 하강' (warm air rises / cool air sinks) — no parentheses
     const airLabelSvg = `<tspan class="${isW ? 'd-warm' : 'd-cool'}">${en ? (isW ? 'Warm air rises' : 'Cool air sinks') : (isW ? '따뜻한 공기 상승' : '찬 공기 하강')}</tspan>`;
     const unitLabel = en ? (isW ? 'Heater' : 'AC') : (isW ? '난방기' : '에어컨');
+    // Korean parentheses sit a little low beside Hangul, so raise only the ( ) by 1.5 SVG px
+    // (dy shifts every glyph after it, so the baseline is put back right after the opening paren).
+    const winNote = isW ? '찬 공기·외풍 유입' : '열기·햇볕 유입';
     const winLabel = en
       ? `${dirName} window (${isW ? 'cold & drafts in' : 'heat & sun in'})`
-      : `${dirName} 큰 창문 (${isW ? '찬 공기·외풍 유입' : '열기·햇볕 유입'})`;
+      : `${dirName} 큰 창문 <tspan dy="-1.5">(</tspan><tspan dy="1.5">${winNote}</tspan><tspan dy="-1.5">)</tspan>`;
     const fanName = en ? 'Fan' : '서큘';
     const fanTipLines = en
       ? (isW ? ['Aim 45–90° up'] : ['Opposite the AC,', 'aim diagonally up'])
@@ -2667,33 +2671,33 @@
     document.getElementById('diagram-tip').innerHTML = en
       ? (isW
           ? `<strong>Winter key:</strong> Cold air sinks along the <strong>${dirName}</strong> window, so aim the circulator diagonally up toward the ceiling to push the warm air back down to the floor.`
-          : `<strong>Summer key:</strong> To keep cool air from pooling on the floor, place the circulator opposite the AC and aim it diagonally up at the ceiling so the whole <strong>${areaStr(state.pyeong)}</strong> cools evenly.`)
+          : `<strong>Summer key:</strong> To keep cool air from pooling on the floor, place the circulator opposite the AC and aim it diagonally up at the ceiling so the whole room cools evenly.`)
       : (isW
           ? `<strong>겨울 핵심:</strong> <strong>${dirName}</strong> 창가 쪽으로 찬 공기가 내려오므로, 서큘레이터는 천장 방향으로 비스듬히 쏴서 위쪽 온기를 바닥으로 돌려 주세요.`
-          : `<strong>여름 핵심:</strong> 찬 공기가 바닥에만 고이지 않게 서큘레이터를 에어컨 맞은편에 두고 천장 대각선으로 올려 쏘면 <strong>${areaStr(state.pyeong)}</strong> 전체가 고르게 식습니다.`);
+          : `<strong>여름 핵심:</strong> 찬 공기가 바닥에만 고이지 않게 서큘레이터를 에어컨 맞은편에 두고 천장 대각선으로 올려 쏘면 실내 전체가 고르게 식습니다.`);
   }
 
   function renderSupplies() {
     const isW = state.season === 'winter';
     const en = isEn();
     const items = isW ? [
-      en ? { icon: '🪟', name: 'Insulating film & weatherstripping', sub: '≈ $7–14 · Reduces heat loss through windows' }
-         : { icon: '🪟', name: '단열 에어캡·문풍지', sub: '약 1~2만 원 · 창틀 열손실 차단' },
-      en ? { icon: '🌀', name: 'Quiet circulator fan', sub: '≈ $21–42 · Circulates air between the floor and ceiling' }
-         : { icon: '🌀', name: '저소음 서큘레이터', sub: '약 3~6만 원 · 상하 공기 순환' },
-      en ? { icon: '🌡️', name: 'Digital thermometer-hygrometer', sub: '≈ $7–13 · Monitors indoor temperature and humidity' }
-         : { icon: '🌡️', name: '디지털 온습도계', sub: '약 1만 원대 · 적정 습도 확인' },
-      en ? { icon: '⏱️', name: 'Timer plug', sub: '≈ $7–14 · Reduces standby power use' }
-         : { icon: '⏱️', name: '에너지 타이머 플러그', sub: '약 1~2만 원 · 대기전력 차단' }
+      en ? { icon: '🪟', name: 'Insulating film & weatherstripping', sub: 'Reduces heat loss through windows' }
+         : { icon: '🪟', name: '단열 에어캡·문풍지', sub: '창틀 열손실 차단' },
+      en ? { icon: '🌀', name: 'Quiet circulator fan', sub: 'Circulates air between the floor and ceiling' }
+         : { icon: '🌀', name: '저소음 서큘레이터', sub: '상하 공기 순환' },
+      en ? { icon: '🌡️', name: 'Digital thermometer-hygrometer', sub: 'Monitors indoor temperature and humidity' }
+         : { icon: '🌡️', name: '디지털 온습도계', sub: '적정 습도 확인' },
+      en ? { icon: '⏱️', name: 'Timer plug', sub: 'Reduces standby power use' }
+         : { icon: '⏱️', name: '에너지 타이머 플러그', sub: '대기전력 차단' }
     ] : [
-      en ? { icon: '🪟', name: 'Heat-blocking window film', sub: '≈ $7–21 · Blocks direct sunlight' }
-         : { icon: '🪟', name: '열차단 창문 필름', sub: '약 1~3만 원 · 직사광선 차단' },
-      en ? { icon: '🌀', name: 'Quiet circulator fan', sub: '≈ $21–42 · Spreads cool air diagonally' }
-         : { icon: '🌀', name: '저소음 서큘레이터', sub: '약 3~6만 원 · 냉기 대각선 확산' },
-      en ? { icon: '❄️', name: 'AC filter & cleaner', sub: '≈ $7–13 · Restores airflow & efficiency' }
-         : { icon: '❄️', name: '에어컨 필터·클리너', sub: '약 1만 원대 · 풍량·효율 회복' },
-      en ? { icon: '⚡', name: 'Smart plug power meter', sub: '≈ $14–21 · Spot power-hungry devices' }
-         : { icon: '⚡', name: '스마트 전력 측정기', sub: '약 2만 원대 · 과소비 기기 확인' }
+      en ? { icon: '🪟', name: 'Heat-blocking window film', sub: 'Blocks direct sunlight' }
+         : { icon: '🪟', name: '열차단 창문 필름', sub: '직사광선 차단' },
+      en ? { icon: '🌀', name: 'Quiet circulator fan', sub: 'Spreads cool air diagonally' }
+         : { icon: '🌀', name: '저소음 서큘레이터', sub: '냉기 대각선 확산' },
+      en ? { icon: '❄️', name: 'AC filter & cleaner', sub: 'Restores airflow & efficiency' }
+         : { icon: '❄️', name: '에어컨 필터·클리너', sub: '풍량·효율 회복' },
+      en ? { icon: '⚡', name: 'Smart plug power meter', sub: 'Spot power-hungry devices' }
+         : { icon: '⚡', name: '스마트 전력 측정기', sub: '과소비 기기 확인' }
     ];
 
     const wrap = document.getElementById('supply-list');
