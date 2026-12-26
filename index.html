@@ -1288,7 +1288,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 09:02 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 09:04 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1569,7 +1569,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 09:02 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 09:04 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1637,7 +1637,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 09:02 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 09:04 KST'
     }
   };
 
@@ -2570,6 +2570,10 @@
     const airLabel = en
       ? (isW ? 'Warm air (rises)' : 'Cool air (sinks low)')
       : (isW ? '따뜻한 공기 (위로 뜸)' : '찬 공기 (아래로 가라앉음)');
+    // Bottom label colors: winter — only the warm-air word is red, the rest blue; summer — all blue
+    const airLabelSvg = isW
+      ? `<tspan class="d-warm">${en ? 'Warm' : '따뜻한'}</tspan><tspan class="d-cool">&#160;${en ? 'air (rises)' : '공기 (위로 뜸)'}</tspan>`
+      : `<tspan class="d-cool">${airLabel}</tspan>`;
     const unitLabel = en ? (isW ? 'Heater' : 'AC') : (isW ? '난방기' : '에어컨');
     const winLabel = en
       ? `${dirName} window (${isW ? 'cold & drafts in' : 'heat & sun in'})`
@@ -2659,7 +2663,7 @@
       <text class="d-fan" x="292" y="144" text-anchor="middle" font-size="14" font-weight="800">${fanName}</text>
       ${fanTipSvg}
 
-      <text class="${isW ? 'd-warm' : 'd-cool'} d-bottom" x="180" y="204" text-anchor="middle" font-size="18" font-weight="900">${airLabel}</text>
+      <text class="d-bottom" x="180" y="204" text-anchor="middle" font-size="18" font-weight="900">${airLabelSvg}</text>
     </svg>`;
 
     document.getElementById('diagram-box').innerHTML = svg;
