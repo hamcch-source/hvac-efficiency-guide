@@ -1291,7 +1291,7 @@
       <button type="button" id="btn-summer" data-season="summer" data-i18n="seasonSummer">냉방</button>
     </div>
     <div class="lang-row">
-      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 13:38 KST</span>
+      <span class="last-updated" id="last-updated" data-i18n-html="lastUpdated">최종 업데이트:<br class="lu-br"> 2026-12-26 13:40 KST</span>
       <div class="lang-seg" id="lang-seg" role="group" aria-label="언어 선택 / Language" data-i18n-aria="langAria">
         <button type="button" id="btn-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
         <button type="button" id="btn-lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -1572,7 +1572,7 @@
       scrollUpAria: '위로 스크롤',
       scrollDownAria: '아래로 스크롤',
       copyright: '모든 권리는 저작권자에게 있습니다.<br>© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 13:38 KST'
+      lastUpdated: '최종 업데이트:<br class="lu-br"> 2026-12-26 13:40 KST'
     },
     en: {
       pageTitle: 'HVAC Efficiency Checker',
@@ -1640,7 +1640,7 @@
       scrollUpAria: 'Scroll up',
       scrollDownAria: 'Scroll down',
       copyright: '© 2026 Golden Pig · All rights reserved.',
-      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 13:38 KST'
+      lastUpdated: 'Last updated:<br class="lu-br"> 2026-12-26 13:40 KST'
     }
   };
 
@@ -2115,7 +2115,7 @@
           id: 'st_day_hot',
           title: `${hotDayLabel}: ${pick('창문 완전 차단 + 에어컨·서큘레이터 동시 가동', 'block windows completely + run AC with a circulator')}`,
           desc: pick(
-            '외부 열기가 강할 땐 창문을 열지 말고, 커튼을 쳐 직사광선부터 막는 게 가장 먼저입니다.',
+            '외부 열기가 강할 땐 창문을 열지 말고, 커튼으로 직사광선부터 막는 게 가장 먼저입니다.',
             'When outside heat is intense, do not open the windows — first close the curtains to block direct sun.'),
           save: Math.max(0.4, b * 0.06)
         });
